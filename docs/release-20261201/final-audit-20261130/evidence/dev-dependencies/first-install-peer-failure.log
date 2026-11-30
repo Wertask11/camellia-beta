@@ -1,0 +1,27 @@
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: wrangler@4.169.1
+npm error Found: @cloudflare/workers-types@4.20260515.1
+npm error node_modules/@cloudflare/workers-types
+npm error   dev @cloudflare/workers-types@"4.20260515.1" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peerOptional @cloudflare/workers-types@"^5.20261127.1" from wrangler@4.169.1
+npm error node_modules/wrangler
+npm error   dev wrangler@"4.169.1" from the root project
+npm error
+npm error Conflicting peer dependency: @cloudflare/workers-types@5.20261129.1
+npm error node_modules/@cloudflare/workers-types
+npm error   peerOptional @cloudflare/workers-types@"^5.20261127.1" from wrangler@4.169.1
+npm error   node_modules/wrangler
+npm error     dev wrangler@"4.169.1" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry
+npm error this command with --force or --legacy-peer-deps
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error /workspace/.npm-cache/_logs/2026-11-30T16_33_07_333Z-eresolve-report.txt
+npm error A complete log of this run can be found in: /workspace/.npm-cache/_logs/2026-11-30T16_33_07_333Z-debug-0.log

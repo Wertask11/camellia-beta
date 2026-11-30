@@ -29,3 +29,9 @@
 全てdraft、main未merge。#131/#132/#133のCIはsuccess。#134は別に最新headの状態を確認する。固定Previewは履歴を保全し、8fc04d35でアプリ4a52abeと同一treeを発行。build状態はevidence/latest-checks.jsonを参照。本番は930c0d8のまま。
 
 中間PR127〜129に残ったVercel failureも前段から12関数化し、後段へ履歴を保って伝播した。[stack-integration.md](stack-integration.md)にhead/tree/競合解消を記載。新headのCI/Vercelは再実行し、古い成功を流用しない。main/固定Preview/公開設定は未変更。
+
+|追加PR|branch|実装source|base|
+|---|---|---|---|
+|#135|fix/camellia-dev-dependencies-20261130|11c8e07df9f57b120df2ed43f2c38b294a6f96cd|#134|
+
+#124〜#134は依存修復後の全headでCI/Vercel successを確認（evidence/pre-dev-pr-checks.json、同名qualityは最新runを確認）。#135は別に再実行する。固定Previewは新sourceと同一treeのc32465be9abb64ba7c51ea1e1bf93bcffaa345b5へ発行し、Ready/受入は別判定。

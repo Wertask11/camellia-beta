@@ -43,3 +43,5 @@ main/Productionは930c0d8を維持。最新mainから作業し、依存・デー
 固定Previewは8fc04d35（アプリ4a52abe）へ反映しVercel successを確認。本番930c0d8は未変更。
 
 統合順も修復：中間PR127〜129を12関数化し、後段PR130〜134へ依存を伝播。後段の各treeは元headと完全一致。全更新headでCI/Vercelを再確認する。詳細は[stack-integration.md](stack-integration.md)。
+
+追加の最終依存修正はPR135、source11c8e07。fresh npm ci/lint/typecheck/74 unit/21 emulator/buildと、6幅のFree・会話・通知・compiled Worker計30ケースを再実行しPASS。全依存のCritical/Highも0へ修正、Moderateは全体21・本番用11が残る。詳細は[dev-dependency-security.md](dev-dependency-security.md)。正式公開/実通知/決済の判定は変えない。

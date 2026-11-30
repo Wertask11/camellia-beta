@@ -11,3 +11,8 @@
 |NOT-13|P2 運用|Previewから共通全受信者へCronを実行し得る|台帳/config共通。PR134でPreviewの一括配信をDB/provider前にskip|有効/無効secretと環境を合成検証、PreviewのDB/provider呼出0|一般配信は未実行。台帳全体の環境分離ではない|
 
 通知の実配信が停止した直接reasonは未確定。これらのコード修正から、Vercel/運営設定/OS受信が成功したとは判定しない。
+
+|追加ID|優先度/範囲|確認と対応|未受入|
+|---|---|---|---|
+|TST-01|P2 試験の再現性|CI46461284281で通信復帰直後の同期試験がFAIL。実SDKサーバー応答を待ち、再試行後のクラウド保存まで検証。8e21172のCI再実行はsuccess|実OSの通信切替ではない|
+|DEV-01|Critical/High advisory（開発依存）|全依存2 Critical/5 Highが残っていた。PR135で更新し、全依存・本番用とも0 Critical/High。fresh全試験と30 browserケースPASS|Moderate全体21、本番用11が残存。実Auth/決済/Pushは別|
