@@ -1,4 +1,4 @@
-import { createPrivateKey, sign } from 'node:crypto';
+import { createPrivateKey, createECDH, sign } from 'node:crypto';
 import type { DeliveryDriver } from './delivery.js';
 
 /**
@@ -14,6 +14,8 @@ export function vapidConfig(env: Record<string, string | undefined> = process.en
   try {
     const pub = Buffer.from(publicKey, 'base64url'), priv = Buffer.from(privateKey, 'base64url');
     if (pub.length !== 65 || pub[0] !== 4 || priv.length !== 32) return undefined;
+    const derived=createECDH('prime256v1'); derived.setPrivateKey(priv);
+    if (!derived.getPublicKey().equals(pub)) return undefined;
   } catch {
     return undefined;
   }
@@ -28,6 +30,7 @@ export function vapidProblem(env: Record<string, string | undefined> = process.e
   if (pub.length !== 65 || pub[0] !== 4) return 'public_key_format';
   if (size(env.VAPID_PRIVATE_KEY).length !== 32) return 'private_key_format';
   if (!/^(mailto:[^\s@]+@[^\s@]+|https:\/\/\S+)$/.test(env.VAPID_SUBJECT ?? '')) return 'subject_format';
+  if (!vapidConfig(env)) return 'keypair_mismatch';
   return undefined;
 }
 /** Push services browsers actually use. Anything else is refused so a stored endpoint cannot redirect our requests. */
@@ -66,6 +69,7 @@ export function createWebPushDriver(config: VapidConfig, fetcher: typeof fetch =
       if (response.status >= 200 && response.status < 300) return 'delivered';
       // 404/410: the browser unsubscribed. Treat as a definite rejection so the registration is removed.
       if (response.status === 404 || response.status === 410) return 'rejected';
+      console.warn('camellia_push_provider_failed', {status:response.status, reason:response.status===401||response.status===403?'vapid_authorization':response.status===429?'provider_rate_limit':response.status>=500?'provider_server':'provider_rejected'});
       return 'unknown';
     },
   };

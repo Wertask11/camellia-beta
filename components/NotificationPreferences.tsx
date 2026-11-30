@@ -1,6 +1,8 @@
 'use client';
 import { saveServerNotificationPreferences } from '@/lib/notifications/client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
+import { schoolParkAuth } from '@/lib/schoolpark/firebase';
 import { enablePushOnThisDevice, pushStatus, type PushStatus } from '@/lib/notifications/push-client';
 import {
   NOTIFICATION_TOPICS,
@@ -22,31 +24,47 @@ export function NotificationPreferences({
     [saved, setSaved] = useState(false),
     [serverSaved, setServerSaved] = useState<boolean | null>(null),
     [busy, setBusy] = useState(false),
-    [push, setPush] = useState<PushStatus>({ deliveryReady: false }),
+    [push, setPush] = useState<PushStatus>({ deliveryReady: false, state: 'loading' }),
     [pushMessage, setPushMessage] = useState('');
+  const dirty=useRef(false);
+  const refresh = async () => setPush(await pushStatus());
   useEffect(() => {
     let active = true;
-    void pushStatus().then((v) => active && setPush(v));
-    return () => {
-      active = false;
+    let sequence = 0;
+    const check = () => {
+      const request = ++sequence;
+      void pushStatus().then(v => { if (!active || request !== sequence) return; setPush(v); if(v.preferences&&!dirty.current){setRequested(v.preferences.requested);setTopics(v.preferences.topics);setFrequency(v.preferences.frequency);setSaved(true);setServerSaved(true);} });
     };
+    const unsubscribe = onAuthStateChanged(schoolParkAuth, check);
+    window.addEventListener('focus',check);
+    window.addEventListener('online',check);
+    check();
+    return () => { active=false; unsubscribe(); window.removeEventListener('focus',check); window.removeEventListener('online',check); };
   }, []);
   const live = push.deliveryReady;
   const preview = safeNotificationPreview();
   return (
     <details className="my-feature-preferences">
-      <summary>{live ? '通知の設定' : '通知の好み（配信は準備中）'}</summary>
+      <summary>{live ? '通知の設定' : push.state==='disabled' ? '通知の好み（配信は停止中）' : '通知の設定を確認する'}</summary>
       <section className="panel">
         <p>
           {live
             ? '通知は1日1回まで、週に3回までです。希望を保存したあと、この端末で「通知を受け取る」を押してください。いつでも止められます。通知を希望しなくても基本機能は使えます。'
-            : '今は通知を配信しません。ここでは希望だけを保存します。開始前には改めて通知の許可を確認します。通知を希望しなくても基本機能は使えます。'}
+            : push.state==='login_required' ? '通知を受け取るには、記録を引き継いだCamellia IDで入ってください。基本機能はそのまま使えます。'
+            : push.state==='profile_required' ? '最初の登録を済ませると、通知の設定を確認できます。'
+            : push.state==='loading' ? '通知を利用できるか確認しています。'
+            : push.state==='error' ? '通知の状態を確認できませんでした。接続を確かめて、もう一度確認してください。'
+            : push.state==='configuration_required'||push.state==='approval_required' ? '通知サービスの準備を確認しています。希望だけを保存できます。受信の許可は利用できるようになってから確認します。'
+            : '運営側で配信を停止しています。ここでは希望だけを保存できます。再開しても、この端末で許可するまで通知は始まりません。'}
         </p>
+        <button className="settings-link" onClick={() => void refresh()}>通知の状態をもう一度確認する</button>
+        {live && push.registered && <p className="meta">アカウントに通知の登録があります。この端末の受信には、ブラウザの許可と端末登録が必要です。</p>}
         <label className="privacy-choice">
           <input
             type="checkbox"
             checked={requested}
             onChange={(e) => {
+              dirty.current=true;
               setRequested(e.target.checked);
               setSaved(false);
             }}
@@ -76,7 +94,7 @@ export function NotificationPreferences({
             aria-label="希望する通知頻度"
             value={frequency}
             onChange={(e) => {
-              setFrequency(e.target.value as typeof frequency);
+              dirty.current=true;setFrequency(e.target.value as typeof frequency);
               setSaved(false);
             }}
           >
@@ -136,6 +154,7 @@ export function NotificationPreferences({
               setPushMessage('');
               try {
                 await enablePushOnThisDevice(push.vapidPublicKey!);
+                await refresh();
                 setPushMessage('この端末で通知を受け取れるようになりました。');
               } catch (e) {
                 setPushMessage(e instanceof Error ? e.message : '通知を設定できませんでした。');

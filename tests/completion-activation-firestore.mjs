@@ -28,6 +28,7 @@ try {
     { referralHash } = await server.ssrLoadModule('/lib/referral/identity.ts'),
     {
       NotificationDelivery,
+      registerPushRecipient,
       saveNotificationSettings,
       stopNotificationSettings,
       notificationPeriod,
@@ -283,6 +284,8 @@ try {
   );
   await retry.send('activation-rejected', 'place');
   await retry.send('activation-rejected', 'place');
+  assert.equal(rejectedCalls, 1, 'a permanently rejected subscription is not retried');
+  await registerPushRecipient(db, 'activation-rejected', 'https://fcm.googleapis.com/activation-rejected');
   await retry.send('activation-rejected', 'place');
   assert.equal(rejectedCalls, 2);
   await setup('activation-race');
