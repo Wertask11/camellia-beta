@@ -15,13 +15,13 @@ async function deliveryStatus(db: ReturnType<typeof serverAdmin>['db']) {
   const vapid = vapidConfig();
   if (!vapid) {
     console.warn('camellia_notification_not_ready', { reason: vapidProblem() ?? 'vapid_config' });
-    return { deliveryReady: false as const };
+    return { deliveryReady: false as const, state:vapidProblem()==='notifications_disabled'?'disabled':'configuration_required' };
   }
   const cfg = (await db.doc(`${SERVER_ROOT}/config/notification_delivery`).get()).data();
   if (cfg?.approved === true && cfg.enabled === true)
-    return { deliveryReady: true as const, vapidPublicKey: vapid.publicKey };
+    return { deliveryReady: true as const, state:'ready', vapidPublicKey: vapid.publicKey };
   console.warn('camellia_notification_not_ready', { reason: 'operator_config' });
-  return { deliveryReady: false as const };
+  return { deliveryReady:false as const, state:cfg?.approved===true&&cfg.enabled===false?'disabled':'approval_required' };
 }
 type Req = {
   method?: string;
@@ -55,12 +55,10 @@ export default async function notificationSettings(req: Req, res: Res) {
     }
     const user = await requireEligibleUser(token, deps);
     if (req.method === 'GET') {
-      const row = await deps.db
-        .doc(`camellia_users/${user.uid}/profile/notification_preferences`)
-        .get();
+      const [row, registration] = await Promise.all([deps.db.doc(`camellia_users/${user.uid}/profile/notification_preferences`).get(),deps.db.doc(`camellia_users/${user.uid}/admin/notification_registration`).get()]);
       return res
         .status(200)
-        .json({ revision: row.data()?.revision ?? 0, ...(await deliveryStatus(deps.db)) });
+        .json({ revision: row.data()?.revision ?? 0, registered: registration.data()?.permission === 'granted', preferences:row.data()?.preferences??null, ...(await deliveryStatus(deps.db)) });
     }
     const body =
       req.body && typeof req.body === 'object' && !Array.isArray(req.body)

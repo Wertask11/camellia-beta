@@ -29,9 +29,11 @@ try {
   assert.equal((await deliverDueNotifications(db, driver, () => now)).rejected, 1, 'new week sends again');
   assert.equal((await db.doc(`camellia_users/${uid}/admin/notification_registration`).get()).exists, false, 'an ended browser subscription is forgotten');
   now += 86400000; reply = 'delivered';
-  assert.equal((await deliverDueNotifications(db, driver, () => now)).stopped_or_duplicate, 1, 'no registration, no send');
+  assert.deepEqual(await deliverDueNotifications(db,driver,()=>now),{},'ended registration is removed from the scheduler');
+  assert.equal(sent.length,4,'no registration means no additional provider call');
   await saveNotificationSettings(db, uid, { requested: false, topics: [], frequency: 'daily', updatedAt: '2026-12-08T00:00:00Z' }, null);
-  assert.equal((await deliverDueNotifications(db, driver, () => now)).skipped, 1, 'turning notifications off stops them');
+  assert.deepEqual(await deliverDueNotifications(db,driver,()=>now),{},'opted-out owner has no scheduled destinations');
+  assert.equal(sent.length,4,'opting out never sends another notification');
   console.log('PASS Web Push job on emulator: waits for operator approval, 1/day, 3/week, new week resumes, ended subscriptions removed, opt-out respected. Fake driver only.');
 } finally {
   for (const name of ['notification_recipients', 'notification_deliveries']) await db.recursiveDelete(db.collection(`${root}/${name}`));
