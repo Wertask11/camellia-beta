@@ -6,6 +6,7 @@ export const EXPIRY_COLLECTIONS = [
   'free_chat_days',
   'member_free_chat_days',
   'rate_windows',
+  'billing_rate_windows',
   'partner_rate_windows',
   'place_rate_windows',
   'referral_rate_windows',
@@ -14,6 +15,13 @@ export const EXPIRY_COLLECTIONS = [
   'ai_usage_receipts',
   'ai_request_receipts',
   'partner_shares',
+  'notification_deliveries',
+  'referral_codes',
+  'referral_grants',
+  'place_audit',
+  'place_scope_audit',
+  'billing_live_analytics_outbox',
+  'billing_test_analytics_outbox',
 ] as const;
 const millis = (v: unknown) =>
   v instanceof Date
@@ -45,9 +53,9 @@ export async function expiryCleanup(
   )
     throw new Error('INVALID_RETENTION_CURSOR');
   return db.runTransaction(async (tx) => {
-    const policy = (
-      await tx.get(db.doc(`${SERVER_ROOT}/config/retention`))
-    ).data()?.collections?.[collection];
+    const configuration = (await tx.get(db.doc(`${SERVER_ROOT}/config/retention`))).data();
+    if (configuration?.paused === true) throw new Error('RETENTION_PAUSED');
+    const policy = configuration?.collections?.[collection];
     if (
       policy?.approved !== true ||
       !Number.isSafeInteger(policy.retentionMs) ||
@@ -59,12 +67,13 @@ export async function expiryCleanup(
     )
       throw new Error('RETENTION_NOT_APPROVED');
     const now = options.now ?? Date.now(),
+      anchor=policy.anchor==='createdAt'?'createdAt':'expiresAt',
       asExpiry = (v: string) =>
-        collection === 'partner_shares' ? v : new Date(v);
+        (['partner_shares','referral_grants','place_audit','place_scope_audit'].includes(collection)||collection==='referral_codes'&&anchor==='createdAt') ? v : new Date(v);
     let query = db
       .collection(`${SERVER_ROOT}/${collection}`)
-      .where('expiresAt', '<=', asExpiry(new Date(now).toISOString()))
-      .orderBy('expiresAt')
+      .where(anchor, '<=', asExpiry(new Date(now-policy.retentionMs).toISOString()))
+      .orderBy(anchor)
       .orderBy(FieldPath.documentId())
       .limit(100);
     if (options.after)
@@ -73,11 +82,25 @@ export async function expiryCleanup(
         options.after.id,
       );
     const records = await tx.get(query),
-      eligible = records.docs.filter(
-        (d) =>
-          Number.isFinite(millis(d.data().createdAt)) &&
-          millis(d.data().createdAt) + policy.retentionMs <= now,
-      ),
+      eligible = records.docs.filter((d) => {
+        const value = d.data();
+        // The approved interval begins AFTER expiry. Unresolved provider outcomes are evidence, not garbage.
+        if (!Number.isFinite(millis(value.createdAt))) return false;
+        if(['place_audit','place_scope_audit','referral_grants'].includes(collection)&&value.reviewedClosed!==true)return false;
+        if(collection==='referral_grants'&&(Number(value.aiReservedYen??0)>0 || Number(value.reservedYen??0)>0))return false;
+        if(collection==='referral_codes' && value.revoked!==true)return false;
+        if(collection==='notification_deliveries'&&!['delivered','rejected','cancelled'].includes(value.state))return false;
+        if(collection.endsWith('analytics_outbox')&&!['http_accepted','http_rejected','suppressed'].includes(value.status))return false;
+        if (value.legalHold === true || value.retentionHold === true) return false;
+        if (collection === 'ai_usage_receipts') {
+          const usage = value.usage, estimate = value.estimate;
+          if (value.usageIncomplete === true || estimate?.status !== 'estimate' ||
+              !Number.isFinite(estimate.amountYen) || estimate.amountYen < 0 ||
+              !usage || !['input','output','thinking','cached'].every(k => Number.isSafeInteger(usage[k]) && usage[k] >= 0)) return false;
+        }
+        if (collection === 'ai_request_receipts' && !['success','error','aborted'].includes(value.state)) return false;
+        return Number.isFinite(millis(value[anchor])) && millis(value[anchor]) + policy.retentionMs <= now;
+      }),
       digest = createHash('sha256')
         .update(
           JSON.stringify({
@@ -96,7 +119,7 @@ export async function expiryCleanup(
         records.size === 100 && last
           ? {
               id: last.id,
-              expiresAt: new Date(millis(last.data().expiresAt)).toISOString(),
+              expiresAt: new Date(millis(last.data()[anchor])).toISOString(),
             }
           : undefined;
     if (!options.apply)

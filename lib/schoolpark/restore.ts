@@ -1,3 +1,4 @@
+import { expandConversationChunks } from './archive-chunks.js';
 import {validPlaceExperience} from '@/lib/place/experience';
 import {decodeConversation,validStoredSwitches} from '@/lib/conversation/persistence';
 import type {AIConversation} from '@/types';
@@ -21,6 +22,9 @@ export function restoreArchive(entries: Array<Record<string,unknown>>, base: Cam
       expected=new Set(meta.archiveKeys as string[]);
     }
   }
+  // Stale records outside the committed manifest must not prevent recovery of its complete snapshot.
+  if(expected)entries=entries.filter(entry=>entry.source!=='camellia-beta-localStorage'||typeof entry.archiveKey==='string'&&expected.has(entry.archiveKey));
+  entries=expandConversationChunks(entries);
   const seen=new Set<string>();
   for(const entry of entries) {
     if(entry.source!=='camellia-beta-localStorage')continue;

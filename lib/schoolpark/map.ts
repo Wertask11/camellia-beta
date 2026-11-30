@@ -1,3 +1,4 @@
+import { ARCHIVE_CHUNK_FORMAT } from './archive-chunks.js';
 import {encodeConversation} from '@/lib/conversation/persistence';
 import { jstParts } from '@/lib/memory/engine';
 import type { AnalyticsEvent, CamelliaState, Checkin } from '@/types';
@@ -77,7 +78,15 @@ function mapChat(state: CamelliaState) {
       at: message.createdAt,
       ...(message.provider ? { provider: message.provider } : {}),
     }));
-  return { messages, total: messages.length };
+  // The legacy dashboard projection is bounded independently of the complete per-thread archive.
+  // Old valid records can contain much longer text than today's composer permits.
+  const bounded:typeof messages=[];let bytes=0;
+  for(const message of messages.toReversed()){
+    const size=new TextEncoder().encode(JSON.stringify(message)).length;
+    if(bytes+size>650_000)break;
+    bounded.unshift(message);bytes+=size;
+  }
+  return { messages:bounded, total: messages.length,projectionLimited:bounded.length!==messages.length };
 }
 
 
@@ -132,7 +141,13 @@ function mapLocalStorageArchive(state: CamelliaState): SchoolParkDocument[] {
   groups.forEach(([kind, items]) => items.forEach((item, index) => {
     const id = item.id || item.date || String(index);
     const at = item.updatedAt || item.createdAt || state.updatedAt;
-    documents.push(importDocument(kind, id, item, at));
+    const content=JSON.stringify(item);
+    if(kind==='conversation' && new TextEncoder().encode(content).length>700_000){
+      const pieces=Array.from({length:Math.ceil(content.length/60_000)},(_,index)=>content.slice(index*60_000,(index+1)*60_000));
+      if(pieces.length>2000)throw new Error('ARCHIVE_RECORD_TOO_LARGE');
+      const segments=pieces.map((text,index)=>importDocument('conversation-segment',`${id}-${index}`,{owner:id,index,total:pieces.length,text},at));
+      documents.push(importDocument(kind,id,{id,archiveFormat:ARCHIVE_CHUNK_FORMAT,parts:segments.map(part=>part.data.archiveKey)},at),...segments);
+    }else documents.push(importDocument(kind, id, item, at));
   }));
   const archiveKeys=documents.map(item=>item.data.archiveKey as string);
   if(new Set(archiveKeys).size!==archiveKeys.length)throw new Error('ARCHIVE_ID_COLLISION');
