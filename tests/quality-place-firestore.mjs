@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import {createServer} from 'vite';import {initializeApp,deleteApp} from 'firebase-admin/app';import {getFirestore} from 'firebase-admin/firestore';
-assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8085','Local demo emulator only');
+assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8185','Local demo emulator only');
 const server=await createServer({configFile:false,root:process.cwd(),resolve:{alias:{'@':process.cwd()}},server:{middlewareMode:true,hmr:false}});const app=initializeApp({projectId:'demo-camellia'},'quality-place'),db=getFirestore(app);
 try{
  const {PlaceService}=await server.ssrLoadModule('/lib/place/service.ts');const {PLACE_DEMO_DATA}=await server.ssrLoadModule('/data/place-demo.ts');const service=new PlaceService(db),op={uid:'LOCAL-OPERATOR',operator:true},other={uid:'LOCAL-OTHER',operator:false};

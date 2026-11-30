@@ -3,7 +3,7 @@ import { createHmac } from 'node:crypto';
 import { createServer } from 'vite';
 import { initializeApp, deleteApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
-assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:8085', 'Local demo emulator only');
+assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:8185', 'Local demo emulator only');
 Object.assign(process.env, { CAMELLIA_BILLING_ENABLED: 'true', STRIPE_SECRET_KEY: 'sk_test_LOCAL', STRIPE_WEBHOOK_SECRET: 'whsec_LOCAL', STRIPE_PLUS_PRICE_ID: 'price_LOCAL', CAMELLIA_APP_URL: 'https://camellia.example' });
 const app = initializeApp({ projectId: 'demo-camellia' }, 'stripe-billing'), db = getFirestore(app);
 const server = await createServer({ configFile: false, root: process.cwd(), resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, hmr: false } });

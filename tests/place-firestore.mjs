@@ -28,7 +28,7 @@ const env = await initializeTestEnvironment({
   firestore: {
     rules: await readFile('tests/fixtures/schoolpark.firestore.rules', 'utf8'),
     host: '127.0.0.1',
-    port: 8085,
+    port: 8185,
   },
 });
 const { PlaceService } = await server.ssrLoadModule('/lib/place/service.ts');

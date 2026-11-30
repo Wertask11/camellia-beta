@@ -3,9 +3,9 @@ import {readFile} from 'node:fs/promises';
 import {createServer} from 'vite';
 import {initializeTestEnvironment,assertFails} from '@firebase/rules-unit-testing';
 import {collection,doc,getDocs,setDoc,writeBatch} from 'firebase/firestore';
-assert.match(process.env.FIRESTORE_EMULATOR_HOST??'',/^127\.0\.0\.1:8085$/,'Only the local demo emulator is allowed');
+assert.match(process.env.FIRESTORE_EMULATOR_HOST??'',/^127\.0\.0\.1:8185$/,'Only the local demo emulator is allowed');
 const server=await createServer({configFile:false,root:process.cwd(),resolve:{alias:{'@':process.cwd()}},server:{middlewareMode:true,hmr:false},appType:'custom'});
-const env=await initializeTestEnvironment({projectId:'demo-camellia',firestore:{host:'127.0.0.1',port:8085,rules:await readFile(new URL('./fixtures/schoolpark.firestore.rules',import.meta.url),'utf8')}});
+const env=await initializeTestEnvironment({projectId:'demo-camellia',firestore:{host:'127.0.0.1',port:8185,rules:await readFile(new URL('./fixtures/schoolpark.firestore.rules',import.meta.url),'utf8')}});
 try{
  const {mapCamelliaState}=await server.ssrLoadModule('/lib/schoolpark/map.ts');
  const {restoreArchive}=await server.ssrLoadModule('/lib/schoolpark/restore.ts');

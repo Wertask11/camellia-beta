@@ -12,14 +12,14 @@ import {
 import { doc, getDoc, collection, getDocs } from 'firebase/firestore';
 assert.equal(
   process.env.FIRESTORE_EMULATOR_HOST,
-  '127.0.0.1:8085',
+  '127.0.0.1:8185',
   'Local demo only',
 );
 const env = await initializeTestEnvironment({
     projectId: 'demo-camellia',
     firestore: {
       host: '127.0.0.1',
-      port: 8085,
+      port: 8185,
       rules: await readFile(
         new URL('./fixtures/schoolpark.firestore.rules', import.meta.url),
         'utf8',
@@ -36,7 +36,7 @@ const proxy = createTcpServer((socket) => {
     socket.destroy();
     return;
   }
-  const upstream = connect(8085, '127.0.0.1');
+  const upstream = connect(8185, '127.0.0.1');
   for (const link of [socket, upstream]) {
     sockets.add(link);
     link.on('close', () => sockets.delete(link));

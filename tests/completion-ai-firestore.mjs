@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { createServer } from 'vite';
 import { initializeApp, deleteApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
-assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:8085');
+assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:8185');
 const app = initializeApp({ projectId: 'demo-camellia' }, 'completion-ai'),
   db = getFirestore(app),
   root = 'camellia_admin/release_phase1',

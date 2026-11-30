@@ -6,8 +6,8 @@ import {initializeTestEnvironment,assertFails} from '@firebase/rules-unit-testin
 import {doc,setDoc,getDoc} from 'firebase/firestore';
 import {initializeApp,deleteApp} from 'firebase-admin/app';
 import {getFirestore} from 'firebase-admin/firestore';
-assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8085','Never run against production');
-const env=await initializeTestEnvironment({projectId:'demo-camellia',firestore:{host:'127.0.0.1',port:8085,rules:await readFile(new URL('./fixtures/schoolpark.firestore.rules',import.meta.url),'utf8')}});
+assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8185','Never run against production');
+const env=await initializeTestEnvironment({projectId:'demo-camellia',firestore:{host:'127.0.0.1',port:8185,rules:await readFile(new URL('./fixtures/schoolpark.firestore.rules',import.meta.url),'utf8')}});
 const server=await createServer({configFile:false,root:process.cwd(),resolve:{alias:{'@':process.cwd()}},server:{middlewareMode:true,hmr:false}});
 const app=initializeApp({projectId:'demo-camellia'},'partner-local-acceptance'),db=getFirestore(app),root='camellia_admin/release_phase1';
 try{

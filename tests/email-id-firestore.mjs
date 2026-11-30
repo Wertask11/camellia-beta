@@ -3,8 +3,8 @@ import {readFile} from 'node:fs/promises';
 import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
 import {doc,setDoc,getDoc} from 'firebase/firestore';
 import {createServer} from 'vite';
-assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8085');
-const env=await initializeTestEnvironment({projectId:'demo-camellia',firestore:{host:'127.0.0.1',port:8085,rules:await readFile(new URL('./fixtures/schoolpark.firestore.rules',import.meta.url),'utf8')}});
+assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8185');
+const env=await initializeTestEnvironment({projectId:'demo-camellia',firestore:{host:'127.0.0.1',port:8185,rules:await readFile(new URL('./fixtures/schoolpark.firestore.rules',import.meta.url),'utf8')}});
 const server=await createServer({configFile:false,resolve:{alias:{'@':process.cwd()}},server:{middlewareMode:true,hmr:false}});
 try{
  const uid='email-verified-local',at=new Date().toISOString(),path=`camellia_users/${uid}`;

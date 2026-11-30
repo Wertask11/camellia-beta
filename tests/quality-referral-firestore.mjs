@@ -11,14 +11,14 @@ import {
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 assert.equal(
   process.env.FIRESTORE_EMULATOR_HOST,
-  '127.0.0.1:8085',
+  '127.0.0.1:8185',
   'Local demo emulator only',
 );
 const env = await initializeTestEnvironment({
     projectId: 'demo-camellia',
     firestore: {
       host: '127.0.0.1',
-      port: 8085,
+      port: 8185,
       rules: await readFile(
         new URL('./fixtures/schoolpark.firestore.rules', import.meta.url),
         'utf8',
