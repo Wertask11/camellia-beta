@@ -16,7 +16,7 @@ try{
   const input=JSON.parse(await readFile(file,'utf8')),collections={};
   if(!input||typeof input!=='object'||Array.isArray(input)||!Object.keys(input).length)throw new Error('Invalid policy');
   for(const [name,value]of Object.entries(input)){
-   if(!EXPIRY_COLLECTIONS.includes(name)||!value||typeof value!=='object'||!Number.isSafeInteger(value.retentionMs)||value.retentionMs<=0||!['expiresAt','createdAt'].includes(value.anchor)||Object.keys(value).some(k=>!['retentionMs','anchor'].includes(k)))throw new Error('Invalid or unapproved policy field');
+   if(!EXPIRY_COLLECTIONS.includes(name)||!value||typeof value!=='object'||!Number.isSafeInteger(value.retentionMs)||value.retentionMs<=0||!['expiresAt','createdAt'].includes(value.anchor)||Object.keys(value).some(k=>!['retentionMs','anchor','requireInvoiceVerified'].includes(k))||value.requireInvoiceVerified!==undefined&&typeof value.requireInvoiceVerified!=='boolean')throw new Error('Invalid or unapproved policy field');
    collections[name]={...value,approved:true,approvedBy:approvedBy.trim(),approvedAt:new Date().toISOString()};
   }
   // Changing policies never resumes a stopped job. Delete still requires a fresh dry-run digest.

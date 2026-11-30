@@ -1,0 +1,57 @@
+{
+  "candidate": "97054133f6fdd979bf02fb8c12c1ef520803e4c8",
+  "scope": "build artifacts only; total/chunk sizes are NOT initial-route transfer or mobile timing",
+  "jsFiles": 10,
+  "largest": [
+    {
+      "path": "_next/static/chunks/page-BMmHGlhN.js",
+      "bytes": 1400027,
+      "gzipBytes": 427668
+    },
+    {
+      "path": "_next/static/chunks/index-C93zd6wd.js",
+      "bytes": 192518,
+      "gzipBytes": 55624
+    },
+    {
+      "path": "_next/static/chunks/framework-rtnueQ_9.js",
+      "bytes": 190152,
+      "gzipBytes": 58943
+    },
+    {
+      "path": "_next/static/chunks/app-route-prefetch-policy-A2uXSK6z.js",
+      "bytes": 937,
+      "gzipBytes": 487
+    },
+    {
+      "path": "sw.js",
+      "bytes": 904,
+      "gzipBytes": 550
+    },
+    {
+      "path": "_next/static/chunks/streamed-icons-C5rgyZrO.js",
+      "bytes": 772,
+      "gzipBytes": 487
+    },
+    {
+      "path": "_next/static/chunks/rolldown-runtime-QTnfLwEv.js",
+      "bytes": 694,
+      "gzipBytes": 423
+    },
+    {
+      "path": "_next/static/chunks/layout-segment-context-exa0sMZ9.js",
+      "bytes": 494,
+      "gzipBytes": 340
+    },
+    {
+      "path": "_next/static/5d1426fd-ee12-4736-a863-b92bb293acb1/_buildManifest.js",
+      "bytes": 159,
+      "gzipBytes": 121
+    },
+    {
+      "path": "_next/static/5d1426fd-ee12-4736-a863-b92bb293acb1/_ssgManifest.js",
+      "bytes": 76,
+      "gzipBytes": 60
+    }
+  ]
+}

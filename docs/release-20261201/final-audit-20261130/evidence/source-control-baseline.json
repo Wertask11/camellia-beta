@@ -1,0 +1,337 @@
+{
+  "capturedUTC": "2026-11-30T05:27:59.116928+00:00",
+  "baseline": "930c0d8a84dd331c977f8fb31e72bde5558f5297",
+  "branch": "fix/camellia-final-acceptance-20261130",
+  "main": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOUOEema9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/Wertask11/camellia-beta/git/refs/heads/main",
+    "object": {
+      "sha": "930c0d8a84dd331c977f8fb31e72bde5558f5297",
+      "type": "commit",
+      "url": "https://api.github.com/repos/Wertask11/camellia-beta/git/commits/930c0d8a84dd331c977f8fb31e72bde5558f5297"
+    }
+  },
+  "fixedPreview": {
+    "ref": "refs/heads/codex/camellia-alpha-release-candidate",
+    "node_id": "REF_kwDOUOEemdoAMXJlZnMvaGVhZHMvY29kZXgvY2FtZWxsaWEtYWxwaGEtcmVsZWFzZS1jYW5kaWRhdGU",
+    "url": "https://api.github.com/repos/Wertask11/camellia-beta/git/refs/heads/codex/camellia-alpha-release-candidate",
+    "object": {
+      "sha": "408073f6f1a7b23d80b63b9f2487eb93b12f2a05",
+      "type": "commit",
+      "url": "https://api.github.com/repos/Wertask11/camellia-beta/git/commits/408073f6f1a7b23d80b63b9f2487eb93b12f2a05"
+    }
+  },
+  "openPRs": [
+    {
+      "baseRefName": "fix/camellia-stripe-mode-isolation-20261120",
+      "headRefName": "fix/camellia-retention-unknown-usage-20261120",
+      "headRefOid": "d401f9355d0736d87374e8dcd3bc2e02b87bf8d9",
+      "number": 104,
+      "title": "fix(retention): 実AI台帳の不明使用量と旧leaseを保全"
+    },
+    {
+      "baseRefName": "feat/camellia-final-integration-20261120",
+      "headRefName": "fix/camellia-stripe-mode-isolation-20261120",
+      "headRefOid": "38dd2bebdfb7bd1ca760c674385eb824419ded01",
+      "number": 103,
+      "title": "fix(billing): Stripeテストと本番の台帳・権利を分離"
+    },
+    {
+      "baseRefName": "feat/camellia-referral-history-20261120",
+      "headRefName": "feat/camellia-final-integration-20261120",
+      "headRefOid": "f93ac2a2d5e34b69761e7c1ce1f9f792ea376c98",
+      "number": 102,
+      "title": "fix(release): 最終候補の統合・保持削除・紹介計測を検証"
+    },
+    {
+      "baseRefName": "feat/camellia-retention-lifecycle-20261120",
+      "headRefName": "feat/camellia-referral-history-20261120",
+      "headRefOid": "d65af7dbf22babda9fdefc7028b23d95dd4e2002",
+      "number": 101,
+      "title": "feat(referral): 本人の履歴・取消と永久装飾のページング"
+    },
+    {
+      "baseRefName": "feat/camellia-plus-conversation-policy-20261119",
+      "headRefName": "feat/camellia-retention-lifecycle-20261120",
+      "headRefOid": "5770e9b53e6f6810f5d7ac4e15e0491414b56e85",
+      "number": 100,
+      "title": "feat(retention): 終了レビュー付き台帳削除と権利保護を接続"
+    },
+    {
+      "baseRefName": "feat/camellia-billing-management-20261119",
+      "headRefName": "feat/camellia-plus-conversation-policy-20261119",
+      "headRefOid": "6f2b90e1c6a83cb3cc9f146b4413822bbeca7852",
+      "number": 99,
+      "title": "feat(plus): 承認済み会話条件を契約単位で保存・適用する"
+    },
+    {
+      "baseRefName": "feat/camellia-release-integration-20261119",
+      "headRefName": "feat/camellia-billing-management-20261119",
+      "headRefOid": "0a4f4fd50f5659d07d62bcef9d8af10b2c64e170",
+      "number": 98,
+      "title": "fix(billing): 記録削除後も本人確認だけで履歴・解約へ進める"
+    },
+    {
+      "baseRefName": "feat/camellia-billing-analytics-20261119",
+      "headRefName": "feat/camellia-release-integration-20261119",
+      "headRefOid": "7de7d4a157d74abbdd3f077f631421cc7a29bbc5",
+      "number": 97,
+      "title": "fix(release): 統合試験・紹介AI枠分離・40項目の公開判定を記録"
+    },
+    {
+      "baseRefName": "feat/camellia-trial-token-budget-20261119",
+      "headRefName": "feat/camellia-billing-analytics-20261119",
+      "headRefOid": "446f3f510257627dd76e4b2644b3d980ec218d42",
+      "number": 96,
+      "title": "feat(analytics): 支払い完了の配送・帰属・本人による計測停止を接続"
+    },
+    {
+      "baseRefName": "feat/camellia-release-controls-20261119",
+      "headRefName": "feat/camellia-trial-token-budget-20261119",
+      "headRefOid": "3ee94738eece36a92a49e064b7ea4a01a9103bb0",
+      "number": 95,
+      "title": "feat(referral): 専用AIのtoken枠・精算・未使用予算返却を接続"
+    },
+    {
+      "baseRefName": "fix/camellia-react-security-20261119",
+      "headRefName": "fix/camellia-dependency-security-20261119",
+      "headRefOid": "b95a0f5822228bee9d511f53cabdabe6ad135863",
+      "number": 94,
+      "title": "fix(security): 画像解析・通信・ビルド依存の重大／高リスクを修正"
+    },
+    {
+      "baseRefName": "feat/camellia-place-intake-20261119",
+      "headRefName": "feat/camellia-release-controls-20261119",
+      "headRefOid": "ce886da3b40b71973e91c5371c66c4ac4133ebfc",
+      "number": 93,
+      "title": "fix(release): 新規受付の承認条件と既存権利の保護を統一"
+    },
+    {
+      "baseRefName": "feat/camellia-web-push-20261119",
+      "headRefName": "feat/camellia-place-intake-20261119",
+      "headRefOid": "cfc7ddad1149b03a2530e4d7c01382bc827bbd64",
+      "number": 92,
+      "title": "feat(place): 掲載相談・非公開審査・店舗担当割当を接続"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "fix/camellia-react-security-20261119",
+      "headRefOid": "3c786d2d3e17f90fdeb3930f8b52ee08f192e1a5",
+      "number": 91,
+      "title": "Security: patch React RSC 19.2.6 to 19.2.9 without feature changes"
+    },
+    {
+      "baseRefName": "fix/camellia-member-free-limit-20261119",
+      "headRefName": "feat/camellia-web-push-20261119",
+      "headRefOid": "4dc1d6b3c74261f948f46b667533379faf05a804",
+      "number": 90,
+      "title": "Notifications: opt-in Web Push, protected dispatcher and delivery controls"
+    },
+    {
+      "baseRefName": "feat/camellia-referral-id-20261119",
+      "headRefName": "fix/camellia-member-free-limit-20261119",
+      "headRefOid": "464544ec6165fa5048e990479d9143a611339fc6",
+      "number": 89,
+      "title": "Free AI: enforce 30 per JST day after ID acquisition and explain limits"
+    },
+    {
+      "baseRefName": "feat/camellia-share-runtime-20261119",
+      "headRefName": "feat/camellia-referral-id-20261119",
+      "headRefOid": "e7369e265f948fddaa6d2c3bf9eb0ec187d47e50",
+      "number": 88,
+      "title": "Referral: verified email ID, anonymous registration proof and fail-closed launch policy"
+    },
+    {
+      "baseRefName": "feat/camellia-stripe-checkout-20261119",
+      "headRefName": "feat/camellia-share-runtime-20261119",
+      "headRefOid": "353345efae8b59720ab0114a1f065feea2543461",
+      "number": 87,
+      "title": "Sharing: explicit link issuance, anonymous view and protected revocation"
+    },
+    {
+      "baseRefName": "feat/camellia-stripe-bridge-20261119",
+      "headRefName": "feat/camellia-stripe-checkout-20261119",
+      "headRefOid": "ed21af14d9c47900068f2ccdcb7b6fe82115e0f0",
+      "number": 86,
+      "title": "Stripe: guarded Checkout, billing history and cancellation"
+    },
+    {
+      "baseRefName": "feat/camellia-release-foundation-20261119",
+      "headRefName": "feat/camellia-stripe-bridge-20261119",
+      "headRefOid": "2be3daffd4f5e6ef6607a65b06f6d84404cbbc34",
+      "number": 85,
+      "title": "Stripe: verify signed canonical invoices and protect payment analytics"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/camellia-release-foundation-20261119",
+      "headRefOid": "b8bef2350516db5a00b68cf7fba7423426cc6e2e",
+      "number": 84,
+      "title": "Release foundation: December launch audit and free plan copy"
+    }
+  ],
+  "recentMerged": [
+    {
+      "mergeCommit": {
+        "oid": "930c0d8a84dd331c977f8fb31e72bde5558f5297"
+      },
+      "mergedAt": "2026-11-26T09:28:54Z",
+      "number": 123,
+      "title": "Billing: never use sandbox (test-mode) records with live Stripe keys"
+    },
+    {
+      "mergeCommit": {
+        "oid": "7f147fd631c9ebe1a6884a5aeaf164172ff6500d"
+      },
+      "mergedAt": "2026-11-26T09:19:42Z",
+      "number": 122,
+      "title": "Placeの一覧を読み込み中に「場所はまだありません」と出ないようにする"
+    },
+    {
+      "mergeCommit": {
+        "oid": "8e5ad9ccfc54c9200bd13275352f4f5c1ac65a50"
+      },
+      "mergedAt": "2026-11-26T09:20:02Z",
+      "number": 121,
+      "title": "AI: apply the Free plan's 30 replies per day after login, and say when the limit is reached"
+    },
+    {
+      "mergeCommit": {
+        "oid": "9f4b475eac8c945704878124260122b9c2f53c8b"
+      },
+      "mergedAt": "2026-11-26T09:11:55Z",
+      "number": 120,
+      "title": "Plus: prevent double subscriptions, show payment return and cancellation; update React (security)"
+    },
+    {
+      "mergeCommit": {
+        "oid": "96ec5e32232fcb0314678c21cacae429c60ee040"
+      },
+      "mergedAt": "2026-11-26T06:19:27Z",
+      "number": 119,
+      "title": "Place：下書きのうち公式情報を確認できた7件を公開できるようにする"
+    },
+    {
+      "mergeCommit": {
+        "oid": "bfd78a19b47ffe34555952cb541a753fd1e3f161"
+      },
+      "mergedAt": "2026-11-26T05:58:21Z",
+      "number": 118,
+      "title": "全体確認で見つかった小さな不具合を直す（気分ボタンの改行・画像切れ・Googleのエラー）"
+    },
+    {
+      "mergeCommit": {
+        "oid": "a689776d3cda4cca81af8ad6c9dff24e43655bce"
+      },
+      "mergedAt": "2026-11-26T05:00:53Z",
+      "number": 117,
+      "title": "規約・プライバシーポリシー・特商法表記を有料開始向けに完成、購入前の確認画面を追加"
+    },
+    {
+      "mergeCommit": {
+        "oid": "81d9f78f883fdcc776010b828713c44bde4a10f2"
+      },
+      "mergedAt": "2026-11-26T04:47:50Z",
+      "number": 116,
+      "title": "My: 招待を始めたら、自分の招待リンクを作って共有できるようにする"
+    },
+    {
+      "mergeCommit": {
+        "oid": "d9783caf142279f5cdbad40ada7df983207ad8b9"
+      },
+      "mergedAt": "2026-11-26T04:24:32Z",
+      "number": 115,
+      "title": "My: プランの表示を分かりやすく＋通知が準備中のままになる理由をログに出す"
+    },
+    {
+      "mergeCommit": {
+        "oid": "8d04d83437a541fe9c81158f65ef701461157658"
+      },
+      "mergedAt": "2026-11-26T03:00:45Z",
+      "number": 114,
+      "title": "掲載管理: 見出しと一覧のあいだの大きな空白をなくす"
+    },
+    {
+      "mergeCommit": {
+        "oid": "f6d74da44285bd84dbf6ba69d49a7c7f54113642"
+      },
+      "mergedAt": "2026-11-26T02:48:03Z",
+      "number": 113,
+      "title": "Place：所要時間が未入力のとき「時間は自由に」と出さない"
+    },
+    {
+      "mergeCommit": {
+        "oid": "fb475dd8f83c0c27b536b49987112836b0a77039"
+      },
+      "mergedAt": "2026-11-25T10:55:28Z",
+      "number": 112,
+      "title": "Place：一覧を複合索引なしで読めるようにする"
+    },
+    {
+      "mergeCommit": {
+        "oid": "fbfd71981aadf39b1610661f8fecf606434ad032"
+      },
+      "mergedAt": "2026-11-25T10:45:48Z",
+      "number": 111,
+      "title": "Place：本番の一覧に必要なFirestoreの索引を追加する"
+    },
+    {
+      "mergeCommit": {
+        "oid": "61be7f33fed76873e1f9adf1bef0e4f645611bbf"
+      },
+      "mergedAt": "2026-11-25T10:37:46Z",
+      "number": 110,
+      "title": "Place：確認済みの紹介14件を本番で公開する"
+    },
+    {
+      "mergeCommit": {
+        "oid": "67c63993e25137929904b506b9d8b976793df2ed"
+      },
+      "mergedAt": "2026-11-25T09:29:36Z",
+      "number": 109,
+      "title": "Place：福岡の紹介26件を下書きとして入れる"
+    },
+    {
+      "mergeCommit": {
+        "oid": "2272b244f579bdeb0ad2bdf36a6a367bb4196775"
+      },
+      "mergedAt": "2026-11-25T08:50:12Z",
+      "number": 108,
+      "title": "リリース準備：Plusの共有、友だち招待、通知（Web Push）、保存期間、設定手順"
+    },
+    {
+      "mergeCommit": {
+        "oid": "567a815b05a6cd5819382d1824d294746b5eb9cb"
+      },
+      "mergedAt": "2026-11-25T08:23:12Z",
+      "number": 107,
+      "title": "Place: 訂正・削除の依頼窓口、医療系の除外、規約の追記／Stripe: 他商品の通知を受け流す"
+    },
+    {
+      "mergeCommit": {
+        "oid": "9fe5ef6e7f6c81a4a7fba4e6a5297a943631568b"
+      },
+      "mergedAt": "2026-11-25T07:59:25Z",
+      "number": 106,
+      "title": "Plus: Stripeの決済（申し込み・解約画面・Webhook）をつなぐ"
+    },
+    {
+      "mergeCommit": {
+        "oid": "5b2dc1e548fc0e75dfb3030689b9b4cd02770ce8"
+      },
+      "mergedAt": "2026-11-25T04:25:15Z",
+      "number": 105,
+      "title": "Place: お店とのやりとりなしで載せられる「紹介」掲載を追加"
+    },
+    {
+      "mergeCommit": {
+        "oid": "fe7f85947a0799f9b4d4097e34c389839c3f7ec1"
+      },
+      "mergedAt": "2026-11-18T06:58:19Z",
+      "number": 83,
+      "title": "Use supplied Camellia flower artwork for home screen icons"
+    }
+  ],
+  "issues": []
+}

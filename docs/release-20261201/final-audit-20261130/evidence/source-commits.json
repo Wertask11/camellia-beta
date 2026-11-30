@@ -1,0 +1,8 @@
+97054133f6fdd979bf02fb8c12c1ef520803e4c8 fix(release): preserve unreconciled AI evidence and document optional billing analytics
+420080e7567cefba1839fa47d50d379c12b0d02f test(release): verify cross-feature boundaries and six mobile widths
+b2a493516994e8a0bfd0332872ed37fd16719895 fix(experience): preserve shared links and improve public Place choices
+815783162dd0969ae2bde8bac8945d60dfbd52b9 fix(referral): connect verified email trials and permanent reward history
+0171f354c1c7d02a23e14d110b26590233e040f7 fix(billing): isolate Stripe modes and preserve existing contract management
+7ca7fd66dcaa15e1d0a871b3a1d07415f8f1efe2 fix(notifications): diagnose readiness and protect multi-device subscriptions
+efb62bf0b6e32a8b6bde92fdfecfb9d27946d7fd fix(data): preserve saved Fortune and complete oversized conversation archives
+ba420824830b4ccd458ef898fc9c51bb8f3b05a5 fix(security): patch high-risk dependencies and isolate emulator port

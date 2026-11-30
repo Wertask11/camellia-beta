@@ -6,7 +6,7 @@ out=pathlib.Path(os.environ.get('CONVERSATION_V3_BROWSER_OUTPUT','work/conversat
 results=[]
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage'])
- for width,height in [(375,812),(390,844),(412,915),(768,1024),(1280,900)]:
+ for width,height in [(w,900) for w in json.loads(os.environ.get('CAMELLIA_BROWSER_WIDTHS','[375,390,412,768,1280]'))]:
   context=browser.new_context(viewport={'width':width,'height':height},timezone_id='Asia/Tokyo',reduced_motion='reduce');page=context.new_page();errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)));context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort())
   page.set_default_timeout(20000);page.set_default_navigation_timeout(60000)

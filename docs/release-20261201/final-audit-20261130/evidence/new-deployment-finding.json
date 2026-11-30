@@ -1,0 +1,8 @@
+{
+  "id": "DEP-01",
+  "priority": "P1 Preview blocker, fixed in candidate",
+  "cause": "New billing-analytics native API increased the candidate from 12 to 13 functions; Hobby limit is 12. Confirmed by owner screenshot.",
+  "fix": "Exact public URL rewrite to existing membership function, 12 native entries; chat/free-chat/raw webhook remain independent; Node24 pinned.",
+  "verified": "Vercel candidate success, stable Preview publication success, local boundary test and CI success",
+  "productionChanged": false
+}

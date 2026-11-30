@@ -1,0 +1,13 @@
+{
+  "capturedUTC": "2026-11-30T05:22:03.072Z",
+  "project": 594848,
+  "kind": "read-only aggregate; actual ingestion, not current commit acceptance",
+  "timezone": "UTC",
+  "scope": "production host; internal/test traffic included; query returned Nov23–30",
+  "result": [
+    {
+      "type": "text",
+      "text": "Date|check_complete|conversation_response_received|place_view\n2026-11-23|0|0|0\n2026-11-24|0|0|0\n2026-11-25|0|0|0\n2026-11-26|3|0|3\n2026-11-27|0|0|0\n2026-11-28|0|0|0\n2026-11-29|0|0|0\n2026-11-30 (partial)|0|2|0\n\nNote: rows marked \"(partial)\" cover an interval that is still in progress as of the query time, so their values are incomplete. Timezone: UTC."
+    }
+  ]
+}
