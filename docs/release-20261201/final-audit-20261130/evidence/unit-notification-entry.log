@@ -1,0 +1,483 @@
+
+> sites-project@0.1.0 test
+> node tests/run-unit.mjs
+
+1:43:35 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS server receipt/timestamp dedup, registration result privacy, owner-switch rejection, retryable failure retained. Analytics transport is a fixture.
+1:43:36 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS 12 native functions, unchanged public URLs via exact rewrite, ordinary membership, Cron auth, verified owner-only analytics stop and payload allowlist. Local handler fixture only.
+1:43:36 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS final release: saved Fortune identity, VAPID pair integrity, explicit purchase confirmation, analytics PII exclusion and real refund amounts, event-time release attribution. Synthetic local inputs only.
+PASS standalone Place CommonJS load, no alias/client data, preserved JST recommendation behavior
+place introductions: ok
+Place index setup PASS: production + Place flag only, 2 additive definitions, idempotent, preserves unrelated indexes, sanitized failures. Live cloud writes NOT tested.
+PASS Stripe: off unless fully configured, signature/tolerance/altered-body checks, invoice paid/failed (old and new API shapes), cancel/expire/refund mapping, unrelated events ignored. No real Stripe call.
+camellia_push_provider_failed { status: 500, reason: 'provider_server' }
+PASS Web Push: off unless configured, valid ES256 VAPID JWT, push-service allowlist, no payload, delivered/rejected/unknown mapping. No real push sent.
+PASS verified completion handoff: stable event, same-UID-only consumption, matching acknowledgement, bounded expiry, safe projection and storage failures. No real Auth or analytics transmission.
+1:43:41 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS unverified email cannot read saved Place/operator status/share list or write share revocation/notification stop; five real handlers verify revocation then reject before private storage. Injected token verifier only.
+1:43:42 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS registration-free plan without network, paid/trial validation and expiry, fixed 500 JPY, stopped checkout/share, stale-UID response refusal, public-catalog-only match reasons. No payment or real store claim.
+1:43:42 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS email verification driver, consent without fake birthday, same-UID explicit linking, changed-account/mismatched-email/expiry/unverified refusal, callback scrubbing and sanitized errors. Adapter only, no real email sent.
+PASS explicit verified-UID handover, cross-account/method/stale source refusal, tombstones/current settings/paid rights preserved, no analytics replay, quarantine/failure retry, owner-only completion and Free delete cleanup. Cloud confirmation is separately exercised in SDK/emulator tests.
+PASS signed daily HttpOnly capability, same-origin/forged-IP denial, JST reset, 30 owner limit, isolated local Free loading/backup and foreign-account rejection. No real provider or auth.
+1:43:45 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+camellia_billing_webhook_unavailable { status: 400, stage: 'verification_or_storage' }
+PASS unconfigured checkout/payment webhook fails closed; forged signature never touches storage or creates Plus. No processor or payment simulated as real.
+1:43:46 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS fixed-origin operator return hint, expiry/clear, no new OAuth callback, stopped referral capture strips URL without acceptance; public campaign remains stopped. No real login.
+1:43:48 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS fixed-origin operator return hint, expiry/clear; authentication state is separately verified by existing OAuth.
+camellia_provider_usage {
+  model: 'gemini-test',
+  attempt: 1,
+  outcome: 'success',
+  durationMs: 0,
+  usage: { input: 100, output: 20, thinking: 50, cached: 10, total: 170 }
+}
+camellia_provider_usage {
+  model: 'gemini-test',
+  attempt: 1,
+  outcome: 'error',
+  durationMs: 0,
+  usage: { input: 100, output: 20, thinking: 50, cached: 10, total: 170 }
+}
+camellia_provider_usage {
+  model: 'gemini-test',
+  attempt: 1,
+  outcome: 'safety_block',
+  durationMs: 0,
+  usage: { input: 100, output: 20, thinking: 50, cached: 10, total: 170 }
+}
+camellia_provider_usage {
+  model: 'gemini-test',
+  attempt: 1,
+  outcome: 'aborted',
+  durationMs: 0,
+  usage: {
+    input: null,
+    output: null,
+    thinking: null,
+    cached: null,
+    total: null
+  }
+}
+camellia_provider_usage {
+  model: 'gemini-test',
+  attempt: 1,
+  outcome: 'success',
+  durationMs: 0,
+  usage: {
+    input: null,
+    output: null,
+    thinking: null,
+    cached: null,
+    total: null
+  }
+}
+camellia_usage_observation_unavailable { stage: 'record' }
+PASS runtime numeric metadata, cumulative stream counters, thinking/cache estimates, incomplete/invalid pricing, failed/safety/aborted attempts, observation failure leaves Free usable, verified request identity, invalid and duplicate IDs, urgent safety before reservation. Provider response is injected, not live Gemini.
+PASS same-owner additive restore, tombstone protection, no analytics replay/settings rollback, unknown-version and foreign-owner rejection, exact original backup and idempotent import.
+PASS fixed value enums, private body/name/Check/Memory/referral exclusion, URL secret stripping, optional Check funnel and D7/D30 definitions. Not cloud ingestion or measured retention.
+PASS missing business decisions have no defaults; public campaign stopped and no issuance/grant route.
+PASS explicit notification topics/frequency/off, generic lock-screen copy, delivery stopped; numeric-only usage, invalid metadata, unconfigured prices and estimates distinguished from invoices.
+1:43:53 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS explicit private experience, optional Memory, no automatic Check/AI/posting, no demo visit, archive v4 roundtrip, old-reader fail-closed and exact pre-v4 backup.
+1:43:54 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS strict price/time/service/reservation/opening constraints, unknown facts, JST overnight and holidays, optional expiring benefits, equal sectors, private proof exclusion.
+1:43:54 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS catalog-only no-Check journey, nonce/account binding, additive one-time adoption, expiry, upgrade to real Check, and strict manual recommendation constraints.
+1:43:55 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS verified-only membership, expiry and trial distinction, catalog-only explicit share input, preview-only API creates zero links, unavailable checkout never claims payment.
+1:43:56 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS safe catalog-only guest choices, bounded expiry, OAuth binding, additive archive round-trip, private-data-free local intents, sponsorship-independent ranking.
+1:43:57 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS guest storage: bounded fixed fields, reload, expiry, cancel/retry, one-use cross-tab LINE handoff, account binding and clear
+PASS registered handoff: existing store unchanged before consent, owned adoption once, original ID/time, persisted receipt, no duplicate completion/resume
+1:43:59 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS stream JSON/Unicode framing, blocked chunk, missing done, error, per-model generation, shared Safety/Auth/quota gates, one-RPC bounded context, pending/retry/legacy history and numeric-only analytics (synthetic dependencies; not live Gemini).
+PASS durable delivery: real failure pending, receipt-only success, reload retry/dedupe/time, DNT, identity, quota/corruption, 400, reset race, multiple tabs; session idle/JST/account boundaries. Transport is synthetic, not ingestion.
+1:44:01 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS public SDK hook/HTTP receipt contract, identity switch/logout, stable UUID/timestamp, final SDK allowlist, nested URL stripping, privacy enums, model/Circle/Place sanitization, optout suppression/delete. SDK and HTTP are isolated, not live ingestion.
+1:44:01 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS 20 paired server prompt routes (synthetic generation; live response quality UNVERIFIED)
+PASS invalid model allowlist rejects before context/quota/provider; old client defaults safely
+PASS Safety × 2 styles × 6 boundaries; identical common replies, no generation
+PASS distinct Action policies plus shared catalog/listening allowlist
+PASS model switching cannot reset shared user quota
+PASS provider failures are common across styles
+PASS legacy preservation, YURA 3 turns → Lactone 3 turns → YURA, markers and retry attribution
+PASS additive persisted switch metadata, legacy-readable messages and exact positioned restoration
+PASS local validation + archive/restore round-trip + preferred model (synthetic, not real login/Firestore acceptance)
+PASS model analytics allowlist rejects arbitrary identifiers and private content
+1:44:03 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+1:44:03 PM [vite] (client) [optimizer] scanning dependencies...
+PASS UI/store YURA 3 turns → Lactone 3 turns → YURA; same-thread context, Library and reload preference
+PASS legacy history retained; failed-request retry keeps original model, selected model/error remain independent
+PASS Memory requires explicit confirmation; markers never enter provider history (synthetic only)
+1:44:05 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS storage: four broken collections, mixed records, invalid JSON preserved, no unsafe sync, quota caught, memory preserved/retry, deletion removes Fortune answers. Local-only synthetic data.
+1:44:06 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS Fortune: local profile/date scope, no B inheritance, unowned legacy quarantine, clear all answers only at explicit personal delete. No real account/auth operations.
+camellia_eligibility_unavailable { stage: 'token_service' }
+camellia_eligibility_unavailable { stage: 'token_service' }
+camellia_eligibility_unavailable { stage: 'profile_storage' }
+camellia_eligibility_unavailable { stage: 'configuration' }
+PASS 18 eligibility cases and status labels: Admin revocation flag, anonymous, profile/consent and no provider calls on rejection (synthetic local dependencies; NOT real OAuth/revocation acceptance).
+1:44:07 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+attribution: PASS (entry retention, funnel, new session, privacy, stable event ID)
+1:44:08 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+Auth callback: PASS (LINE cancellation/error notice path, pending login cleanup, unrelated URL preservation, normal entry).
+1:44:08 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+β2: PASS (no Circle/Place actions or offers while coming soon, Camelliaに話す opens the conversation, a deleted person stays deleted across devices).
+check entry: PASS (6 cases)
+check UI: PASS (five existing moods, clear question, no competing completion/details before first tap)
+1:44:11 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+StrictMode Check interaction: PASS (chips with ✓/aria-pressed, sleep saved as a number, folded summary, flag ON/OFF same event order, view/start/complete order, rerender, explicit reopen, mood-only/details, double-save guard, persistence, UTM). PostHog/Firestore delivery is mocked.
+1:44:14 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+{"case":1,"input":"今日仕事で上司に怒られて最悪だった","intent":"LISTEN","topics":["WORK","ANGER"],"card":false,"circle":false,"reply":"それは嫌だったね。すぐに整理しなくていいから、話したいところから聞かせて。","context":false}
+{"case":2,"input":"私も悪かったんだけどね","intent":"REFLECT","topics":["OTHER"],"card":false,"circle":false,"reply":"自分にも悪いところがあったと思うことと、怒られてつらかったことは、分けて考えてもよさそう。どちらも本当でいいと思う。","context":true}
+{"case":3,"input":"どうしたらいいと思う？","intent":"ADVICE","topics":["OTHER"],"card":true,"circle":false,"reply":"すぐに正解を決めず、今いちばん困っていることから一緒に考えよう。必要なら小さな選択肢も置いておきます。","context":false}
+{"case":4,"input":"明日デートなんだけど何着ていこうかな","intent":"ACTION","topics":["LOVE","BEAUTY"],"card":true,"circle":false,"reply":"明日のデート、楽しみと少し迷う気持ちがありそうだね。相手にどう見えるかより、自分が落ち着ける服を軸に選んでみるのはどうかな。","context":false}
+{"case":5,"input":"なんか暇","intent":"ACTION","topics":["FUN"],"card":true,"circle":false,"reply":"今の気分に合いそうな、小さな選択をひとつだけ置いておきます。","context":false}
+{"case":6,"input":"最近将来のこと考えると不安","intent":"LISTEN","topics":["ANXIETY"],"card":false,"circle":false,"reply":"将来のことを考えると、不安が膨らむこともあるよね。今は答えを出さず、その不安をここに置いてもいいよ。","context":false}
+{"case":7,"input":"今日めっちゃ嬉しいことあった！","intent":"LISTEN","topics":["HAPPINESS"],"card":false,"circle":false,"reply":"それはいい一日だったんだね。うれしさがこちらにも伝わってくるよ。","context":false}
+{"case":8,"input":"眠れない","intent":"LISTEN","topics":["SLEEP"],"card":false,"circle":false,"reply":"眠れないんだね。時計を気にするほど焦ることもあるよね。今は話していたい？","context":false}
+{"case":9,"input":"別にアドバイスはいらない、話聞いてほしい","intent":"LISTEN","topics":["OTHER"],"card":false,"circle":false,"reply":"うん、聞いてるよ。もう少し話したくなったら、そのまま続けて。","context":false}
+{"case":10,"input":"誰かと話したい","intent":"CONNECT","topics":["OTHER"],"card":false,"circle":false,"reply":"誰かと話したいんだね。よければ、このまま私に話してみて。聞いてほしいだけでも大丈夫だよ。","context":false}
+{"case":11,"input":"最近肌荒れが気になる","intent":"LISTEN","topics":["BEAUTY"],"card":false,"circle":false,"reply":"肌の変化が気になっているんだね。いつ頃から気になり始めたのか、話したければ聞くよ。","context":false}
+{"case":12,"input":"運動したいけど今日は疲れてる","intent":"ACTION","topics":["HEALTH","EXERCISE"],"card":true,"circle":false,"reply":"動きたい気持ちと、今日は疲れている感覚の両方を大事にしてよさそう。負担の小さい選択をひとつ置いておきます。","context":false}
+{"case":13,"input":"勉強しないといけないけどやる気出ない","intent":"LISTEN","topics":["STUDY"],"card":false,"circle":false,"reply":"やらなきゃと思うほど、動き出しにくくなる日もあるよね。今日はその気持ちを話すだけでも大丈夫。","context":false}
+{"case":14,"input":"今日は何もしたくない","intent":"LISTEN","topics":["OTHER"],"card":false,"circle":false,"reply":"今日は何もしたくないんだね。何もしないまま、ここにいるだけでも大丈夫。","context":false}
+{"case":15,"input":"お腹すいた","intent":"LISTEN","topics":["FOOD"],"card":false,"circle":false,"reply":"お腹すいたんだね。今食べたいもの、何か浮かんでる？","context":false}
+{"case":16,"input":"仕事辞めようか迷ってる","intent":"ADVICE","topics":["WORK","ANXIETY"],"card":true,"circle":false,"reply":"辞めるかどうかは大きな決断だね。今日は結論を急がず、「続けてつらいこと」と「変われば続けられそうなこと」を分けてみると考えやすくなります。","context":false}
+{"case":17,"input":"友達と喧嘩した","intent":"LISTEN","topics":["FRIEND"],"card":false,"circle":false,"reply":"友達との喧嘩って、怒りだけじゃなく寂しさも残ることがあるよね。どんなことがあったの？","context":false}
+{"case":18,"input":"彼氏とうまくいってない","intent":"LISTEN","topics":["RELATIONSHIP","LOVE"],"card":false,"circle":false,"reply":"大切な人とうまくいかない感じがあるんだね。簡単に割り切れないよね。","context":false}
+{"case":19,"input":"今日は最高の一日だった","intent":"LISTEN","topics":["HAPPINESS"],"card":false,"circle":false,"reply":"それはいい一日だったんだね。うれしさがこちらにも伝わってくるよ。","context":false}
+{"case":20,"input":"さっきの話なんだけどさ","intent":"LISTEN","topics":["OTHER"],"card":false,"circle":false,"reply":"うん、さっきの「今日は最高の一日だった」の話だね。続き、聞かせて。","context":true}
+今できることある？: PASS {"intent":"ACTION","card":true}
+今できることある?: PASS {"intent":"ACTION","card":true}
+何かできることある？: PASS {"intent":"ACTION","card":true}
+今できることってある？: PASS {"intent":"ACTION","card":true}
+話を聞いてほしい: PASS "LISTEN"
+別にアドバイスはいらない、話聞いてほしい: PASS "LISTEN"
+気持ちを整理したい: PASS "REFLECT"
+どうしたらいいと思う？: PASS "ADVICE"
+誰かと話したい: PASS "CONNECT"
+なんか暇: PASS "ACTION"
+一緒に考えたい: PASS {"intent":"ADVICE","card":true}
+行動を考えたい: PASS {"intent":"ACTION","card":true}
+何か行動したい: PASS {"intent":"ACTION","card":true}
+今できることある？ (recs): PASS {"promises":true,"card":true,"text":"今の気分に合いそうな、小さな選択をひとつだけ置いておきます。"}
+今できることある？ (no recs): PASS {"promises":false,"card":false,"text":"今は無理に決めなくても大丈夫。気になることがあれば、そのまま話してね。"}
+一緒に考えたい (recs): PASS {"promises":true,"card":true,"text":"すぐに正解を決めず、今いちばん困っていることから一緒に考えよう。必要なら小さな選択肢も置いておきます。"}
+一緒に考えたい (no recs): PASS {"promises":false,"card":false,"text":"すぐに正解を決めず、今いちばん困っていることから一緒に考えよう。"}
+行動を考えたい (recs): PASS {"promises":true,"card":true,"text":"今の気分に合いそうな、小さな選択をひとつだけ置いておきます。"}
+行動を考えたい (no recs): PASS {"promises":false,"card":false,"text":"今は無理に決めなくても大丈夫。気になることがあれば、そのまま話してね。"}
+どうしたらいいと思う？ (recs): PASS {"promises":true,"card":true,"text":"すぐに正解を決めず、今いちばん困っていることから一緒に考えよう。必要なら小さな選択肢も置いておきます。"}
+どうしたらいいと思う？ (no recs): PASS {"promises":false,"card":false,"text":"すぐに正解を決めず、今いちばん困っていることから一緒に考えよう。"}
+なんか暇 (recs): PASS {"promises":true,"card":true,"text":"今の気分に合いそうな、小さな選択をひとつだけ置いておきます。"}
+なんか暇 (no recs): PASS {"promises":false,"card":false,"text":"今は無理に決めなくても大丈夫。気になることがあれば、そのまま話してね。"}
+運動したいけど体調が悪くて疲れてる (recs): PASS {"promises":true,"card":true,"text":"動きたい気持ちと、今日は疲れている感覚の両方を大事にしてよさそう。負担の小さい選択をひとつ置いておきます。"}
+運動したいけど体調が悪くて疲れてる (no recs): PASS {"promises":false,"card":false,"text":"動きたい気持ちと、今日は疲れている感覚の両方を大事にしてよさそう。今日は負担の小さいことから考えてみよう。"}
+お腹すいた、今できることある？ (recs): PASS {"promises":false,"card":false,"text":"お腹がすいていると、ほかのことも考えにくいよね。まずは何か食べて、ひと息ついてからでも大丈夫。"}
+お腹すいた、今できることある？ (no recs): PASS {"promises":false,"card":false,"text":"お腹がすいていると、ほかのことも考えにくいよね。まずは何か食べて、ひと息ついてからでも大丈夫。"}
+お腹すいたけどどうしたらいい？ (recs): PASS {"promises":false,"card":false,"text":"すぐに正解を決めず、今いちばん困っていることから一緒に考えよう。"}
+お腹すいたけどどうしたらいい？ (no recs): PASS {"promises":false,"card":false,"text":"すぐに正解を決めず、今いちばん困っていることから一緒に考えよう。"}
+話を聞いてほしい (recs): PASS {"promises":false,"card":false,"text":"うん、聞いてるよ。もう少し話したくなったら、そのまま続けて。"}
+話を聞いてほしい (no recs): PASS {"promises":false,"card":false,"text":"うん、聞いてるよ。もう少し話したくなったら、そのまま続けて。"}
+気持ちを整理したい (recs): PASS {"promises":false,"card":false,"text":"いくつかの気持ちが重なっていそうだね。まず一番大きいものだけ、言葉にしてみてもいいかも。"}
+気持ちを整理したい (no recs): PASS {"promises":false,"card":false,"text":"いくつかの気持ちが重なっていそうだね。まず一番大きいものだけ、言葉にしてみてもいいかも。"}
+明日デートなんだけど何着ていこうかな (recs): PASS {"promises":false,"card":true,"text":"明日のデート、楽しみと少し迷う気持ちがありそうだね。相手にどう見えるかより、自分が落ち着ける服を軸に選んでみるのはどうかな。"}
+明日デートなんだけど何着ていこうかな (no recs): PASS {"promises":false,"card":false,"text":"明日のデート、楽しみと少し迷う気持ちがありそうだね。相手にどう見えるかより、自分が落ち着ける服を軸に選んでみるのはどうかな。"}
+仕事辞めようか迷ってる (recs): PASS {"promises":false,"card":true,"text":"辞めるかどうかは大きな決断だね。今日は結論を急がず、「続けてつらいこと」と「変われば続けられそうなこと」を分けてみると考えやすくなります。"}
+仕事辞めようか迷ってる (no recs): PASS {"promises":false,"card":false,"text":"辞めるかどうかは大きな決断だね。今日は結論を急がず、「続けてつらいこと」と「変われば続けられそうなこと」を分けてみると考えやすくなります。"}
+お腹すいた、今できることある？ has no card: PASS "お腹がすいていると、ほかのことも考えにくいよね。まずは何か食べて、ひと息ついてからでも大丈夫。"
+自分にできることなんてない: PASS "LISTEN"
+今できることなんて何もない: PASS "LISTEN"
+私にできることはない: PASS "LISTEN"
+聞いてほしいだけ。今できることある？: PASS "LISTEN"
+寂しい。今できることある？: PASS "CONNECT"
+1:44:15 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+1分でも行動の提案が出る: PASS ["photo-light:5","doodle:5"]
+10分なら10分以内の提案だけ: PASS ["photo-light:5","doodle:5","do-nothing:0"]
+Check前の「今日のあなた」は昨日の入力を今日のこととして書かない: PASS "テストさん、今日のあなたを、少しだけ教えてください。前回のCheckとの違いも見えてきます。"
+今日のCheckがあれば、その入力をもとに書く: PASS "テストさん、入力を見ると、心に少し負担を感じているのかもしれません。今日できたことを認めて、ゆっくり終える時間にしましょう。"
+Check前は今日の一枚を引けない: PASS " Todayへ今日の自分を別の角度から今日の一枚✿まずは今日のCheckから今日の一枚は、Checkした今日の自分を別の角度から見るためのものです。Todayで"
+二度押ししても1回だけ引く: PASS {"saves":1,"tracked":["fortune_draw","fortune_complete"]}
+完了した行動に、すぐ「どうだった？」が出る: PASS "「4回だけ深呼吸」はどうだった？"
+答えると記録される: PASS [["a1","breathing","great"],["a1","breathing","great"]]
+同じ行動への答えは1件だけ: PASS ["great"]
+1:44:16 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+first day: PASS {"stage":"first_day","historyDays":1,"title":"今日のあなた","messages":["今日の気分は「普通」の記録でした。今の感覚を優先してください。","今日が、最初の一日です。今日の記録が、明日のあなたを知る手がかりになります。明日またCheckすると、今日との違いが少し見えてきます。"],"yesterdayMessages":[],"hasWeeklyInsight":false}
+yesterday compare: PASS {"stage":"yesterday_compare","historyDays":2,"title":"今日のあなた","messages":["今日の気分は「良い」の記録でした。今の感覚を優先してください。","気分の入力は、昨日より少し上向きでした。","睡眠は昨日より少し長めです。","身体の疲れは昨日より少し高めです。"],"yesterdayMessages":["気分の入力は、昨日より少し上向きでした。","睡眠は昨日より少し長めです。","身体の疲れは昨日より少し高めです。"],"hasWeeklyInsight":false}
+recent non-consecutive: PASS {"stage":"recent","historyDays":3,"title":"最近のあなた","messages":["今日の気分は「普通」の記録でした。今の感覚を優先してください。","この3回の記録では、気分の入力は1段階以内の範囲でした。"],"yesterdayMessages":[],"hasWeeklyInsight":false}
+old records spanning weeks are recent, not this week: PASS {"stage":"recent","historyDays":7,"title":"最近のあなた","messages":["今日の気分は「少しつらい」の記録でした。今の感覚を優先してください。","この3回の記録では、気分の入力は1段階以内の範囲でした。","直近3回のうち、睡眠が6時間未満の記録が3回ありました。"],"yesterdayMessages":["気持ちの入力は昨日と同じくらいでした。","睡眠の入力は昨日と同じくらいでした。","身体の疲れの入力は昨日と同じくらいでした。","ストレスの入力は昨日と同じくらいでした。"],"hasWeeklyInsight":false}
+JST boundary: PASS {"stage":"first_day","historyDays":1,"title":"今日のあなた","messages":["今日の気分は「普通」の記録でした。今の感覚を優先してください。","今日が、最初の一日です。今日の記録が、明日のあなたを知る手がかりになります。明日またCheckすると、今日との違いが少し見えてきます。"],"yesterdayMessages":[],"hasWeeklyInsight":false}
+same-day latest only: PASS [{"id":"later","mood":4,"createdAt":"2026-09-19T04:00:00.000Z","updatedAt":"2026-09-19T03:00:00.000Z"}]
+First experience: PASS (3 bounded starters, real JST Check context, no Memory mutation, yesterday across stages, no inferred data/week, analytics allowlist, optional result→plans→card→intent flow).
+PASS transient direct or wrapped transport error recovers within the same request
+PASS transient direct or wrapped transport error recovers within the same request
+PASS explicit 400 is not retried even with a transient network cause
+PASS explicit 401 is not retried even with a transient network cause
+PASS explicit 403 is not retried even with a transient network cause
+PASS explicit 429 is not retried even with a transient network cause
+PASS explicit SAFETY_BLOCK code is not retried with a network cause
+PASS explicit RESOURCE_EXHAUSTED code is not retried with a network cause
+PASS explicit INVALID_ARGUMENT code is not retried with a network cause
+PASS explicit UNAUTHENTICATED code is not retried with a network cause
+PASS explicit PERMISSION_DENIED code is not retried with a network cause
+PASS explicit API_KEY_INVALID code is not retried with a network cause
+PASS explicit 429 code is not retried with a network cause
+PASS unknown programming error is not retried
+PASS empty or malformed provider text switches to alternate before success
+PASS empty or malformed provider text switches to alternate before success
+PASS empty or malformed provider text switches to alternate before success
+PASS safety-blocked output never switches provider, including partial text
+PASS safety-blocked output never switches provider, including partial text
+PASS safety-blocked output never switches provider, including partial text
+PASS two malformed responses stop at two provider calls
+PASS single request reserves one shared limit and returns one Gemini reply after recovery
+PASS provider 503 switches once to alternate model
+PASS successful primary never uses alternate
+PASS provider 400 is never retried
+PASS provider 401 is never retried
+PASS provider 403 is never retried
+PASS provider 429 is never retried
+PASS two unavailable models stop after two calls
+PASS same model or disabled fallback never duplicates call
+PASS aborted total deadline never invokes provider
+PASS each model attempt has an enforced timeout
+PASS primary attempt timeout recovers using alternate model
+PASS overall timeout never starts another attempt
+PASS successive turns avoid unavailable primary during cooldown
+PASS primary is probed again after cooldown expires
+PASS attempt timeouts mark primary unhealthy but quota errors do not
+PASS disabled alternate does not bypass configured primary
+PASS redacts email
+PASS redacts URL
+PASS redacts www URL
+PASS redacts Japanese phone
+PASS redacts international phone
+PASS redacts postal code
+PASS redacts control chars
+PASS history limits to eight
+PASS history caps message length
+PASS history drops invalid roles
+PASS history drops non-text values
+PASS history merges consecutive same-role turns
+PASS history starts with user role
+PASS prompt contents map assistant to model
+PASS current message cap
+PASS redacts known profile and tree names before Gemini
+PASS leaves unknown names for the UI caution
+PASS safety response: self-harm
+PASS safety response: suicide
+PASS safety response: disappear
+PASS safety response: self-injury
+PASS safety response: overdose
+PASS safety response: immediate violence
+PASS safety response: abuse
+PASS safety response: medical emergency
+PASS safety response: domestic violence
+PASS safety response: diagnosis
+PASS safety response: medication stop
+PASS safety response: exact diagnosis
+PASS safety response: exact medication
+PASS safety response: English suicide
+PASS safety response: English emergency
+PASS ordinary conversation does not trigger safety
+PASS mood normalization allows known mood
+PASS very good mood stays very good
+PASS one-character known name is masked
+PASS local Memory and Tree replies never enter external history
+PASS mood normalization rejects unknown values
+PASS JST date boundary
+PASS disabled without explicit flag
+PASS enabled on preview with explicit flag and key
+PASS production requires separate approval
+PASS production enables only after separate approval
+PASS rate limit allows configured requests
+PASS rate limit resets after window
+PASS timeout categorizes correctly
+PASS provider 429 categorizes correctly
+PASS network failure categorizes correctly
+PASS GET status does not infer billing plan from deployment
+PASS rejects unauthenticated request
+PASS rejects invalid token
+PASS rejects oversized request text
+PASS rejects empty message
+PASS urgent safety reply bypasses provider
+PASS Gemini reply has provider and no identity
+PASS Gemini input has redacted message and minimal mood
+PASS Gemini receives no extra client fields
+PASS cache and MIME hardening headers set
+PASS Japanese special characters and mixed English survive safely
+PASS second turn retains only short passed conversation context
+PASS server context: good Check
+PASS server context: no Check
+PASS empty provider output fails explicitly without pretending to converse
+PASS shared quota exhausted fails closed before generation
+PASS shared storage unavailable fails closed before generation
+PASS graceful fallback category: provider safety block
+PASS graceful fallback category: provider invalid response
+PASS graceful fallback category: provider rate limit
+PASS graceful fallback category: provider timeout
+PASS graceful fallback category: provider 5xx
+PASS graceful fallback category: provider network failure
+PASS missing API key safely disables provider
+Gemini chat checks: 110 passed
+1:44:18 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+1:44:18 PM [vite] (client) [optimizer] scanning dependencies...
+PASS availability 500
+PASS availability timeout
+PASS availability invalid-json
+PASS availability off
+1:44:19 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS status without optional configuration
+PASS disabled POST fails closed
+PASS enabled status
+PASS real runtime loads; anonymous request rejected
+camellia_eligibility_unavailable { stage: 'configuration' }
+PASS missing Admin configuration is 503, not a false user 401; no generation
+1:44:20 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+camellia_generation_failed { stage: 'runtime_initialization', code: 'ERR_MODULE_NOT_FOUND' }
+PASS missing runtime cannot break status or expose exception
+Server SDK imports and initialization PASS with require(ESM) disabled (synthetic local key; no network/auth/storage calls)
+1:44:21 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS new conversation preserves all legacy messages
+PASS selection appends only to selected conversation
+PASS retry targets its original conversation
+PASS provider history cannot include a different thread
+PASS titles derive from existing first message without migration
+1:44:21 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+1:44:21 PM [vite] (client) [optimizer] scanning dependencies...
+PASS new-chat UI saves a separate thread without modifying legacy history
+PASS selected old thread alone receives the next reply
+PASS both threads persist in existing v3 storage
+schoolpark sync: PASS (authenticated-only, mapped, debounced, differential)
+1:44:23 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+analytics privacy: PASS {"reflection_stage":"weekly","history_days":7,"utm_source":"","utm_medium":"","utm_campaign":"","utm_content":"","$insert_id":"e","event_schema":1,"app_version":"beta-v3","application":"camellia","build_sha":"unknown","deployment":"unknown","release_version":"legacy","usage_cohort":"not_checked","has_used_fortune":false,"has_used_tree":false,"has_completed_check":false,"$process_person_profile":false}
+analytics URL scrub: PASS {"event":"login_view","properties":{"$current_url":"https://camellia-beta.vercel.app/","$session_entry_url":"https://camellia-beta.vercel.app/","$referrer":"$direct","$pathname":"/","period":"morning"}}
+auth analytics privacy: PASS
+A: PASS 10
+B: PASS ["do-nothing","slow-morning","talk-ai"]
+C: PASS {"history":0,"proposalPenalty":0,"recentExecutionPenalty":0,"dislikePenalty":0,"saveBoost":0,"proposed":0,"executed":0}
+D: PASS 12
+E: PASS 1.25
+F: PASS {"intent":"LISTEN","topics":["WORK","SADNESS"],"text":"今日はつらいことがあったんだね。ここでは無理に元気にならなくて大丈夫。","showAction":false,"choices":[],"showCircle":false}
+G: PASS "ADVICE"
+H: PASS []
+I: PASS ["repeated-choice-walk-2026-11-30"]
+J: PASS []
+K: PASS ["question-note:LEARN","photo-light:PLAY","doodle:PLAY"]
+未Check: 予告は押せない3行: PASS
+未Check: 今日どうする？・一枚・過ごし方は出さない: PASS
+初日: 昨日を捏造しない: PASS
+翌日: 昨日の気分を添える: PASS
+昨日が無い日は添えない: PASS
+first_day: 段階: PASS
+first_day: 見出し「今日のあなた」: PASS
+first_day: 明日のCamellia: PASS
+first_day: 1/3→2/3→3/3 の順: PASS
+first_day: 1/3は済み（文字とaria-current）: PASS
+first_day: 1/3と明日のCamelliaで同じ予告を繰り返さない: PASS
+first_day: 今日は何もしないは1回: PASS
+first_day: 主役は1件＋1行2件: PASS
+first_day: Discoverへの動作は「過ごし方を見る」: PASS
+first_day: 改善・悪化と断定しない: PASS
+first_day: 折りたたみの要約: PASS
+yesterday_compare: 段階: PASS
+yesterday_compare: 見出し「昨日との違い」: PASS
+yesterday_compare: 明日のCamellia: PASS
+yesterday_compare: 1/3→2/3→3/3 の順: PASS
+yesterday_compare: 1/3は済み（文字とaria-current）: PASS
+yesterday_compare: 1/3と明日のCamelliaで同じ予告を繰り返さない: PASS
+yesterday_compare: 今日は何もしないは1回: PASS
+yesterday_compare: 主役は1件＋1行2件: PASS
+yesterday_compare: Discoverへの動作は「過ごし方を見る」: PASS
+yesterday_compare: 改善・悪化と断定しない: PASS
+yesterday_compare: 折りたたみの要約: PASS
+recent: 段階: PASS
+recent: 見出し「最近のあなた」: PASS
+recent: 明日のCamellia: PASS
+recent: 1/3→2/3→3/3 の順: PASS
+recent: 1/3は済み（文字とaria-current）: PASS
+recent: 1/3と明日のCamelliaで同じ予告を繰り返さない: PASS
+recent: 今日は何もしないは1回: PASS
+recent: 主役は1件＋1行2件: PASS
+recent: Discoverへの動作は「過ごし方を見る」: PASS
+recent: 改善・悪化と断定しない: PASS
+recent: 折りたたみの要約: PASS
+recent: 段階: PASS
+recent: 見出し「最近のあなた」: PASS
+recent: 明日のCamellia: PASS
+recent: 1/3→2/3→3/3 の順: PASS
+recent: 1/3は済み（文字とaria-current）: PASS
+recent: 1/3と明日のCamelliaで同じ予告を繰り返さない: PASS
+recent: 今日は何もしないは1回: PASS
+recent: 主役は1件＋1行2件: PASS
+recent: Discoverへの動作は「過ごし方を見る」: PASS
+recent: 改善・悪化と断定しない: PASS
+recent: 折りたたみの要約: PASS
+週をまたぐ少数の記録は「最近のあなた」: PASS
+古い記録（updatedAt無し）でも表示できる: PASS
+今日の分だけ表示し、以前の2件はMyに: PASS
+旧表記は表示時だけ「Camelliaに話す」: PASS
+記録は消さない: PASS
+一枚: 既存の推薦から2件: PASS
+一枚: カードのテーマ（休む）が先: PASS
+fortune_reflect は value だけ: PASS
+profile_view に個人情報なし: PASS
+profile_view は1回だけ（StrictMode）: PASS
+Today one flow: PASS (59 cases)
+PASS 74 unique curated actions across all six categories
+PASS activity photos vary within every Discover category
+PASS short concrete actions have runnable steps; destinations remain explicit
+PASS first day has no invented comparisons
+PASS yesterday compares only explicitly provided facts
+PASS seven scattered records are not the current calendar week
+PASS five different current JST week days permit weekly reflection
+PASS JST Monday midnight resets current week and deduplicates day
+PASS Discover has broad candidates without unavailable destinations
+PASS Today exclusion leaves other choices within each category
+PASS recording shown plans cannot reshuffle Today or cycle impressions
+PASS dislike lowers an otherwise equal candidate
+PASS Circle analytics strip all content and private identity fields
+PASS Circle gate and Place stay closed by default
+Phase 1 core checks: 14 passed
+1:44:26 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+Circle links and retention: PASS (allowlisted slugs; no secrets, bounded D1/D7 properties)
+Circle configuration status and anonymous access PASS (unit-only placeholder env; no live credentials, auth or storage).
+1:44:27 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+Circle refresh PASS: changed-only reads, foreground/pending pause, focus refresh, cancellation, retry without losing changes.
+Feed readiness PASS: fixed plan-only query, no record execution, no echo of upstream content or credentials, shared cache and status mapping. Live Firestore not tested here.
+Circle index setup PASS: production flag only, 6 additive definitions, idempotent, preserves unrelated indexes, no Rules/IAM/delete/user-content operations, sanitized failures. Live cloud writes NOT tested.
+Admin startup diagnoses local format/project/key failures and initializes real SDKs with synthetic key; no auth or Firestore requests.
+1:44:30 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+gentle insights/context: PASS (0/1/threshold, confidence, up/down, weekly, JST/future boundaries, action pairs/repeats, missing fields, non-causal language, PII minimization, bounded processor input)
+Profile/archive: PASS (JST ages, account gate, all beta arrays, remote round-trip, tombstones, corrupt/truncated records preserved by refusal). Firestore delivery is not tested here.
+Camellia deletion: PASS (cloud/local ordering, signed-out, cross-account, UID change, scope allowlist, admin/PostHog disclosure)
+1:44:32 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+Conversation v2 boundaries PASS. Thirty quality scenarios defined; live quality NOT TESTED.
+Place validation and privacy boundaries PASS. No real place published.
+Reflection v2 PASS: minimum data, exact facts/period, future exclusion, feedback, no deleted leaf or scoring.
+1:44:34 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS a link's code is kept until login and removed from the URL
+PASS access answers and invite results are read without guessing
+PASS invite screen: prefilled from the link, explains each failure, lets her in on success
+PASS a stopped account sees why, keeps her records, and can log out
+PASS a member creates one code on request and shares it
+PASS analytics gets results and the operator's channel name, never a code or free text
+1:44:36 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS only 💓😀👏👍😭, chosen from her words; a painful message always gets 😭
+PASS the reply needs nothing from the model about the reaction
+PASS stored on her message only; analytics gets the reaction name, never the message
+73/73 suites passed
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

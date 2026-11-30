@@ -1,0 +1,113 @@
+{
+  "scope": "local Chromium + actual My; Auth/API fixtures; not real Push acceptance",
+  "results": [
+    {
+      "width": 320,
+      "mode": "Free",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 320,
+      "mode": "synthetic account",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 360,
+      "mode": "Free",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 360,
+      "mode": "synthetic account",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 375,
+      "mode": "Free",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 375,
+      "mode": "synthetic account",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "mode": "Free",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "mode": "synthetic account",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 412,
+      "mode": "Free",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 412,
+      "mode": "synthetic account",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 430,
+      "mode": "Free",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 430,
+      "mode": "synthetic account",
+      "notificationUnderOther": "PASS",
+      "automaticPermissionRequests": 0,
+      "writes": 0,
+      "overflow": false,
+      "pageErrors": []
+    }
+  ]
+}
