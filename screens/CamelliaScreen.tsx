@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import {requestMembership} from '@/lib/membership/client';
 import { MessageCircle, Send } from 'lucide-react';
 import { firstInSession } from '@/lib/analytics/once';
 import { CHOICE_ACTION_FLOW } from '@/lib/features';
@@ -22,7 +23,7 @@ import { useCurrentTime } from '@/hooks/useCurrentTime';
 import type { AIMessage, AnalyticsEventName, CamelliaState, ConversationIntent, ConversationTopic, ConversationModelId, Recommendation, TreeLeaf } from '@/types';
 
 type Provider = 'gemini' | 'fallback';
-type RetryState = { originalMessage: string; userId: string; message: string; history: Array<{ role: 'user' | 'assistant'; text: string }>; modelId:ConversationModelId };
+type RetryState = { originalMessage: string; userId: string; message: string; history: Array<{ role: 'user' | 'assistant'; text: string }>; modelId:ConversationModelId;usageLane?:'referral_extension' };
 const wallClockNow = () => Date.now();
 const monotonicNow = () => performance.now();
 const createMessageId = () => globalThis.crypto.randomUUID();
@@ -78,6 +79,9 @@ export function CamelliaScreen({
   const starters = conversationStarters(state, currentTime, Boolean(treeContext));
   const check = todayCheck(state, currentTime);
   const [input, setInput] = useState('');
+  const [extensionStatus,setExtensionStatus]=useState<{owner:string;ready:boolean}>(),[extensionChoice,setExtensionChoice]=useState('');
+  const extensionReady=!freeMode&&!guestMode&&extensionStatus?.owner===state.profile.id&&extensionStatus.ready, useExtension=extensionChoice===state.profile.id;
+  useEffect(()=>{let live=true;const owner=state.profile.id;if(!freeMode&&!guestMode)void requestMembership().then(p=>{if(live)setExtensionStatus({owner,ready:p.expandedAiReady===true});}).catch(()=>{});return()=>{live=false;};},[freeMode,guestMode,state.profile.id]);
   const [messages, setMessages] = useState<AIMessage[]>((conversationId ? state.aiConversations.find(item=>item.id===conversationId) : state.aiConversations[0])?.messages ?? []);
   const [activeModel,setActiveModel]=useState<ConversationModelId>(()=>defaultConversationModel(initialModel??(conversationId?state.aiConversations.find(item=>item.id===conversationId)?.activeModel:state.aiConversations[0]?.activeModel)));
   const [visibleCount,setVisibleCount]=useState(40);
@@ -108,7 +112,7 @@ export function CamelliaScreen({
   const requestInFlight = useRef(false);
   const [sending, setSending] = useState(false);
   const [retrying, setRetrying] = useState(false);
-  const [retryState, setRetryState] = useState<RetryState | null>(()=>recovered?{originalMessage:recovered.text,userId:recovered.id,message:redactKnownNamesForState(recovered.text,state),history:geminiHistory(messages.slice(0,messages.indexOf(recovered))).map(({role,text})=>({role,text:redactKnownNamesForState(text,state)})),modelId:defaultConversationModel(recovered.requestModel??activeModel)}:null);
+  const [retryState, setRetryState] = useState<RetryState | null>(()=>recovered?{originalMessage:recovered.text,userId:recovered.id,message:redactKnownNamesForState(recovered.text,state),history:geminiHistory(messages.slice(0,messages.indexOf(recovered))).map(({role,text})=>({role,text:redactKnownNamesForState(text,state)})),modelId:defaultConversationModel(recovered.requestModel??activeModel),usageLane:recovered.requestUsageLane}:null);
   const [chatError, setChatError] = useState<ChatError | null>(recovered?'provider_error':null);
   useEffect(() => {
     if(guestMode)return;
@@ -200,14 +204,14 @@ export function CamelliaScreen({
     const userId = createMessageId();
     const controller=new AbortController();abortRequest.current=controller;
     const sample={start:pressedAt,model:activeModel} as NonNullable<typeof measurement.current>;sample.epoch=wallClockNow()-(monotonicNow()-sample.start);measurement.current=sample;
-    const requestModel=activeModel;
+    const requestModel=activeModel,usageLane=extensionReady&&useExtension&&!freeMode?'referral_extension' as const:undefined;
     const urgentReply = immediateSafetyReply(clean);
     const useGemini = !guestMode && availability !== 'disabled' && !treeContext;
     // Gemini never uses the private local Memory/Tree processor; avoid building its full context.
     const local:ReturnType<typeof respond> = useGemini ? {text:'',intent:classifyIntent(clean),topics:classifyTopics(clean),showAction:false,action:undefined,choices:[],showCircle:false} : respond(state,recommendations,clean,messages,treeContext);
     requestInFlight.current = true;
     stickToEnd.current=true;setSending(true);
-    const pending:AIMessage={id:userId,role:'user',text:clean,createdAt:new Date().toISOString(),pending:true,requestModel};
+    const pending:AIMessage={id:userId,role:'user',text:clean,createdAt:new Date().toISOString(),pending:true,requestModel,...(usageLane?{requestUsageLane:usageLane}:{})};
     setMessages(current=>[...current,pending]);onPendingConversation?.(pending,requestModel);setDraftReply('');
     // No reaction on an urgent safety reply.
     let reaction:ConversationReaction|undefined=urgentReply?undefined:reactionFor(clean);
@@ -228,7 +232,7 @@ export function CamelliaScreen({
 
     if (useGemini && !urgentReply) {
       try {
-        const result = await requestGemini(geminiMessage, previousHistory,requestModel,streamOptions(controller));
+        const result = await requestGemini(geminiMessage, previousHistory,requestModel,{...streamOptions(controller),usageLane});
         if(!mounted.current||controller.signal.aborted)return;
         await afterReaction();
         if(!mounted.current||controller.signal.aborted)return;
@@ -246,14 +250,14 @@ export function CamelliaScreen({
         failedCategory = (error && typeof error === 'object' && 'category' in error ? (error as { category?: ChatError }).category : undefined) || 'provider_error';
         reply = '今はうまく返せなかったみたい。少し時間をおいて、もう一度試してみてください。';
         setChatError(failedCategory);
-        if (failedCategory !== 'disabled') setRetryState({ originalMessage: clean, userId, message: geminiMessage, history: previousHistory,modelId:requestModel });
+        if (failedCategory !== 'disabled') setRetryState({ originalMessage: clean, userId, message: geminiMessage, history: previousHistory,modelId:requestModel,usageLane });
         onTrack('conversation_error', { provider: 'gemini', error_category: failedCategory, model_id: requestModel, ...safeConversationTiming(error&&typeof error==='object'&&'timing'in error?error.timing:{}),client_full_response_ms:Math.min(120000,monotonicNow()-sample.start) });
       }
     }
 
     await afterReaction();
     const now = new Date().toISOString();
-    const userMessage: AIMessage = { id: userId, role: 'user', text: clean, intent: local.intent, topics: local.topics, createdAt: now,...(failedCategory?{pending:true,requestModel}:{}),...(reaction?{reaction}:{}) };
+    const userMessage: AIMessage = { id: userId, role: 'user', text: clean, intent: local.intent, topics: local.topics, createdAt: now,...(failedCategory?{pending:true,requestModel,...(usageLane?{requestUsageLane:usageLane}:{})}:{}),...(reaction?{reaction}:{}) };
     const assistantMessage: AIMessage = { id: `${userId}-a`, role: 'assistant', text: reply, provider, assistantModel, intent: local.intent, topics: local.topics, createdAt: now };
     if(!mounted.current||controller.signal.aborted)return;
     setDraftReply('');
@@ -279,7 +283,7 @@ export function CamelliaScreen({
     setChatError(null);
     try {
       reactionHold.current=0;
-      const result = await requestGemini(retryState.message, retryState.history,retryState.modelId,streamOptions(controller));
+      const result = await requestGemini(retryState.message, retryState.history,retryState.modelId,{...streamOptions(controller),usageLane:retryState.usageLane});
       if(!mounted.current||controller.signal.aborted)return;
       await afterReaction();
       if(!mounted.current||controller.signal.aborted)return;
@@ -375,7 +379,7 @@ export function CamelliaScreen({
         <p className="meta">話し始めに迷ったら、ここから。</p>
         <div className="quick-inputs" aria-label="会話のきっかけ">{starters.map((starter) => <button type="button" key={starter.id} disabled={sending || retrying || availability === 'checking'} onClick={() => { onTrack('conversation_starter_selected', { starter_id: starter.id }); void send(starter.text); }}>{starter.text}</button>)}</div>
         {check && <p className="today-check-chip">今日のCheck：<span aria-hidden="true">{moodMeta(check.mood).emoji}</span> {moodMeta(check.mood).label}</p>}
-        <div className="composer"><input aria-label="Camelliaへのメッセージ" maxLength={1000} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.nativeEvent.isComposing) void send(); }} placeholder="今の気持ちを話してね…" disabled={sending || retrying || availability === 'checking'} /><button type="button" disabled={!input.trim() || sending || retrying || availability === 'checking'} onClick={() => void send()} aria-label="送信"><Send size={18}/></button></div>
+        <>{extensionReady&&<label className="privacy-choice"><input type="checkbox" checked={useExtension} disabled={sending||retrying} onChange={e=>setExtensionChoice(e.target.checked?state.profile.id:'')}/>この送信に紹介体験の追加AI枠を使う<small>承認済みの枠だけを使います。無料の基本会話とは別の枠です。</small></label>}<div className="composer"><input aria-label="Camelliaへのメッセージ" maxLength={1000} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.nativeEvent.isComposing) void send(); }} placeholder="今の気持ちを話してね…" disabled={sending || retrying || availability === 'checking'} /><button type="button" disabled={!input.trim() || sending || retrying || availability === 'checking'} onClick={() => void send()} aria-label="送信"><Send size={18}/></button></div></>
       </div>
     </main>
   );

@@ -10,6 +10,7 @@ type Req = {
   method?: string;
   headers: Record<string, string | string[] | undefined>;
   body?: unknown;
+  query?:Record<string,string|string[]|undefined>;
 };
 type Res = {
   setHeader: (n: string, v: string) => void;
@@ -41,7 +42,7 @@ export default async function decoration(req: Req, res: Res) {
     )
       return res.status(429).json({ error: 'SLOW_DOWN' });
     if (req.method === 'GET')
-      return res.status(200).json(await service.list(user.uid));
+      return res.status(200).json(await service.list(user.uid,req.query?.after));
     const v =
       req.body && typeof req.body === 'object' && !Array.isArray(req.body)
         ? (req.body as Record<string, unknown>)
@@ -57,7 +58,7 @@ export default async function decoration(req: Req, res: Res) {
     if (v.operation === 'equip')
       return res
         .status(200)
-        .json(await service.equip(user.uid, v.decorationId));
+        .json(await service.equip(user.uid, v.decorationId,req.query?.after));
     if (
       v.operation === 'claim' &&
       typeof v.creditId === 'string' &&
@@ -65,7 +66,7 @@ export default async function decoration(req: Req, res: Res) {
     )
       return res
         .status(200)
-        .json(await service.claim(user.uid, v.creditId, v.decorationId));
+        .json(await service.claim(user.uid, v.creditId, v.decorationId,req.query?.after));
     return res.status(400).json({ error: 'INVALID_DECORATION' });
   } catch (e) {
     if (e instanceof EligibilityError || e instanceof ReferralError)

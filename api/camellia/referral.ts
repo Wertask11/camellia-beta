@@ -1,3 +1,4 @@
+import { referralHistory, revokeReferral } from '../../lib/referral/history.js';
 import { REFERRAL_INTEGRATION_READY } from '../../lib/referral/config.js';
 import { serverAdmin, adminConfigured } from '../../lib/server/admin.js';
 import {
@@ -29,9 +30,10 @@ export default async function referral(req: Req, res: Res) {
         referrerMonthlyRewards: 3,
         automaticBilling: false,
       });
+  const managing=req.body&&typeof req.body==='object'&&['list','revoke'].includes(String((req.body as Record<string,unknown>).operation));
   if (
     req.method !== 'POST' ||
-    !REFERRAL_INTEGRATION_READY ||
+    (!REFERRAL_INTEGRATION_READY && !managing) ||
     !adminConfigured()
   )
     return res.status(503).json({ error: 'REFERRAL_NOT_AVAILABLE' });
@@ -41,7 +43,7 @@ export default async function referral(req: Req, res: Res) {
       : {};
   if (
     Buffer.byteLength(JSON.stringify(body)) > 1000 ||
-    Object.keys(body).some((k) => !['operation', 'token', 'intent'].includes(k))
+    Object.keys(body).some((k) => !['operation', 'token', 'intent','id','after'].includes(k))
   )
     return res.status(400).json({ error: 'INVALID_REFERRAL' });
   try {
@@ -63,17 +65,19 @@ export default async function referral(req: Req, res: Res) {
         ))
       )
         throw new ReferralError(429, 'SLOW_DOWN');
-      return res.status(200).json(await service.capture(body.token));
+      let anonymousUid:string|undefined;
+      const authorization=req.headers?.authorization;
+      if(typeof authorization==='string'&&authorization.startsWith('Bearer ')){const verified=await auth.verifyIdToken(authorization.slice(7),true);if(verified.firebase?.sign_in_provider!=='anonymous')throw new ReferralError(403,'NEW_REGISTRATION_REQUIRED');anonymousUid=verified.uid;}
+      return res.status(200).json(await service.capture(body.token,anonymousUid));
     }
     const header = req.headers?.authorization,
-      user = await requireEligibleUser(
-        typeof header === 'string' && header.startsWith('Bearer ')
-          ? header.slice(7)
-          : '',
-        { db, auth },
-      );
+      token=typeof header==='string'&&header.startsWith('Bearer ')?header.slice(7):'';
+    const user=managing?await auth.verifyIdToken(token,true):await requireEligibleUser(token,{db,auth});
+    if(user.firebase?.sign_in_provider==='anonymous'||user.firebase?.sign_in_provider==='password'&&user.email_verified!==true)throw new EligibilityError('LOGIN_REQUIRED');
     if (!(await limit.take(user.uid)))
       throw new ReferralError(429, 'SLOW_DOWN');
+    if(body.operation==='list')return res.status(200).json(await referralHistory(db,user.uid,body.after));
+    if(body.operation==='revoke')return res.status(200).json(await revokeReferral(db,user.uid,body.id));
     if (body.operation === 'issue')
       return res
         .status(200)

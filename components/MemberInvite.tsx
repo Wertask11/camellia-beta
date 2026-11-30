@@ -33,10 +33,10 @@ export function MemberInvite({onTrack}:{onTrack?:(name:'member_invite_open'|'mem
   };
   const left=invite?Math.max(0,invite.maxUses-invite.uses):0;
   return <details className="member-invite" onToggle={e=>{if((e.target as HTMLDetailsElement).open&&invite===undefined&&!busy)void load(false);}}>
-    <summary>友だちを招待する</summary>
+    <summary>入場用の招待コード</summary>
     <section className="panel">
-      <h2>友だちを招待する</h2>
-      <p>Camelliaは、18〜45歳の女性に限ったサービスです。招待できるのは3人までです。</p>
+      <h2>入場用の招待コード</h2>
+      <p>Camelliaは、18〜45歳の女性に限ったサービスです。この入場用コードは3人まで利用できます。Plus体験が付く紹介リンクとは別の仕組みです。</p>
       {invite===undefined&&busy&&<p className="meta">読み込んでいます…</p>}
       {invite===null&&<button className="primary" disabled={busy} onClick={()=>void load(true)}>{busy?'作っています…':'招待コードを作る'}</button>}
       {invite&&<>

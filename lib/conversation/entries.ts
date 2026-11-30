@@ -14,6 +14,7 @@ export function validConversationEntry(value: unknown): boolean {
   if (row.role === 'system') return row.type === 'system_model_switch' && row.text === '' && isConversationModel(row.from) && isConversationModel(row.to) && row.from !== row.to;
   if(row.pending!==undefined&&(typeof row.pending!=='boolean'||row.role!=='user'))return false;
   if(row.requestModel!==undefined&&!isConversationModel(row.requestModel))return false;
+  if(row.requestUsageLane!==undefined&&(row.role!=='user'||row.requestUsageLane!=='referral_extension'))return false;
   if(row.reaction!==undefined&&(row.role!=='user'||!isConversationReaction(row.reaction)))return false;
   return (row.role === 'user' || row.role === 'assistant') && row.type !== 'system_model_switch'
     && (row.assistantModel === undefined || row.assistantModel === null || typeof row.assistantModel === 'string');

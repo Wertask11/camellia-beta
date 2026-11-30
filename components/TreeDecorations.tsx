@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { schoolParkAuth } from '@/lib/schoolpark/firebase';
 import type { TreeDecoration } from '@/lib/referral/decorations';
 type State = {
+  nextCursor?:string;
   owned: {
     creditId: string;
     decorationId: string;
@@ -19,15 +20,16 @@ export function TreeDecorations({
 }: {
   onActive: (value: TreeDecoration | null) => void;
 }) {
+  const [pageStart,setPageStart]=useState<string|undefined>();
   const [value, setValue] = useState<State>(),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
     [failedAsset, setFailedAsset] = useState(''),
     [loaded, setLoaded] = useState<string[]>([]);
-  const request = async (body?: Record<string, unknown>) => {
+  const request = async (body?: Record<string, unknown>,after=pageStart) => {
     const user = schoolParkAuth.currentUser;
-    if (!user || user.isAnonymous) return;
-    const response = await fetch('/api/camellia/tree-decoration', {
+    if (!user || user.isAnonymous) throw new Error('LOGIN_REQUIRED');
+    const response = await fetch(`/api/camellia/tree-decoration${after?'?after='+encodeURIComponent(after):''}`, {
       method: body ? 'POST' : 'GET',
       headers: {
         Authorization: `Bearer ${await user.getIdToken()}`,
@@ -65,7 +67,8 @@ export function TreeDecorations({
     setBusy(true);
     setError('');
     try {
-      setValue(await request(body));
+      const next=await request(body);
+      setValue(old=>old?{...next,owned:[...new Map([...old.owned,...next.owned].map(v=>[v.creditId,v])).values()],choices:[...new Map([...old.choices,...next.choices].map(v=>[v.creditId,v])).values()].filter(v=>!next.owned.some(o=>o.creditId===v.creditId))}:next);
     } catch {
       setError('変更できませんでした。少し時間をおいてお試しください。');
     } finally {
@@ -183,7 +186,7 @@ export function TreeDecorations({
         </div>
       ))}
       {value?.moreCredits && (
-        <p>ほかの取得済み選択権は運営へ確認できます。権利は保持しています。</p>
+        <button disabled={busy} onClick={()=>{if(!value.nextCursor)return;const after=value.nextCursor;setBusy(true);void request(undefined,after).then(next=>{setPageStart(after);setValue(old=>old?{...next,owned:[...old.owned,...next.owned],choices:[...old.choices,...next.choices]}:next);}).catch(()=>setError('続きの装飾を確認できませんでした。もう一度お試しください。')).finally(()=>setBusy(false));}}>ほかの取得済み装飾を見る</button>
       )}
     </details>
   );
