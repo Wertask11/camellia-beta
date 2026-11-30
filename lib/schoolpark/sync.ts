@@ -190,7 +190,7 @@ async function performSync() {
     saveSent(uid, sent);
   }
   notifySync({phase:'saved',at:new Date().toISOString()});
-  void completePendingReferral(uid);
+  void completePendingReferral(uid,latestState);
 }
 
 export function flushSchoolParkSync() {

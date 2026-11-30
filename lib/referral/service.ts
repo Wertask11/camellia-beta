@@ -1,5 +1,5 @@
 import { billingSubscriptionPath } from '../billing/webhook.js';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import type { Auth } from 'firebase-admin/auth';
 import type { Firestore } from 'firebase-admin/firestore';
 import { SERVER_ROOT } from '../server/admin.js';
@@ -79,15 +79,12 @@ export class ReferralService {
         registrationIntent && /^[A-Za-z0-9_-]{43}$/.test(registrationIntent) ? tx.get(this.ref('referral_intents',referralHash(registrationIntent))) : Promise.resolve(undefined),
       ]);
       // A retried successful grant remains the same after a new-acceptance stop. Never renew its expiry.
-      if (previous.exists)
-        return {
-          granted:
-            previous.data()!.revoked !== true &&
-            Date.parse(previous.data()!.expiresAt) > now,
-          reused: true,
-          expiresAt: previous.data()!.expiresAt,
-          rewarded: previous.data()!.rewarded,
-        };
+      if (previous.exists){
+        const value=previous.data()!,granted=value.revoked!==true&&Date.parse(value.expiresAt)>now;
+        const receiptId=typeof value.analyticsReceipt==='string'?value.analyticsReceipt:randomUUID();
+        if(granted&&!value.analyticsReceipt)tx.update(grantRef,{analyticsReceipt:receiptId});
+        return {granted,reused:true,expiresAt:value.expiresAt,rewarded:value.rewarded,...(granted?{receiptId,createdAt:value.createdAt}:{})};
+      }
       const { config } = referralConfiguration(cfg.data());
       reject(config, 'CAMPAIGN_NOT_CONFIGURED', 503);
       reject(
@@ -175,6 +172,7 @@ export class ReferralService {
         ).toISOString(),
         grant = {
           uidHash: referralHash(uid),
+          analyticsReceipt:randomUUID(),
           campaignId: config.campaignId,
           createdAt: new Date(now).toISOString(),
           expiresAt,
@@ -220,7 +218,7 @@ export class ReferralService {
           },
         );
       }
-      return { granted: true, reused: false, expiresAt, rewarded };
+      return { granted: true, reused: false, expiresAt, rewarded,receiptId:grant.analyticsReceipt,createdAt:grant.createdAt };
     });
   }
   async reserveTrialAi(uid: string, requestId: string, maxCostYen: number) {
