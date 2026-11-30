@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Sparkles } from 'lucide-react';
-import { drawFortune, fortuneMessage, jstDate } from '@/lib/fortune/engine';
+import { recordedFortune, fortuneMessage, jstDate } from '@/lib/fortune/engine';
 import { recommend } from '@/lib/recommendation';
 import { quarantineLegacyFortuneReflections, readFortuneReflection, saveFortuneReflection, type FortuneReflection } from '@/lib/fortune/reflection';
 import type { TarotCard } from '@/data/tarot';
@@ -50,8 +50,8 @@ export function FortuneScreen({
   const checkedToday = state.checkins.some((c) => jstDate(new Date(c.createdAt)) === date);
   const chosen = useRef(false);
   const draw = useMemo(
-    () => drawFortune(state.profile.id, date),
-    [state.profile.id, date],
+    () => recordedFortune(state.profile.id, date, saved),
+    [state.profile.id, date, saved],
   );
   /* The answer stays on this device (not Firestore, not a reading's hit rate). Only yes/some/no is counted. */
   const scope = `${state.profile.id}:${date}`;

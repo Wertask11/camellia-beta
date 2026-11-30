@@ -43,7 +43,11 @@ try{
  assert.throws(()=>restoreArchive(archive.filter(x=>x.kind!=='checkin'),emptyState()),/INCOMPLETE/,'missing archive record cannot silently erase history');
  const stale={...archive.find(x=>x.kind==='checkin'),archiveKey:'checkin-old',content:JSON.stringify({...state.checkins[0],id:'old'})};
  assert.deepEqual(restoreArchive([...archive,stale],emptyState()).checkins,state.checkins,'old unreferenced records do not return');
- assert.throws(()=>mapCamelliaState({...state,aiConversations:[{...state.aiConversations[0],messages:[{...state.aiConversations[0].messages[0],text:'あ'.repeat(240000)}]}]}),/TOO_LARGE/);
+ const longState={...state,aiConversations:[{...state.aiConversations[0],messages:[{...state.aiConversations[0].messages[0],text:'あ'.repeat(240000)}]}]};
+ const longArchive=mapCamelliaState(longState).filter(x=>x.path.startsWith('imports/')).map(x=>x.data);
+ assert.ok(longArchive.some(x=>x.kind==='conversation-segment'),'large conversation is segmented instead of stopping all sync');
+ assert.deepEqual(restoreArchive(longArchive,emptyState()).aiConversations,longState.aiConversations,'every character survives segmented round-trip');
+ assert.throws(()=>restoreArchive(longArchive.filter((x,i,a)=>x!==a.find(v=>v.kind==='conversation-segment')),emptyState()),/INCOMPLETE/,'missing segment refuses the whole restore and preserves original');
  assert.throws(()=>restoreArchive(archive.map(x=>x.kind==='checkin'?{...x,truncated:true}:x),emptyState()),/INCOMPLETE/);
  assert.throws(()=>restoreArchive(archive.filter(x=>x.kind!=='meta'),emptyState()),/INCOMPLETE/);
  const malformed=archive.map(x=>x.kind==='conversation'?{...x,content:JSON.stringify({id:'bad',createdAt:at,messages:[{role:'user'}]})}:x);

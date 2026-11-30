@@ -1,26 +1,25 @@
-/**
- * Deliberate operator CLI; never called by builds or app routes.
- * Approves the owner's retention decision (2026-11-25) for the fixed operational collections:
- *   usage counters, rate windows and receipts: 90 days after they expire; expired partner share links: 30 days.
- *   Payment records (billing_*) are NOT in the cleanup list and are kept 7 years (tax law).
- *   node scripts/retention-policy.mjs --show | --approve "<approver>"
- * Deleting still needs a dry-run and an explicit apply per collection: node scripts/retention.mjs <collection>
- */
-import { cert, initializeApp } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
-const [operation, approvedBy] = process.argv.slice(2);
-if (!['--show', '--approve'].includes(operation) || (operation === '--approve' && !approvedBy?.trim()))
-  throw new Error('Usage: node scripts/retention-policy.mjs --show | --approve "<approver>"');
-const account = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON || 'null');
-if (account?.project_id !== 'emusch-2a111') throw new Error('Expected Camellia project');
-const ref = getFirestore(initializeApp({ credential: cert(account) })).doc('camellia_admin/release_phase1/config/retention');
-const day = 86400000, now = new Date().toISOString();
-const policy = (days) => ({ approved: true, retentionMs: days * day, approvedBy: approvedBy?.trim(), approvedAt: now });
-if (operation === '--show') console.log((await ref.get()).data() ?? 'not configured');
-else {
-  const collections = {};
-  for (const name of ['free_chat_days', 'rate_windows', 'partner_rate_windows', 'place_rate_windows', 'referral_rate_windows', 'referral_intents', 'place_metric_receipts', 'ai_usage_receipts', 'ai_request_receipts']) collections[name] = policy(90);
-  collections.partner_shares = policy(30);
-  await ref.set({ collections }, { merge: true });
-  console.log('Retention approved: usage records 90 days, expired share links 30 days. Payment records are kept.');
-}
+/** Deliberate operator CLI. No default durations or inferred legal retention obligations. */
+import {readFile} from 'node:fs/promises';
+import {createServer} from 'vite';
+const [operation,file,approvedBy]=process.argv.slice(2);
+if(!['--show','--approve-json','--pause'].includes(operation))throw new Error('Usage: --show | --pause | --approve-json <policy.json> <approver>');
+if(operation!=='--show'&&process.env.CAMELLIA_OPERATOR_CHANGE_APPROVED!=='true')throw new Error('Explicit operator approval required');
+const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false}});
+try{
+ const {serverAdmin}=await server.ssrLoadModule('/lib/server/admin.ts');
+ const {EXPIRY_COLLECTIONS}=await server.ssrLoadModule('/lib/server/retention.ts');
+ const ref=serverAdmin().db.doc('camellia_admin/release_phase1/config/retention');
+ if(operation==='--show')console.log(JSON.stringify((await ref.get()).data()??null));
+ else if(operation==='--pause'){await ref.set({paused:true},{merge:true});console.log('Cleanup paused. No records deleted.');}
+ else{
+  if(!file||!approvedBy?.trim())throw new Error('A reviewed policy file and approver are required');
+  const input=JSON.parse(await readFile(file,'utf8')),collections={};
+  if(!input||typeof input!=='object'||Array.isArray(input)||!Object.keys(input).length)throw new Error('Invalid policy');
+  for(const [name,value]of Object.entries(input)){
+   if(!EXPIRY_COLLECTIONS.includes(name)||!value||typeof value!=='object'||!Number.isSafeInteger(value.retentionMs)||value.retentionMs<=0||!['expiresAt','createdAt'].includes(value.anchor)||Object.keys(value).some(k=>!['retentionMs','anchor'].includes(k)))throw new Error('Invalid or unapproved policy field');
+   collections[name]={...value,approved:true,approvedBy:approvedBy.trim(),approvedAt:new Date().toISOString()};
+  }
+  // Changing policies never resumes a stopped job. Delete still requires a fresh dry-run digest.
+  await ref.set({collections},{merge:true});console.log('Reviewed policies stored. No cleanup run or schedule enabled.');
+ }
+}finally{await server.close();}
