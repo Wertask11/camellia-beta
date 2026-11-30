@@ -1,0 +1,13 @@
+# 初回75件の監査後に追加で確認した問題
+
+既存75件はaudit-comparison-75.md/findings-75.jsonに全件保持する。次は追加発見であり、過去の指摘件数や過去の合格を変更していない。
+
+|ID|優先度|確認した問題|原因/修正|検証|実環境|
+|---|---|---|---|---|---|
+|NOT-09|P2|My→その他に通知が無い|中段配置とFreeの入口省略。PR132でその他へ集約し基本利用を妨げない無料ID導線を用意|6幅×Free/合成ID、12ケース|本人の追加確認待ち|
+|NOT-10|P2|停止中に保存済み希望が表示されない|clientがready以外でpreferencesを捨てていた。PR134で妥当な希望/revisionも復元|実clientのfixture、実Myで表示確認|本番未変更|
+|NOT-11|P2|通知種別の編集中にfocus更新で戻る|checkboxだけdirty未設定。PR134で編集を保護|実Myの6幅、focus応答後に選択残存|本番未変更|
+|NOT-12|P1 境界|所有者切替中の古いJSON結果を採用し得る|await response.json後の所有者照合不足。PR134で再照合|新テストが最初FAIL→同条件の修正後PASS|実データ漏洩は観測していない|
+|NOT-13|P2 運用|Previewから共通全受信者へCronを実行し得る|台帳/config共通。PR134でPreviewの一括配信をDB/provider前にskip|有効/無効secretと環境を合成検証、PreviewのDB/provider呼出0|一般配信は未実行。台帳全体の環境分離ではない|
+
+通知の実配信が停止した直接reasonは未確定。これらのコード修正から、Vercel/運営設定/OS受信が成功したとは判定しない。

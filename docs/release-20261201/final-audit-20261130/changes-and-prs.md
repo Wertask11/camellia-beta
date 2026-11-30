@@ -16,3 +16,14 @@
 全てdraft、未merge。#124〜#130の最初のheadでCI successを確認した。#130の新headはevidence/current-ci.jsonを参照し、SHAを取り違えない。Vercelは420080eの候補作成に失敗した。固定Previewはc8f5045へ反映しbuild Ready。Productionは変更していない。
 
 変更ファイルの省略なし一覧はevidence/changed-files.txt。原本保持・モード分離・境界・通知停止・匿名登録proof・34追加境界・6幅を試験した。既存テストの無効化はしていない。checkout/sharing/referral/notificationの本番設定は勝手にON/OFFしていない。Privacyの任意支払い分析説明は候補文書だけで本番未反映。
+
+## 初回監査後の独立PR
+
+|PR|branch|実装source|base|
+|---|---|---|---|
+|#131|fix/camellia-referral-observation-20261130|1f50817ca154efb608acc7bc1b2d802949a5353c|#130|
+|#132|fix/camellia-notification-entry-20261130|2610a41f903c63462b1ef6f8802dcc7474a2d1bf|#131|
+|#133|fix/camellia-referral-reservations-20261130|44084fa|#132|
+|#134|fix/camellia-notification-controls-20261130|4a52abe924e2aab965dd2c884692cf8c342bce6e|#133|
+
+全てdraft、main未merge。#131/#132/#133のCIはsuccess。#134は別に最新headの状態を確認する。固定Previewは履歴を保全し、8fc04d35でアプリ4a52abeと同一treeを発行。build状態はevidence/latest-checks.jsonを参照。本番は930c0d8のまま。

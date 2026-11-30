@@ -9,7 +9,7 @@
 
 現在SDKはURLを削る設計なので、$hostが存在しないイベントもある。hostフィルタの0件を全送信失敗と断定しない。新候補ではapplication=camellia / deployment / build_sha / release_versionをイベント生成時に付け、保存済みlegacyイベントを正式版へ付け替えない。デフォルトはbetaで正式公開済みと名乗らない。
 
-課金は初回plus_completeとplus_renewed/plus_cancelled/plus_refundedを分離。明示同意と同じ分析プロフィールUUIDを使用し、サーバーのuidをそのまま送らない。HTTP 200 acceptedとPostHogの実格納を区別する。新dispatcherはOFFのまま。新紹介の成立/装飾イベントは未接続で、旧入場招待を紹介制度の成立と数えない。
+課金は初回plus_completeとplus_renewed/plus_cancelled/plus_refundedを分離。明示同意と同じ分析プロフィールUUIDを使用し、サーバーのuidをそのまま送らない。HTTP 200 acceptedとPostHogの実格納を区別する。新dispatcherはOFFのまま。新紹介の成立/装飾イベントはPR131で接続し、PR133で生UIDを追加抑止した。新イベントの実着信は未確認で、旧入場招待を紹介制度の成立と数えない。
 
 本番ファネルの提案：既存Insightsを保管し、正式版のapplication/release_version/deploymentとJST 2026-12-01 00:00以降を条件に新規Insightsを作る。D1/D7/D30はJSTの暦日/初回定義、内部アカウント除外、安定したdistinct_id、$insert_id重複排除を明示する。利用者の自由記述・メール・健康記録は送らない。実測前に継続率や転換率を作らない。
 

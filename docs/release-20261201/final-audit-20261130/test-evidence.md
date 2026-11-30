@@ -58,3 +58,7 @@ GitHub Actionsは#124〜#130の最初のhead（最終420080e）で全7本success
 ## 追加修正 `44084fae62ad40048038eae97e9d96a04c6e59aa`
 
 予約返却・個人識別保護を含むコードでlint/typecheck・73 unit・21 emulator suites・buildを全再実行。新規20 transactionチェックを含む。evidence/referral-reservationsに実行ログとsourceを保存。合成の成功を実決済/配信/着信には使用しない。通知入口PR132のActions run 46454638969はsuccess、固定Preview publication a594b232は候補593624aと同一tree。本人受入待ち。
+
+## 通知保護追加 `4a52abe924e2aab965dd2c884692cf8c342bce6e`
+
+lint/typecheck・74/74 unit・全21 emulator suites・build・6幅12ケースを再実行しPASS。evidence/notification-controlsにログと画面。最初の新所有者切替テストで実装不備を検出→JSON読取後照合を追加→同じテストで再PASS。実Push/認証の代替ではない。

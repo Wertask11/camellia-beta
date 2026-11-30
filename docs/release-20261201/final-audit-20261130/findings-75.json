@@ -536,8 +536,8 @@
       "priority": "P2",
       "previousTitle": "月予算は実費ではなく固定予約で消費される",
       "previousEvidence": "budget予約/settleの更新",
-      "currentStatus": "残存/範囲制限",
-      "currentFinding": "月予算は固定予約額、推定実費/実請求ではない。未使用予約の返却運用は未接続。原価不明を0円扱いしない。",
+      "currentStatus": "追加コード修正・実受入待ち",
+      "currentFinding": "PR133で承認方針・dry-run/digest・原子的一度だけの予約枠返却・監査を追加。既知使用分は上限を保持し未知usageは保留。全AI費用保証/実請求照合ではなく実運営受入は未完。",
       "files": [
         "scripts/referral-config.mjs",
         "lib/referral/service.ts"
@@ -550,8 +550,8 @@
       "priority": "P2",
       "previousTitle": "新紹介UI/成立/装飾の計測が未接続",
       "previousEvidence": "イベント/呼出し検索",
-      "currentStatus": "残存/範囲制限",
-      "currentFinding": "新紹介成立/装飾の成功イベント・実着信は未接続。旧入場招待イベントを代用しない。",
+      "currentStatus": "追加コード修正・実受入待ち",
+      "currentFinding": "PR131でリンク/成立/装飾成功を接続し、成立はserver random receiptと原日時で冪等送信。生UIDは抑止。実PostHog着信は未受入。",
       "files": [
         "components/ReferralPreparation.tsx",
         "lib/referral/client.ts",
@@ -1051,5 +1051,7 @@
       "previousCause": "Plusの回数/文脈、紹介期間/予算/超過/重複、保持期間等の承認実体を照合。資料に11/25決定として値があっても今回勝手に決定・適用しない。特商法の事業情報/解約表示も運営確認。",
       "requiredAcceptance": "必要な実接続/実操作/運営決定の証拠を同じ候補へ記録"
     }
-  ]
+  ],
+  "latestCode": "4a52abe924e2aab965dd2c884692cf8c342bce6e",
+  "supplement": "notification-controls-acceptance.md; referral-reservation-acceptance.md"
 }

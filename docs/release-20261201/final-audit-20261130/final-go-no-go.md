@@ -7,9 +7,9 @@
 
 |段階|判定|理由|
 |---|---|---|
-|CODE COMPLETE|NOT READY（改修済み候補あり）|最新の予約枠修正は73 unit/21 emulator suites/buildを再実行。通知入口12ケースも確認。紹介の予約返却/成立計測は追加実装。Plus契約policy等の未接続と実受入が残る|
+|CODE COMPLETE|NOT READY（改修済み候補あり）|最新の通知保護・予約枠修正は74 unit/21 emulator suites/buildを再実行。通知入口12ケースも確認。紹介の予約返却/成立計測は追加実装。Plus契約policy等の未接続と実受入が残る|
 |INTEGRATION COMPLETE|候補のローカル統合は検証済み、main未統合|7段階PRで個別CIを確認。旧RC全体をmergeしていない|
-|PREVIEW ACCEPTED|BLOCKED|Hobby関数超過を12関数化で修正。固定Preview a594b232（アプリ593624a）はReady。本人の通知入口/配信受入を待つ。予約枠修正はまだ未配信|
+|PREVIEW ACCEPTED|BLOCKED|Hobby関数超過を12関数化で修正。固定Preview a594b232（アプリ593624a）はReady確認済み。新保護を8fc04d35（アプリ4a52abe）へ反映しVercel successを確認。本人の通知入口/配信受入は待ち|
 |EXTERNAL BLOCKED|YES|実Stripe、実Auth/端末、Rules/IAM、承認済み設定/法務条件を照合できない|
 |PRODUCTION READY|NOT READY|候補は本番未反映。実受入と互換rollbackが未完了|
 |正式リリース|NO-GO|重要なP1受入と事業条件が残る。P0/P1=0を推測しない|

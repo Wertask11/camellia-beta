@@ -15,7 +15,7 @@ main/Productionは930c0d8を維持。最新mainから作業し、依存・デー
 
 最大の実行障害：ユーザーのVercel画面でHobby上限12関数の超過を特定。13→12関数へ統合し、既存API URLをrewriteで維持した。新候補のVercel Deployment成功をGitHubで確認した。固定Previewを履歴保全して更新しbuild Readyを確認。本人受入を引き続き行う。本番には反映していない。
 
-残る開発：Plus契約ごとの会話policyの統合、紹介の実予約返却の運営受入/冪等な成立・装飾計測の実着信、公開Placeの構造化条件の整備/全カタログ条件検索の扱いなど。残る運営受入：実Stripe一式、専用実端末通知、最新SHAの実認証/2端末/削除/Circle/Moderator/店舗scope、保持/法務原決定・実配置・rollback。これらを本人しかできない作業と開発作業に分けている。
+残る開発：Plus契約ごとの会話policyの統合、公開Placeの構造化条件の整備/全カタログ条件検索の扱いなど。紹介の予約返却の運営受入と、成立・装飾計測の実着信は別の検証残。残る運営受入：実Stripe一式、専用実端末通知、最新SHAの実認証/2端末/削除/Circle/Moderator/店舗scope、保持/法務原決定・実配置・rollback。これらを本人しかできない作業と開発作業に分けている。
 
 設定変更・Rules deploy・claim付与・本番課金・実返金・一般通知・紹介受付開始・イベント削除/リセット・正式発表は実行していない。
 
@@ -37,3 +37,7 @@ main/Productionは930c0d8を維持。最新mainから作業し、依存・デー
 - 公開順と最終判断：[release-day-runbook.md](release-day-runbook.md)、[final-go-no-go.md](final-go-no-go.md)
 
 最新追加の範囲とコードSHA：[referral-reservation-acceptance.md](referral-reservation-acceptance.md)、[notification-entry-acceptance.md](notification-entry-acceptance.md)。基本監査のsource SHAを後続テストのsourceと混同しない。
+
+最新追加コード `4a52abe924e2aab965dd2c884692cf8c342bce6e`：停止中の希望復元、編集中保護、所有者切替競合、Preview全体配信ガードを修正（PR134）。最新の全再実行は74/74 unit、21 emulator suites、build、通知入口12ケースPASS。実Push、実決済、新着信は未受入。詳細は[notification-controls-acceptance.md](notification-controls-acceptance.md)。
+
+固定Previewは8fc04d35（アプリ4a52abe）へ反映しVercel successを確認。本番930c0d8は未変更。
