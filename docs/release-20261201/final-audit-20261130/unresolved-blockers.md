@@ -1,12 +1,12 @@
 # E. 解消していない障害・未受入・担当
 
-監査日：2026-11-30（JST）。候補コード `97054133f6fdd979bf02fb8c12c1ef520803e4c8`。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
+監査日：2026-11-30（JST）。候補コード `1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3`（初版検証9705413からのデプロイ修正を含む）。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
 
 P0の実害を今回観測したという証拠はないが、未確認をP0/P1=0へ換算しない。P1の実環境/統合ゲートが残る。期間は作業計画用の概算で保証ではない。
 
 |ID|優先度|問題|原因/不足|担当/必要権限|解消手順|概算|公開への影響|
 |---|---|---|---|---|---|---|---|
-|R-01|P1|Previewの公開失敗・固定URLの未更新|GitHubのVercel failure。詳細ログとVercel接続なし、固定ホストは環境の公開ネットワーク設定で拒否|開発＋Vercel管理者|失敗DeploymentのBuild Logsを取得→原因修正→同一候補を再deploy→固定URLの配信SHA照合。新LINE callback URLを増やさない|ログ取得後30〜90分目安、外部障害は別|Preview受入不能のためmainへ未統合|
+|R-01|P1 受入ゲート|Hobbyの13関数超過は修正済み。固定Previewは履歴保全して更新・build Ready。本人受入が残る|12関数化した028f8b0のVercel Deployment成功を確認|開発＋本人|候補CIと固定Preview build Readyは確認済み→固定URLで本人ログイン/通知状態を確認|配信待ち＋実受入|本番は未変更、Preview受入が済むまでmainへ未統合|
 |R-02|P1|Stripeの実接続・権利・解約が未受入|fixture/emulatorまで。Stripe/Vercel接続と専用IDが無い|決済管理者＋開発|test/sandbox鍵・500JPY月次Price・Webhook・Portalを同一Previewへ設定し、購入/更新/失敗/取消/返金/削除後管理を実受入。Live実課金は別承認|2〜4時間目安|決済本番化不可|
 |R-03|P1|本番通知が停止表示になった直接reasonは未確定|匿名GETは401。Vercelの設定/承認/ログや認証済み診断へアクセスなし|Vercel/Firebase管理者＋専用端末利用者|既存approved設定とCAMELLIA_NOTIFICATIONS_ENABLED、VAPIDのペア、subject、CRON_SECRET、delivery configを照合。診断reason取得後、専用端末のみ許可/受信/停止を受入|設定確認30〜60分、端末差異は別|実Push成功と報告できない|
 |R-04|P1|最新コードの実認証・同期・削除/請求管理を未受入|過去の本人確認は別SHA。現環境に本人ログインなし|本人＋開発|固定PreviewでLINE/email/Googleを実操作。同一専用ID2端末で保存/競合/再ログイン/削除を試し、Stripeの契約は保持されPortalが開くことを確認|60〜120分目安|既存データ保護の本番受入未成立|

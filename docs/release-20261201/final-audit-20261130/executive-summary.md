@@ -1,6 +1,6 @@
 # A. Camellia正式リリース最終監査（11月30日）
 
-監査日：2026-11-30（JST）。候補コード `97054133f6fdd979bf02fb8c12c1ef520803e4c8`。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
+監査日：2026-11-30（JST）。候補コード `1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3`（初版検証9705413からのデプロイ修正を含む）。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
 
 
 **総合判定：NO-GO。修正候補を作成し検証したが、正式公開の受入はまだ完了していない。**
@@ -9,11 +9,11 @@ main/Productionは930c0d8を維持。最新mainから作業し、依存・デー
 
 今回解消した主なコード問題：保存済Fortuneの引き直し、長い会話で全同期が止まる問題、通知の包括的な準備中表示/鍵不一致/多端末上書き/日次上限、Stripe test/live共通保存/Price未照合/承認抜け/不安定なCheckout/新形式返金/停止時の契約管理、課金計測の同意/識別子/初回更新混同、メールID紹介/履歴取消/永久装飾ページング、共有の購入受付依存/古い履歴取消/停止Place、未登録Place保存、未照合AI証拠の保持。
 
-候補のlint/typecheck、71/71 unit suites、全20 Firestore emulator suites（新規境界34項目含む）、build、Free/会話の6幅ブラウザを再実行。依存監査はCritical/Highがともに0、Moderate14/Low5は残る。合成Auth/Stripe/providerの成功を実サービス成功と呼んでいない。
+候補のlint/typecheck、72/72 unit suites（デプロイ境界試験を追加）、全20 Firestore emulator suites（新規境界34項目含む）、build、Free/会話の6幅ブラウザを再実行。依存監査はCritical/Highがともに0、Moderate14/Low5は残る。合成Auth/Stripe/providerの成功を実サービス成功と呼んでいない。
 
 実本番では公開ページ・21件の実在紹介・API statusと基本導線を確認した。ブラウザは環境CA制約のため、TLS検証付きHTTP中継で実内容を描画した。AIは2例の返答表示を確認し、うちLactoneでGeminiを照合。これを全品質/streaming/実OS/認証のPASSに広げない。PostHog594848の既存production host実着信も確認したが、新候補の受入とは分ける。
 
-最大の実行障害：候補のVercel Previewがfailure、固定Previewは旧系統のまま。失敗理由のログは未取得で、運営へ該当Deploymentのエラー行を依頼した。本番には反映していない。
+最大の実行障害：ユーザーのVercel画面でHobby上限12関数の超過を特定。13→12関数へ統合し、既存API URLをrewriteで維持した。新候補のVercel Deployment成功をGitHubで確認した。固定Previewを履歴保全して更新しbuild Readyを確認。本人受入を引き続き行う。本番には反映していない。
 
 残る開発：Plus契約ごとの会話policyの統合、紹介の未使用予約返却/冪等な成立・装飾計測、公開Placeの構造化条件の整備/全カタログ条件検索の扱いなど。残る運営受入：実Stripe一式、専用実端末通知、最新SHAの実認証/2端末/削除/Circle/Moderator/店舗scope、保持/法務原決定・実配置・rollback。これらを本人しかできない作業と開発作業に分けている。
 

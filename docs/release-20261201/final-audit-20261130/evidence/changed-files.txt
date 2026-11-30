@@ -1,6 +1,6 @@
-api/camellia/billing-analytics.ts
 api/camellia/billing-webhook.ts
 api/camellia/checkout.ts
+api/camellia/membership.ts
 api/camellia/notification-settings.ts
 api/camellia/referral.ts
 api/camellia/share.ts
@@ -48,13 +48,20 @@ docs/release-20261201/final-audit-20261130/evidence/browser-free/390.png
 docs/release-20261201/final-audit-20261130/evidence/browser-free/412.png
 docs/release-20261201/final-audit-20261130/evidence/browser-free/430.png
 docs/release-20261201/final-audit-20261130/evidence/browser-free/results.json
+docs/release-20261201/final-audit-20261130/evidence/build-hobby.log
 docs/release-20261201/final-audit-20261130/evidence/build-release.log
 docs/release-20261201/final-audit-20261130/evidence/build-size.json
 docs/release-20261201/final-audit-20261130/evidence/candidate-deployment-status.json
+docs/release-20261201/final-audit-20261130/evidence/changed-files.txt
 docs/release-20261201/final-audit-20261130/evidence/current-ci.json
 docs/release-20261201/final-audit-20261130/evidence/current-prs.json
+docs/release-20261201/final-audit-20261130/evidence/evidence-manifest.json
+docs/release-20261201/final-audit-20261130/evidence/firestore-hobby.log
 docs/release-20261201/final-audit-20261130/evidence/firestore-release.log
+docs/release-20261201/final-audit-20261130/evidence/lint-hobby.log
 docs/release-20261201/final-audit-20261130/evidence/lint-release.log
+docs/release-20261201/final-audit-20261130/evidence/new-deployment-finding.json
+docs/release-20261201/final-audit-20261130/evidence/owner-deployment-diagnosis.json
 docs/release-20261201/final-audit-20261130/evidence/posthog-ingestion.json
 docs/release-20261201/final-audit-20261130/evidence/production-browser/results.json
 docs/release-20261201/final-audit-20261130/evidence/production-public.json
@@ -103,7 +110,11 @@ docs/release-20261201/final-audit-20261130/evidence/production-relay/results.jso
 docs/release-20261201/final-audit-20261130/evidence/scope.json
 docs/release-20261201/final-audit-20261130/evidence/source-commits.json
 docs/release-20261201/final-audit-20261130/evidence/source-control-baseline.json
+docs/release-20261201/final-audit-20261130/evidence/stable-preview-deployment.json
+docs/release-20261201/final-audit-20261130/evidence/stable-preview-publication.json
+docs/release-20261201/final-audit-20261130/evidence/typecheck-hobby.log
 docs/release-20261201/final-audit-20261130/evidence/typecheck-release.log
+docs/release-20261201/final-audit-20261130/evidence/unit-hobby.log
 docs/release-20261201/final-audit-20261130/evidence/unit-release.log
 docs/release-20261201/final-audit-20261130/executive-summary.md
 docs/release-20261201/final-audit-20261130/feature-acceptance-matrix.md
@@ -126,6 +137,7 @@ hooks/useUsageAnalytics.ts
 lib/analytics/deployment.ts
 lib/analytics/identity-completion.ts
 lib/analytics/posthog.ts
+lib/billing/analytics-api.ts
 lib/billing/analytics.ts
 lib/billing/client.ts
 lib/billing/confirmation.ts
@@ -198,6 +210,7 @@ tests/run-firestore.mjs
 tests/run-unit.mjs
 tests/stripe-billing-cases.mjs
 tests/stripe-billing-firestore.mjs
+tests/vercel-function-budget-cases.mjs
 tests/webpush-firestore.mjs
 types/index.ts
 vercel.json

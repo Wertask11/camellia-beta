@@ -1,12 +1,12 @@
 # D/E. 旧75指摘の全件追跡
 
-監査日：2026-11-30（JST）。候補コード `97054133f6fdd979bf02fb8c12c1ef520803e4c8`。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
+監査日：2026-11-30（JST）。候補コード `1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3`（初版検証9705413からのデプロイ修正を含む）。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
 
 旧指摘は2026-11-26のbfd78a1。過去PASSや古い脆弱性数を今回の結果として再利用しない。
 
 |ID|旧優先度|旧指摘|今回判定|今回の根拠/残課題|
 |---|---|---|---|---|
-|REL-01|P1|固定Previewと本番が別系統|残存/範囲制限|旧固定Previewは408073f系統、main/prodは930c0d8。新候補のVercel Deploymentが失敗。古いRCを盲目的にmergeしない。|
+|REL-01|P1|固定Previewと本番が別系統|残存/範囲制限|main/prodは930c0d8。新候補のHobby関数超過は13→12へ修正しVercel build成功。固定Previewの本人受入が残る。古いRCのコードを盲目的にmergeしない。|
 |REL-02|P2|運用資料・40項目表が現コードより古い|残存/範囲制限|今回37機能・40項目・旧75指摘を再作成。各証拠のSHAと合成/本番を区別。|
 |SEC-01|BLOCKER|本番依存にRSCのCritical警告|mainの既存改善を再確認・実環境範囲に制限|#120のReact19.2.9でmainでもCritical0。今回監査で再確認、旧Criticalを残存と誤記しない。|
 |SEC-02|P1|High依存16件と残る中低リスク|残存/範囲制限|追加更新でHigh8→0、Moderate14/Low5は残存。High解消と全リスク解消を区別。|
@@ -684,4 +684,3 @@
 受入条件：必要な実接続/実操作/運営決定の証拠を同じ候補へ記録
 
 対象：`scripts/referral-config.mjs`, `scripts/retention-policy.mjs`, `public/tokushoho.html`
-

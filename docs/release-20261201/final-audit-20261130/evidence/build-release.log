@@ -9,30 +9,35 @@
 
 
 [1/5] analyze client references...
-[2Ktransforming...✓ 227 modules transformed.
+[2K
+transforming...✓ 227 modules transformed.
 rendering chunks...
 ✓ built in 1.05s
 [2/5] analyze server references...
-[2Ktransforming...✓ 260 modules transformed.
+[2K
+transforming...✓ 260 modules transformed.
 rendering chunks...
 ✓ built in 2.12s
 [3/5] build rsc environment...
-[2Ktransforming...✓ 224 modules transformed.
+[2K
+transforming...✓ 224 modules transformed.
 rendering chunks...
 computing gzip size...
 ✓ built in 620ms
 [4/5] build client environment...
-[2Ktransforming...✓ 2062 modules transformed.
+[2K
+transforming...✓ 2062 modules transformed.
 rendering chunks...
 computing gzip size...
-[plugin builtin:vite-reporter] 
+[plugin builtin:vite-reporter]
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
 ✓ built in 2.19s
 [5/5] build ssr environment...
-[2Ktransforming...✓ 266 modules transformed.
+[2K
+transforming...✓ 266 modules transformed.
 rendering chunks...
 computing gzip size...
 ✓ built in 1.33s

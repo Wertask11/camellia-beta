@@ -1,17 +1,17 @@
 # H. 運営者の権限・端末で必要な操作
 
-監査日：2026-11-30（JST）。候補コード `97054133f6fdd979bf02fb8c12c1ef520803e4c8`。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
+監査日：2026-11-30（JST）。候補コード `1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3`（初版検証9705413からのデプロイ修正を含む）。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
 
 
 開発側の残実装はunresolved-blockers.mdへ分離。以下は本人のログイン、管理権限、事業判断が必要なものだけ。キー/メール本文/認証tokenをチャットへ貼らない。
 
-## 1. まずVercelの失敗ログ（今回お願いしたもの）
+## 1. Vercelの原因確認は完了
 
-[失敗した候補Deployment](https://vercel.com/school-park/camellia-beta/8SioZNi6ZkmvZDxgv4VySasQdhtW) → Build Logs → 最初のERRORとその直前後1〜3行を確認。成功条件は原因行を読めること。Codexへは秘密値を除いたエラー行だけ報告。設定を作り直す指示ではない。
+提供いただいた画面でHobbyの12関数上限超過を特定し、13→12関数へ修正した。追加のログ送付・Pro契約変更は不要。Vercel buildのsuccessを確認済み。固定Previewは履歴保全して更新しReadyを確認済み。
 
-## 2. 固定Previewを維持する
+## 2. 固定Previewで本人の表示確認
 
-Vercelのcamellia-beta → Deploymentsで、修正後の候補SHAがReadyになったことを確認し、既存の固定Previewへ割り当てる。旧408073fのページを新候補の検証に使わない。新規のLINE Developersリンク追加は不要な運用とする。成功条件は固定URLの配信SHAとGitHub候補SHAが一致すること。報告はSHAとReadyの事実だけ。
+固定Previewを更新した案内後に、以前と同じURLを再読み込みする。LINE Developersへ別URLを追加しない。本人しか操作できないログインを行い、My→その他→通知に出る状態を確認する。成功条件は最新候補の画面で原因別表示を読めること。報告は状態の文だけで、個人情報や秘密値は不要。
 
 ## 3. 通知の設定と専用端末
 

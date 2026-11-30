@@ -1,6 +1,6 @@
 # D. 既存40項目を省略しない対応表
 
-監査日：2026-11-30（JST）。候補コード `97054133f6fdd979bf02fb8c12c1ef520803e4c8`。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
+監査日：2026-11-30（JST）。候補コード `1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3`（初版検証9705413からのデプロイ修正を含む）。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
 
 元表は docs/release-completion-20261110/release-completion-report.md。①〜⑫・⑭〜⑯に加え、運営判断と保護項目も引継ぐ。過去の本人受入は今回の新SHAの合格に転用しない。
 

@@ -1,6 +1,6 @@
 {
   "baseline": "930c0d8a84dd331c977f8fb31e72bde5558f5297",
-  "candidate": "97054133f6fdd979bf02fb8c12c1ef520803e4c8",
+  "candidate": "1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3",
   "capturedUTC": "2026-11-30T06:22:56.867063+00:00",
   "scope": "75 historical identities retained, reevaluated against current main and candidate",
   "findings": [
@@ -10,7 +10,7 @@
       "previousTitle": "固定Previewと本番が別系統",
       "previousEvidence": "GitHub refs/PRと実コード比較",
       "currentStatus": "残存/範囲制限",
-      "currentFinding": "旧固定Previewは408073f系統、main/prodは930c0d8。新候補のVercel Deploymentが失敗。古いRCを盲目的にmergeしない。",
+      "currentFinding": "Hobby12関数の超過を13→12で修正しVercel build成功。固定Previewを履歴保全してc8f5045へfast-forward、treeはCI成功候補と一致。本番/本人受入は別。",
       "files": [
         "lib/billing/stripe.ts",
         "lib/server/retention.ts"

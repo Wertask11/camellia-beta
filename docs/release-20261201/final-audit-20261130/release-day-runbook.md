@@ -1,11 +1,11 @@
 # 12月1日の実行順序と停止条件
 
-監査日：2026-11-30（JST）。候補コード `97054133f6fdd979bf02fb8c12c1ef520803e4c8`。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
+監査日：2026-11-30（JST）。候補コード `1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3`（初版検証9705413からのデプロイ修正を含む）。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
 
 
 この手順書は公開承認ではない。現在はNO-GO。
 
-1. R-01のVercel failureを解消し、最終candidate SHAのCIを確認。#124→#130の依存を守り、重複旧RCをまとめて取り込まない。
+1. R-01のHobby関数超過は修正済み。最終candidate SHAのCIを確認。#124→#130の依存を守り、重複旧RCをまとめて取り込まない。
 2. 同じ固定Previewへ配信してSHAを照合。新しいLINE callbackを増やさず、本人/専用2IDで認証・同期・削除・Circle/Moderator・Place・共有・紹介・Stripeテスト・実Pushの受入を行う。
 3. R-05/R-09の未接続処理を修正して再テスト。Plus/紹介/保持/公開Termsの原決定を照合。Stripe testの成功をlive購入の成功と呼ばない。
 4. V3/V4/chunk-aware rollback候補と専用IDでの復旧を検証。本番Rules/IAM/claims/監視をread-only照合。Rules deploy/claim付与/データ削除が必要なら、対象diffと試験結果を示し別承認。

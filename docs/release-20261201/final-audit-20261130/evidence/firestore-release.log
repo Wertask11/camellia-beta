@@ -9,11 +9,11 @@ i  firestore: Firestore Emulator logging to firestore-debug.log
 ✔  firestore: Firestore Emulator was started in standard edition.
 ✔  firestore: Firestore Emulator UI websocket is running on 9150.
 i  Running script: node tests/email-id-firestore.mjs && node tests/free-experience-firestore.mjs && node tests/phase1-firestore.mjs && node tests/check-first-firestore.mjs && node tests/commerce-firestore.mjs && node tests/quality-place-firestore.mjs && node tests/place-introductions-firestore.mjs && node tests/stripe-billing-firestore.mjs && node tests/member-free-limit-firestore.mjs && node tests/webpush-firestore.mjs && node tests/quality-circle-place-firestore.mjs && node tests/quality-operator-firestore.mjs && node tests/quality-referral-firestore.mjs && node tests/completion-sync-firestore.mjs && node tests/completion-operations-firestore.mjs && node tests/completion-ai-firestore.mjs && node tests/completion-operator-firestore.mjs && node tests/completion-activation-firestore.mjs && node tests/completion-billing-firestore.mjs && node tests/final-release-firestore.mjs
-[2026-11-30T06:17:00.019Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x34a9d108 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:00.019Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x34a9d108 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L870, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L874, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:01.273Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x34a9d10b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:01.273Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x34a9d10b error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:01.620Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x34a9d109 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:01.620Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x34a9d109 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
 PASS actual Camellia Rules: verified-email own record access, unverified/cross-owner/paid forgery denial, legacy custom/Google preserved; server email verification before profile access. No live Auth or Rules deployment.
 (node:27115) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
@@ -22,31 +22,31 @@ Local quota burst: admitted 30 of34; remaining capacity admitted sequentially to
 PASS atomic 30/day concurrency, cookie/network reset resistance, JST/replay, actual Free gateway with stream SDK fixture, CSRF/referral lane refusal, invite/emergency stop. No real Gemini or Production.
 WebSocket server error: Port 24678 is already in use
 6:17:23 AM [vite] (client) Re-optimizing dependencies because vite config has changed
-[2026-11-30T06:17:26.444Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3ee error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:26.444Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3ee error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS rules deny direct community reads/writes even for moderator claims
-[2026-11-30T06:17:26.477Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3ef error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:26.477Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3ef error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS rules deny direct shared counter manipulation
-[2026-11-30T06:17:26.553Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:26.553Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f0 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS rules deny direct activity counter reads and writes
-[2026-11-30T06:17:26.654Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:26.654Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f2 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS rules deny direct community reads/writes even for moderator claims
-[2026-11-30T06:17:26.720Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:26.720Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f3 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS rules deny direct shared counter manipulation
-[2026-11-30T06:17:26.762Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:26.762Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f4 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS rules deny direct activity counter reads and writes
-[2026-11-30T06:17:26.864Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:26.864Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f6 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS rules deny direct community reads/writes even for moderator claims
-[2026-11-30T06:17:26.936Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:26.936Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f7 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS rules deny direct shared counter manipulation
-[2026-11-30T06:17:27.029Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:27.029Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f8 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS rules deny direct activity counter reads and writes
 (node:27550) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
@@ -74,7 +74,7 @@ PASS Today context only allows stage and catalog action; no arbitrary client tex
 PASS Phase2A pagination uses stable ordering, reaches old posts and rejects foreign cursors
 PASS Phase2A counts reflect memberships, reaction selection survives reload
 PASS Phase2A dismiss preserves content, audits and conflicting moderator retries are safe
-[2026-11-30T06:17:37.017Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:37.017Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f9 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
 PASS a report that she may not be eligible lets a moderator remove the text and stop the account; she cannot undo it herself
 PASS Phase2A duplicate reports do not consume quota, unique report spam is bounded
@@ -88,30 +88,30 @@ PASS independent server clients update counts atomically under concurrent reacti
 Phase 1 Firestore checks: 40 passed (real local emulator, no production auth/data)
 WebSocket server error: Port 24678 is already in use
 6:17:45 AM [vite] (client) Re-optimizing dependencies because vite config has changed
-[2026-11-30T06:17:48.172Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x8a83d230 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:48.172Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x8a83d230 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:48.325Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x8a83d231 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:48.325Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x8a83d231 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L1545, false for 'update' @ L1551
 Check-first Firestore PASS: no guest archive, owner save, retry idempotence, exact restore, existing records preserved, foreign/unauthenticated writes denied (local emulator only).
 (node:27956) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
 (Use `node --trace-warnings ...` to show where the warning was created)
-[2026-11-30T06:17:51.130Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:51.130Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101a error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:51.151Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:51.151Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101b error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:51.222Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:51.222Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101d error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:51.357Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:51.357Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101e error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:51.376Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:51.376Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101f error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:51.441Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01021 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:51.441Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01021 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:51.512Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01022 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:51.512Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01022 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:51.543Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01023 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:51.543Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01023 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:17:51.613Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01025 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:17:51.613Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01025 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS local sharing-service boundary: protected entitlements/quota, Free denial, hash-only token, public projection, owner-only revoke + content scrub, expiry, delete/recreate invalidation, separate rate limits. API issuance remains disabled; no real payment.
 WebSocket server error: Port 24678 is already in use
@@ -151,26 +151,26 @@ WebSocket server error: Port 24678 is already in use
 6:18:15 AM [vite] (client) Re-optimizing dependencies because vite config has changed
 (node:28567) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
 (Use `node --trace-warnings ...` to show where the warning was created)
-[2026-11-30T06:18:24.487Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824883 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:18:24.487Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824883 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:18:24.522Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824884 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:18:24.522Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824884 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:18:24.546Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824885 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:18:24.546Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824885 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:18:24.563Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824886 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:18:24.563Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824886 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
-[2026-11-30T06:18:24.583Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824887 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+[2026-11-30T06:18:24.583Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824887 error. Code: 7 Message: 7 PERMISSION_DENIED:
 false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
 PASS local-only referral foundation: strict missing config, new verified registration, no self/linked duplication, atomic retry, exact seven days/no auto billing, monthly three permanent choices, explicit over-cap policy, concurrent budget/quota, existing grants survive stop, targeted revocation, expiry, protected ledgers. No campaign launched.
 6:18:26 AM [vite] (client) Re-optimizing dependencies because vite config has changed
 6:18:26 AM [vite] (client) Re-optimizing dependencies because vite config has changed
 SchoolPark管理画面への同期に失敗しました: SYNC_CONFLICT
 [2026-11-30T06:18:28.244Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e6e error. Code: 14 Message: 14 UNAVAILABLE: Connection dropped
-[2026-11-30T06:18:28.260Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e77 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:28.258Z). Resolution note: 
-[2026-11-30T06:18:28.918Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e79 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:28.258Z). Resolution note: 
-SchoolPark管理画面への同期に失敗しました: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:36.310Z). Resolution note: 
-[2026-11-30T06:18:36.453Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e7e error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:36.310Z). Resolution note: 
-[2026-11-30T06:18:38.654Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e81 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:36.310Z). Resolution note: 
+[2026-11-30T06:18:28.260Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e77 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:28.258Z). Resolution note:
+[2026-11-30T06:18:28.918Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e79 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:28.258Z). Resolution note:
+SchoolPark管理画面への同期に失敗しました: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:36.310Z). Resolution note:
+[2026-11-30T06:18:36.453Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e7e error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:36.310Z). Resolution note:
+[2026-11-30T06:18:38.654Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e81 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:36.310Z). Resolution note:
 PASS actual Firestore client SDK: two isolated clients, v3→v4, exact backup, stale CAS rejection, remote restore and private backup, individual tombstone, offline protection/retry, logout/login, foreign-user denial, deletion lock, no automatic resurrection, explicit fresh start. Auth identities are emulator fixtures, not real LINE/Google.
 6:18:42 AM [vite] (client) Re-optimizing dependencies because vite config has changed
 (node:29086) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN

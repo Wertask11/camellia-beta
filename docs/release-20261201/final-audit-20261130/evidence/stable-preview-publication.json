@@ -1,0 +1,14 @@
+{
+  "capturedUTC": "2026-11-30T12:05:02.318945+00:00",
+  "candidateCode": "1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3",
+  "previousPreview": "408073f6f1a7b23d80b63b9f2487eb93b12f2a05",
+  "publishedPreview": "c8f5045aa5a9f3e7c423b3c935f7f7bad2791803",
+  "tree": "311967155d57175b875af68c472c1a7e3e25956f",
+  "treeIdentical": true,
+  "historyPreserved": true,
+  "method": "fast-forward publication merge with identical candidate tree; no force push",
+  "archive": "archive/camellia-fixed-preview-before-20261130",
+  "fixedUrl": "https://camellia-beta-git-codex-camellia-alpha-relea-161533-school-park.vercel.app/",
+  "productionChanged": false,
+  "environmentChanged": false
+}

@@ -1,6 +1,6 @@
 # テスト証拠と未検証範囲
 
-監査日：2026-11-30（JST）。候補コード `97054133f6fdd979bf02fb8c12c1ef520803e4c8`。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
+監査日：2026-11-30（JST）。候補コード `1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3`（初版検証9705413からのデプロイ修正を含む）。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
 
 
 ## 最終候補のローカル再実行
@@ -42,3 +42,15 @@ GitHub Actionsは#124〜#130の最初のhead（最終420080e）で全7本success
 最大client chunkは1,400,027 bytes、gzip427,668 bytes（buildのみ）。初回転送量や低速端末のTTIとは同義でない。500kB警告は残る。bundle分割・実ネットワーク/Firestore read費用の計測は追加課題。
 
 6幅の横overflow、会話selectorのfocus/Escape/keyboard/inertとtouchサイズを確認。OS keyboardは縮小viewportによる合成、VoiceOver/TalkBack/実通知は未検証。画像200と描画が実OSキャッシュ更新まで保証するわけではない。
+
+## Hobby上限の追加検証
+
+ユーザー提供画面で上限12関数を確認し、13→12へ修正。追加のbilling-analyticsだけをmembership handlerへexact rewriteし、既存13本の公開URLを維持。chat/free-chat/Webhook/Cron等は既存のnative entryのまま。Node24.xを明示。新テストは12関数予算、通常membership、Cron認証、本人のmode別private設定停止、不正body/未確認メール/曖昧なqueryを検証し、72 suitesへ増加。
+
+028f8b0では新規テストの期待保存先が誤っていてCI失敗。284865eではsort比較関数のlint指摘が残り、1bbbcceで修正した。いずれも修正候補の失敗を隠さず記録。Vercel build自体は12関数化後success。最新SHAのCIはevidence/current-ci.jsonとPR130のChecksを参照。
+
+## 最終コードとCI
+
+候補1bbbcceはGitHub Actions run 46414837068でlint/typecheck/72 suites/Firestore emulator/buildすべてsuccess。同じtreeの固定Preview c8f5045はVercel success。後続の報告書commitはアプリコードを変更していない。ローカルFirestore再実行も20 suites・追加34項目PASS（firestore-hobby.log）。
+
+ローカルブラウザの再現手順（本番へ設定しない）：FREE_USE_FIXTURE=on CHECK_FIRST_FIXTURE=on CHOICE_FLOW_FIXTURE=on VITE_PLACE_ENABLED=off VITE_CIRCLE_ENABLED=off node tests/ux-preview.mjs を起動後、CAMELLIA_BROWSER_WIDTHS='[320,360,375,390,412,430]' python3 tests/free-experience-browser.py。会話はnode tests/conversation-v3-layout.mjs、同じ幅変数でpython3 tests/conversation-v3-browser.py。実Auth/cloud/providerはfixture。
