@@ -1,5 +1,6 @@
 /** Local packaging/handler boundary checks. Not a successful Vercel deployment or real Cron/Stripe test. */
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile,readdir} from 'node:fs/promises';
 import {createServer} from 'vite';
 const routes=(await readdir('api/camellia')).filter(name=>name.endsWith('.ts'));
@@ -26,7 +27,10 @@ try{
  assert.equal((await call('POST',q,{operation:'stop',uid:'OTHER'},'verified')).status,400);
  assert.equal(writes.length,0);
  assert.equal((await call('POST',q,{operation:'stop'},'verified')).value.stopped,true);
- assert.equal(writes.length,2);assert.ok(writes.every(w=>w.path.startsWith('camellia_users/LOCAL-ONLY-OWNER/admin/billing_')&&w.value.disabled===true));
+ assert.equal(writes.length,2);
+ const ownerHash=createHash('sha256').update('LOCAL-ONLY-OWNER').digest('hex');
+ assert.deepEqual(writes.map(w=>w.path).sort(),['live','test'].map(mode=>`camellia_admin/release_phase1/billing_${mode}_analytics_preferences/${ownerHash}`).sort());
+ assert.ok(writes.every(w=>w.value.disabled===true),'only the verified owner analytics preferences are stopped');
  assert.equal((await call('GET',{camelliaRoute:['billing-analytics','other']})).value.plan,'free','ambiguous array selectors cannot dispatch privileged operations');
  console.log('PASS 12 native functions, unchanged public URLs via exact rewrite, ordinary membership, Cron auth, verified owner-only analytics stop and payload allowlist. Local handler fixture only.');
 }finally{if(originalCron===undefined)delete process.env.CRON_SECRET;else process.env.CRON_SECRET=originalCron;delete globalThis.__functionBudgetDeps;await server.close();}
