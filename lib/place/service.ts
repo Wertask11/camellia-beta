@@ -22,6 +22,7 @@ export class PlaceService {
     const safe = validatePlace(data);
     return {
       ...safe,
+      mapUrl:safe.mapUrl || (safe.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(safe.address+' '+safe.name)}`:''),
       ...(data.reviewVersion===2&&typeof data.verifiedAt==='string'?{informationCheckedAt:data.verifiedAt}:{}),
       id,
       status: data.status as Place['status'],

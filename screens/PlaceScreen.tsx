@@ -7,6 +7,7 @@ import {matchesPlaceConditions,type PlaceConditions} from '@/lib/place/condition
 import {PLACE_SECTORS,availableBenefits,type PlaceSector} from '@/lib/place/details';
 import {requestMembership} from '@/lib/membership/client';
 import { useEffect, useState,useRef,type SetStateAction } from 'react';
+import { schoolParkAuth } from '@/lib/schoolpark/firebase';
 import { placeRequest } from '@/lib/place/client';
 import { INTRODUCTION_NOTICE, PLACE_CATEGORIES, PLACE_INTENTS, placeCorrectionMailto, type Place } from '@/lib/place/model';
 import {CHOICE_ACTION_FLOW} from '@/lib/features';
@@ -141,7 +142,8 @@ export function PlaceScreen({
     }
   };
   const open = (place: Place) => {
-    setSelected(place);
+    if(isDemo)setSelected(place);
+    else {setSelected(undefined);void run(async()=>{const result=await placeRequest(`?slug=${encodeURIComponent(place.slug)}${operatorMode?'&operator=1':''}`,undefined,operatorMode);setSelected(result.place);});}
     if (!operatorMode && (CHOICE_ACTION_FLOW||!isDemo))
       onTrack('place_view', { place_id: place.slug,catalog:isDemo?'demo':'published' });
     const url = new URL(location.href);
@@ -340,6 +342,7 @@ export function PlaceScreen({
               aria-pressed={selected.saved === true}
               onClick={() => {
                 void run(async () => {
+                  if((!schoolParkAuth.currentUser || schoolParkAuth.currentUser.isAnonymous) && onSelectPlace){onSelectPlace(selected,false);return;}
                   await placeRequest('', {
                     operation: 'bookmark',
                     slug: selected.slug,
@@ -358,7 +361,7 @@ export function PlaceScreen({
                 });
               }}
             >
-              {selected.saved === true ? '保存を外す' : 'この場所を保存する'}
+              {(!schoolParkAuth.currentUser || schoolParkAuth.currentUser.isAnonymous) && onSelectPlace?'この端末に残す':selected.saved === true ? '保存を外す' : 'この場所を保存する'}
             </button>
           )}
           {operatorMode && (
