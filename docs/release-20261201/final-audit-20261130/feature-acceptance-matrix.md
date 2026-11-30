@@ -45,3 +45,7 @@ PASSは記載した検証の範囲だけ。全体の正式公開判定はNO-GO�
 |37. PWA・スマートフォン利用|manifest・icons・SWを維持|PASS：6幅2シナリオ、キーボード縮小は合成（法務文書は内容照合のみ）|NOT TESTED：固定Preview build Ready・本人受入待ち|公開asset200・6幅の実応答描画|Android/iOS実OS通知・読み上げ・低速本番|BLOCKED|全体完成の判定ではなく右記の範囲限定|
 
 Public browserの実応答はTLS検証付きHTTP中継でChromiumに描画したもの。ネイティブ経路は環境CAで停止し、TLS検証を無効化していない。実OS・実認証・streaming性能を代替しない。
+
+## 追加差分の追跡
+
+元の全項目は上記に保持。通知入口はPR132で修正し6幅12ケースを追加確認。紹介の成立/装飾計測はPR131、未使用予約枠の承認付き返却は後続で追加実装した。新しいローカル再実行は73 unit/21 emulator suites/build PASS。実配信・新イベント着信・Plus契約policy等の残課題はPASSへ変更していない。sourceと証拠は[通知入口](notification-entry-acceptance.md)・[紹介予約枠](referral-reservation-acceptance.md)を参照。

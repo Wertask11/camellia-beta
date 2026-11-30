@@ -1,0 +1,16 @@
+{
+  "codeCommit": "44084fae62ad40048038eae97e9d96a04c6e59aa",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "unitSuites": 73,
+  "unitPassed": 73,
+  "firestoreSuites": 21,
+  "firestoreExit": 0,
+  "newTransactionChecks": 20,
+  "build": "PASS",
+  "scope": "local; provider/auth/payment fixtures; actual Firestore emulator transactions",
+  "productionChanged": false,
+  "realInvoice": false,
+  "realPush": false,
+  "realPostHog": false
+}

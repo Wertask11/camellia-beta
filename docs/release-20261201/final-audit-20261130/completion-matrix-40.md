@@ -46,3 +46,7 @@
 |保護 既存データ／Auth／Fortune／Tree／会話／Circle|旧表の段階は過去結果のみ。最新mainの実コードと照合|保存済Fortune・長会話分割・未照合AI保持を修正。v3/v4と削除tombstoneを維持。|PASS（記載したローカル範囲）|profile-restore / completion-sync / final-release|新SHAで実アカウント同期・削除・ロールバック受入|
 |安全 認証と認可、他人のデータ、店舗境界、共有|旧表の段階は過去結果のみ。最新mainの実コードと照合|依存Critical/High0、test/live・所有者・scopeを保護。|PASS（記載したローカル範囲）|audit-production-fixed / emulator|実IAM/Rules/claimsと中低リスク判断|
 |UX スマホ・読込・空状態・アクセシビリティ・低速|旧表の段階は過去結果のみ。最新mainの実コードと照合|6幅のFree基本機能と会話切替を再実行。|PASS（記載したローカル範囲）|browser-free / browser-conversation|実OSキーボード/読み上げ/本番低速|
+
+## 追加差分の追跡
+
+元の全項目は上記に保持。通知入口はPR132で修正し6幅12ケースを追加確認。紹介の成立/装飾計測はPR131、未使用予約枠の承認付き返却は後続で追加実装した。新しいローカル再実行は73 unit/21 emulator suites/build PASS。実配信・新イベント着信・Plus契約policy等の残課題はPASSへ変更していない。sourceと証拠は[通知入口](notification-entry-acceptance.md)・[紹介予約枠](referral-reservation-acceptance.md)を参照。

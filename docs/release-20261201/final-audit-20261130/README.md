@@ -3,3 +3,7 @@
 [総合報告](executive-summary.md)から参照。判定はNO-GO。37機能、40採用項目、75旧指摘を省略せず追跡。
 
 本ディレクトリのsource SHAと各証拠のSHAを確認してください。合成試験、本番公開読取、本人の過去の受入は別の証拠です。
+
+## 追加差分の追跡
+
+元の全項目は上記に保持。通知入口はPR132で修正し6幅12ケースを追加確認。紹介の成立/装飾計測はPR131、未使用予約枠の承認付き返却は後続で追加実装した。新しいローカル再実行は73 unit/21 emulator suites/build PASS。実配信・新イベント着信・Plus契約policy等の残課題はPASSへ変更していない。sourceと証拠は[通知入口](notification-entry-acceptance.md)・[紹介予約枠](referral-reservation-acceptance.md)を参照。

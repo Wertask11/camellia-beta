@@ -1,0 +1,14 @@
+{
+  "capturedUTC": "2026-11-30T15:49:39.592027+00:00",
+  "candidate": "593624abde9265c6adc79f9d0dd0e539710231dc",
+  "previousPreview": "c8f5045aa5a9f3e7c423b3c935f7f7bad2791803",
+  "publishedPreview": "a594b232d3648714ec5529d287ed4ee55283a8d9",
+  "tree": "41068f08d71ca97ea790515e2c88e70f85617e93",
+  "treeIdentical": true,
+  "historyPreserved": true,
+  "forcePush": false,
+  "mainChanged": false,
+  "environmentChanged": false,
+  "pr": 132,
+  "ci": "queued at publication; local lint/typecheck/73 suites/build and 12 browser cases passed"
+}
