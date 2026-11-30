@@ -54,3 +54,7 @@ GitHub Actionsは#124〜#130の最初のhead（最終420080e）で全7本success
 候補1bbbcceはGitHub Actions run 46414837068でlint/typecheck/72 suites/Firestore emulator/buildすべてsuccess。同じtreeの固定Preview c8f5045はVercel success。後続の報告書commitはアプリコードを変更していない。ローカルFirestore再実行も20 suites・追加34項目PASS（firestore-hobby.log）。
 
 ローカルブラウザの再現手順（本番へ設定しない）：FREE_USE_FIXTURE=on CHECK_FIRST_FIXTURE=on CHOICE_FLOW_FIXTURE=on VITE_PLACE_ENABLED=off VITE_CIRCLE_ENABLED=off node tests/ux-preview.mjs を起動後、CAMELLIA_BROWSER_WIDTHS='[320,360,375,390,412,430]' python3 tests/free-experience-browser.py。会話はnode tests/conversation-v3-layout.mjs、同じ幅変数でpython3 tests/conversation-v3-browser.py。実Auth/cloud/providerはfixture。
+
+## 追加修正 `44084fae62ad40048038eae97e9d96a04c6e59aa`
+
+予約返却・個人識別保護を含むコードでlint/typecheck・73 unit・21 emulator suites・buildを全再実行。新規20 transactionチェックを含む。evidence/referral-reservationsに実行ログとsourceを保存。合成の成功を実決済/配信/着信には使用しない。通知入口PR132のActions run 46454638969はsuccess、固定Preview publication a594b232は候補593624aと同一tree。本人受入待ち。

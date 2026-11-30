@@ -116,7 +116,7 @@ export async function completePendingReferral(uid: string,state?:CamelliaState) 
       saveNotice('applied');
       const value=result as Record<string,unknown>;
       // Stable server receipt, random profile ID and original timestamp. Never UID, invite token or text.
-      if(state&&schoolParkAuth.currentUser?.uid===uid&&typeof value.receiptId==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.receiptId)&&typeof value.createdAt==='string'&&Number.isFinite(Date.parse(value.createdAt)))
+      if(state&&state.profile.id!==uid&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(state.profile.id)&&schoolParkAuth.currentUser?.uid===uid&&typeof value.receiptId==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.receiptId)&&typeof value.createdAt==='string'&&Number.isFinite(Date.parse(value.createdAt)))
         try{forwardEvent({id:value.receiptId,name:'referral_granted',createdAt:value.createdAt,properties:{...analyticsDeployment(),plan:'plus',id_state:'obtained',experience_version:'free_id_v1'}},state);}catch{/* Analytics must not undo a successful registration. */}
     }
     else saveNotice(response.status>=500?'retry':'unavailable');
