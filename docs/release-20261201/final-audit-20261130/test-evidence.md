@@ -62,3 +62,5 @@ GitHub Actionsは#124〜#130の最初のhead（最終420080e）で全7本success
 ## 通知保護追加 `4a52abe924e2aab965dd2c884692cf8c342bce6e`
 
 lint/typecheck・74/74 unit・全21 emulator suites・build・6幅12ケースを再実行しPASS。evidence/notification-controlsにログと画面。最初の新所有者切替テストで実装不備を検出→JSON読取後照合を追加→同じテストで再PASS。実Push/認証の代替ではない。
+
+中間PR127〜129に残ったVercel failureも前段から12関数化し、後段へ履歴を保って伝播した。[stack-integration.md](stack-integration.md)にhead/tree/競合解消を記載。新headのCI/Vercelは再実行し、古い成功を流用しない。main/固定Preview/公開設定は未変更。

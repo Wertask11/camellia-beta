@@ -41,3 +41,5 @@ main/Productionは930c0d8を維持。最新mainから作業し、依存・デー
 最新追加コード `4a52abe924e2aab965dd2c884692cf8c342bce6e`：停止中の希望復元、編集中保護、所有者切替競合、Preview全体配信ガードを修正（PR134）。最新の全再実行は74/74 unit、21 emulator suites、build、通知入口12ケースPASS。実Push、実決済、新着信は未受入。詳細は[notification-controls-acceptance.md](notification-controls-acceptance.md)。
 
 固定Previewは8fc04d35（アプリ4a52abe）へ反映しVercel successを確認。本番930c0d8は未変更。
+
+統合順も修復：中間PR127〜129を12関数化し、後段PR130〜134へ依存を伝播。後段の各treeは元headと完全一致。全更新headでCI/Vercelを再確認する。詳細は[stack-integration.md](stack-integration.md)。

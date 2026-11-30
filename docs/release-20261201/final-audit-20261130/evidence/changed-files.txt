@@ -158,6 +158,7 @@ docs/release-20261201/final-audit-20261130/evidence/source-commits.json
 docs/release-20261201/final-audit-20261130/evidence/source-control-baseline.json
 docs/release-20261201/final-audit-20261130/evidence/stable-preview-deployment.json
 docs/release-20261201/final-audit-20261130/evidence/stable-preview-publication.json
+docs/release-20261201/final-audit-20261130/evidence/stack-deployment-repair.json
 docs/release-20261201/final-audit-20261130/evidence/typecheck-hobby.log
 docs/release-20261201/final-audit-20261130/evidence/typecheck-notification-entry.log
 docs/release-20261201/final-audit-20261130/evidence/typecheck-release.log
@@ -182,6 +183,7 @@ docs/release-20261201/final-audit-20261130/proposed-settings.md
 docs/release-20261201/final-audit-20261130/referral-reservation-acceptance.md
 docs/release-20261201/final-audit-20261130/release-day-runbook.md
 docs/release-20261201/final-audit-20261130/security-review.md
+docs/release-20261201/final-audit-20261130/stack-integration.md
 docs/release-20261201/final-audit-20261130/test-evidence.md
 docs/release-20261201/final-audit-20261130/unresolved-blockers.md
 docs/release-setup-ja.md
