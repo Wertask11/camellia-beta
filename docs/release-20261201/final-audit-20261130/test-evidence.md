@@ -64,3 +64,5 @@ GitHub Actionsは#124〜#130の最初のhead（最終420080e）で全7本success
 lint/typecheck・74/74 unit・全21 emulator suites・build・6幅12ケースを再実行しPASS。evidence/notification-controlsにログと画面。最初の新所有者切替テストで実装不備を検出→JSON読取後照合を追加→同じテストで再PASS。実Push/認証の代替ではない。
 
 中間PR127〜129に残ったVercel failureも前段から12関数化し、後段へ履歴を保って伝播した。[stack-integration.md](stack-integration.md)にhead/tree/競合解消を記載。新headのCI/Vercelは再実行し、古い成功を流用しない。main/固定Preview/公開設定は未変更。
+
+新head2b62c6fのCI46461284281で通信復帰試験がFAIL。同期処理を緩和せず、試験用SDKのサーバー応答確認を入れ、再試行後のクラウド実保存まで検証する形に改善。対象試験は再PASS。[sync-recovery-test.md](sync-recovery-test.md)に失敗も追跡。新headは全CIを再実行する。

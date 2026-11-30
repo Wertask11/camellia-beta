@@ -9,7 +9,7 @@ main/Productionは930c0d8を維持。最新mainから作業し、依存・デー
 
 今回解消した主なコード問題：保存済Fortuneの引き直し、長い会話で全同期が止まる問題、通知の包括的な準備中表示/鍵不一致/多端末上書き/日次上限、Stripe test/live共通保存/Price未照合/承認抜け/不安定なCheckout/新形式返金/停止時の契約管理、課金計測の同意/識別子/初回更新混同、メールID紹介/履歴取消/永久装飾ページング、共有の購入受付依存/古い履歴取消/停止Place、未登録Place保存、未照合AI証拠の保持。
 
-当初候補は72/72 unit・20 emulator suites・build・6幅を再実行。後続の予約枠修正ではlint/typecheck、73/73 unit・全21 Firestore emulator suites（新transaction20項目含む）・buildを新たに再実行した。通知入口は6幅×Free/合成認証の12ケースPASS。依存監査はCritical/Highがともに0、Moderate14/Low5は残る。合成Auth/Stripe/providerの成功を実サービス成功と呼んでいない。
+当初候補は72/72 unit・20 emulator suites・build・6幅を再実行。後続の予約枠修正ではlint/typecheck、73/73 unit・全21 Firestore emulator suites（新transaction20項目含む）・buildを新たに再実行した。通知入口は6幅×Free/合成認証の12ケースPASS。初回の本番実行用依存監査はCritical/Highがともに0。後続監査では本番実行用0 Critical/0 High/11 Moderate/1 Low、開発用を含む全体2 Critical/5 High/21 Moderate/1 Lowを確認した。開発用の警告も未解消扱いで別途修正する。合成Auth/Stripe/providerの成功を実サービス成功と呼んでいない。
 
 実本番では公開ページ・21件の実在紹介・API statusと基本導線を確認した。ブラウザは環境CA制約のため、TLS検証付きHTTP中継で実内容を描画した。AIは2例の返答表示を確認し、うちLactoneでGeminiを照合。これを全品質/streaming/実OS/認証のPASSに広げない。PostHog594848の既存production host実着信も確認したが、新候補の受入とは分ける。
 
