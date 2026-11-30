@@ -75,7 +75,7 @@ try {
         thinkingPerMillion: 3,
         cachedPerMillion: 0,
         sourceUrl: 'https://example.org/fixture',
-        checkedAt: '2026-11-11',
+        validUntil: new Date(Date.now()+86400000).toISOString(), checkedAt: '2026-11-11',
       },
     },
   };

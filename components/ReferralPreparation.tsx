@@ -1,6 +1,6 @@
 'use client';
-import { useState } from 'react';
-import { issueReferralLink, referralLinksReady } from '@/lib/referral/client';
+import { useEffect, useState } from 'react';
+import { issueReferralLink, referralLinksReady, manageReferral, type ReferralHistory, referralNotice } from '@/lib/referral/client';
 
 function referralError(code: string) {
   if (code === 'SLOW_DOWN') return '少し時間をおいてから、もう一度お試しください。';
@@ -10,6 +10,7 @@ function referralError(code: string) {
 }
 
 function ReferralLink() {
+  const [history,setHistory]=useState<ReferralHistory>();
   const [link, setLink] = useState(''),
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState(''),
@@ -55,6 +56,9 @@ function ReferralLink() {
           体験が終わっても自動で課金されることはありません。リンクには名前や記録は含まれません。紹介数のランキングはありません。
         </p>
         {error && <p role="alert">{error}</p>}
+        <p className="meta">紹介そのものの回数に上限はありません。月4件目以降の無料体験の扱いはキャンペーン条件によります。</p>
+        <button className="settings-link" disabled={busy} onClick={()=>{setBusy(true);void manageReferral('list').then(setHistory).catch(()=>setError('招待の履歴を確認できませんでした。')).finally(()=>setBusy(false));}}>作成した招待・成立履歴を確認する</button>
+        {history&&<section aria-label="招待の履歴">{history.codes.map((code,index)=><div key={code.id}><p>招待リンク {index+1} · {new Date(code.createdAt).toLocaleDateString('ja-JP')} · {code.revoked?'取り消し済み':'発行済み'}</p>{!code.revoked&&<button disabled={busy} onClick={()=>{setBusy(true);void manageReferral('revoke',{id:code.id}).then(()=>setHistory(old=>old?{...old,codes:old.codes.map(c=>c.id===code.id?{...c,revoked:true}:c)}:old)).catch(()=>setError('招待を取り消せませんでした。')).finally(()=>setBusy(false));}}>この招待リンクを取り消す</button>}</div>)}{history.nextCursor&&<button disabled={busy} onClick={()=>{setBusy(true);void manageReferral('list',{after:history.nextCursor}).then(next=>setHistory(old=>old?{...next,codes:[...old.codes,...next.codes]}:next)).catch(()=>setError('続きの履歴を確認できませんでした。')).finally(()=>setBusy(false));}}>以前の招待リンクを見る</button>}<h3>最近成立した招待</h3>{history.redemptions.map(item=><p key={item.id}>{new Date(item.createdAt).toLocaleDateString('ja-JP')} · {item.rewarded?'装飾選択権を取得':'紹介が成立'}</p>)}<small>相手の名前や記録は表示しません。取り消しても取得済みの装飾や無料体験は変更しません。</small></section>}
         {link ? (
           <>
             <output className="referral-link">{link}</output>
@@ -76,8 +80,9 @@ function ReferralLink() {
   );
 }
 
+function ReferralStatus(){const [notice,setNotice]=useState('');useEffect(()=>{const update=()=>setNotice(referralNotice());update();window.addEventListener('camellia-referral-status',update);return()=>window.removeEventListener('camellia-referral-status',update);},[]);return notice?<output className="meta">{notice}</output>:null;}
 export function ReferralPreparation() {
-  if (referralLinksReady) return <ReferralLink />;
+  if (referralLinksReady) return <><ReferralStatus/><ReferralLink /></>;
   return (
     <details className="my-feature-preferences">
       <summary>紹介とPlus体験（準備中）</summary>

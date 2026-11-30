@@ -18,7 +18,8 @@ try{
  const {emptyState}=await server.ssrLoadModule('/hooks/useCamelliaStore.ts');
  for(const mode of ['500','timeout','invalid-json','off']){
   let posts=0;const saved=[];
-  globalThis.fetch=async(_,options)=>{
+  globalThis.fetch=async(url,options)=>{
+   if(url==='/api/camellia/membership')return Response.json({plan:'free',trial:false,paid:false,checkoutReady:false,priceYen:500});
    if(options.method==='GET'){
     if(mode==='timeout')throw Object.assign(new Error('probe timeout'),{name:'TimeoutError'});
     if(mode==='500')return new Response('',{status:500});

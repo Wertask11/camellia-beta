@@ -14,6 +14,8 @@ export async function verifiedReferralIdentity(
   const createdAt = Date.parse(account.metadata.creationTime);
   if (!Number.isFinite(createdAt)) throw new Error('INVALID_IDENTITY');
   const keys = [referralHash(`firebase:${uid}`)];
+  if(account.emailVerified===true && typeof account.email==='string' && account.email.trim())
+    keys.push(referralHash(`verified-email:${account.email.trim().toLowerCase()}`));
   for (const provider of account.providerData)
     if (provider.providerId === 'google.com' && provider.uid)
       keys.push(referralHash(`google:subject:${referralHash(provider.uid)}`));

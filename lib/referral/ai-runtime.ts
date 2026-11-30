@@ -6,6 +6,8 @@ import {
   type ProviderAttempt,
 } from '../server/ai-observation.js';
 import { ReferralService } from './service.js';
+import {currentTrialPricing} from './ai-readiness.js';
+import {referralHash} from './identity.js';
 /** Dedicated, explicitly requested trial extension only. Never substitutes for the existing Free lane. */
 export async function prepareTrialGeneration(options: {
   db: Firestore;
@@ -28,8 +30,13 @@ export async function prepareTrialGeneration(options: {
   const models = [...new Set(options.models.filter(Boolean))];
   if (!models.length || models.length > 2)
     throw new Error('TRIAL_AI_NOT_CONFIGURED');
+  const grant=(await options.db.doc(`${SERVER_ROOT}/referral_grants/${referralHash(options.uid)}`).get()).data();
+  if(!grant||grant.revoked===true||Date.parse(grant.expiresAt)<=Date.now())throw new Error('TRIAL_EXPIRED');
+  if(grant.costReviewRequired===true)throw new Error('TRIAL_COST_REVIEW_REQUIRED');
+  if(!(grant.aiUsed<grant.aiLimit))throw new Error('TRIAL_AI_LIMIT');
   let upperCost = 0;
   for (const model of models) {
+    if(!currentTrialPricing(config.pricing?.[model]))throw new Error('TRIAL_AI_NOT_CONFIGURED');
     const input = await options.countInput(model);
     if (
       !Number.isSafeInteger(input) ||
