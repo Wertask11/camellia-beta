@@ -15,6 +15,7 @@ import type {
 } from '@/types';
 
 const SAFE_PROPERTIES: Record<AnalyticsEventName, readonly string[]> = {
+  referral_link_created:[],referral_link_revoked:[],referral_granted:[],tree_decoration_claim:[],tree_decoration_equip:[],
   camellia_id_prompt_view:['entry_session'],camellia_id_start:['method','entry_session'],camellia_id_complete:['method','entry_session','id_operation'],camellia_id_error:['method','reason','entry_session'],record_transfer_complete:['entry_session'],record_transfer_error:['reason','entry_session'],reflection_saved:['catalog'],place_comparison_view:['catalog','personalized'],
   discover_action_selected:['actionId'],place_recommendation_view:['catalog','personalized'],place_selected:['place_id','catalog'],my_view:[],
   partner_share_view:['share_kind'],partner_share_created:['share_kind'],partner_share_sent:['share_kind','share_result'],partner_share_revoked:[],partner_share_open:[],

@@ -9,6 +9,10 @@ const server = await createServer({
   appType: 'custom',
 });
 const analytics = await server.ssrLoadModule('/lib/analytics/posthog.ts');
+for(const name of ['referral_link_created','referral_link_revoked','referral_granted','tree_decoration_claim','tree_decoration_equip']){
+ const safe=analytics.sanitizeEventProperties({id:crypto.randomUUID(),name,createdAt:new Date().toISOString(),properties:{uid:'PRIVATE-UID',token:'PRIVATE-TOKEN',text:'PRIVATE-TEXT',creditId:'PRIVATE-CREDIT',email:'PRIVATE-EMAIL'}},{profile:{id:crypto.randomUUID()},analyticsEvents:[]});
+ if(JSON.stringify(safe).includes('PRIVATE'))throw new Error('referral analytics privacy');
+}
 const onboardingSession=crypto.randomUUID();
 const onboardingSafe=analytics.sanitizeEventProperties({id:'guest-test',name:'guest_check_saved',createdAt:new Date().toISOString(),properties:{entry_flow:'check_first',entry_session:onboardingSession,storage:'device',mood:1,sleep:3,uid:'private-uid',text:'private-check-text'}},{profile:{id:'local-test'},analyticsEvents:[]});
 if(onboardingSafe.entry_flow!=='check_first'||onboardingSafe.entry_session!==onboardingSession||onboardingSafe.storage!=='device'||['mood','sleep','uid','text'].some(key=>key in onboardingSafe))throw new Error('guest analytics privacy');

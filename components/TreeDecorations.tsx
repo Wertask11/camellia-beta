@@ -1,6 +1,7 @@
 /* oxlint-disable next/no-img-element -- approved same-origin decoration assets */
 'use client';
 import { useEffect, useState } from 'react';
+import type {AnalyticsEventName} from '@/types';
 import { schoolParkAuth } from '@/lib/schoolpark/firebase';
 import type { TreeDecoration } from '@/lib/referral/decorations';
 type State = {
@@ -16,9 +17,10 @@ type State = {
   moreCredits: boolean;
 };
 export function TreeDecorations({
-  onActive,
+  onActive,onTrack,
 }: {
   onActive: (value: TreeDecoration | null) => void;
+  onTrack?:(name:AnalyticsEventName)=>void;
 }) {
   const [pageStart,setPageStart]=useState<string|undefined>();
   const [value, setValue] = useState<State>(),
@@ -68,6 +70,8 @@ export function TreeDecorations({
     setError('');
     try {
       const next=await request(body);
+      if(body.operation==='claim')onTrack?.('tree_decoration_claim');
+      if(body.operation==='equip')onTrack?.('tree_decoration_equip');
       setValue(old=>old?{...next,owned:[...new Map([...old.owned,...next.owned].map(v=>[v.creditId,v])).values()],choices:[...new Map([...old.choices,...next.choices].map(v=>[v.creditId,v])).values()].filter(v=>!next.owned.some(o=>o.creditId===v.creditId))}:next);
     } catch {
       setError('変更できませんでした。少し時間をおいてお試しください。');

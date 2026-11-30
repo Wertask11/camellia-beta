@@ -1,3 +1,6 @@
+import type {CamelliaState} from '@/types';
+import {forwardEvent} from '../analytics/posthog';
+import {analyticsDeployment} from '../analytics/deployment';
 /** Public build switch; the server still decides whether a campaign is accepting. */
 const REFERRAL_INTEGRATION_READY = import.meta.env?.VITE_REFERRAL_ENABLED === 'true';
 import { schoolParkAuth } from '../schoolpark/firebase';
@@ -59,7 +62,7 @@ async function captureRegistration() {
   }
 }
 /** Called after the first successful account sync. No private content or client-created account timestamp. */
-export async function completePendingReferral(uid: string) {
+export async function completePendingReferral(uid: string,state?:CamelliaState) {
   if (!REFERRAL_INTEGRATION_READY || completing) return;
   await capturePromise;
   let pending;
@@ -109,7 +112,13 @@ export async function completePendingReferral(uid: string) {
       signal: AbortSignal.timeout(15000),
     });
     const result=await response.json().catch(()=>({}));
-    if(response.ok&&result&&typeof result==='object'&&'granted' in result&&result.granted===true)saveNotice('applied');
+    if(response.ok&&result&&typeof result==='object'&&'granted' in result&&result.granted===true){
+      saveNotice('applied');
+      const value=result as Record<string,unknown>;
+      // Stable server receipt, random profile ID and original timestamp. Never UID, invite token or text.
+      if(state&&schoolParkAuth.currentUser?.uid===uid&&typeof value.receiptId==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.receiptId)&&typeof value.createdAt==='string'&&Number.isFinite(Date.parse(value.createdAt)))
+        try{forwardEvent({id:value.receiptId,name:'referral_granted',createdAt:value.createdAt,properties:{...analyticsDeployment(),plan:'plus',id_state:'obtained',experience_version:'free_id_v1'}},state);}catch{/* Analytics must not undo a successful registration. */}
+    }
     else saveNotice(response.status>=500?'retry':'unavailable');
     if (response.ok || [400, 403, 404, 409].includes(response.status)) {
       const current = JSON.parse(localStorage.getItem(KEY) || 'null');
