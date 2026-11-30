@@ -87,7 +87,7 @@ export async function expiryCleanup(
         // The approved interval begins AFTER expiry. Unresolved provider outcomes are evidence, not garbage.
         if (!Number.isFinite(millis(value.createdAt))) return false;
         if(['place_audit','place_scope_audit','referral_grants'].includes(collection)&&value.reviewedClosed!==true)return false;
-        if(collection==='referral_grants'&&(Number(value.aiReservedYen??0)>0 || Number(value.reservedYen??0)>0))return false;
+        if(collection==='referral_grants'){const reserved=Number(value.reservedYen??0),released=Number(value.budgetReleasedYen??0);if(!Number.isSafeInteger(reserved)||!Number.isSafeInteger(released)||released<0||released>reserved||Number(value.aiReservedYen??0)>0||reserved-released>0)return false;}
         if(collection==='referral_codes' && value.revoked!==true)return false;
         if(collection==='notification_deliveries'&&!['delivered','rejected','cancelled'].includes(value.state))return false;
         if(collection.endsWith('analytics_outbox')&&!['http_accepted','http_rejected','suppressed'].includes(value.status))return false;

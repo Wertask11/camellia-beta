@@ -253,6 +253,7 @@ export class ReferralService {
         return { reserved: true, reused: true };
       }
       reject(g.costReviewRequired!==true,'TRIAL_COST_REVIEW_REQUIRED',429);
+      reject(Number(g.budgetReleasedYen??0)===0,'TRIAL_BUDGET_RELEASED',403);
       reject(
         g.aiUsed < g.aiLimit && g.aiReservedYen + maxCostYen <= g.reservedYen,
         'TRIAL_AI_LIMIT',
@@ -274,7 +275,7 @@ export class ReferralService {
     return this.db.runTransaction(async tx=>{
       const ref=this.ref('referral_ai_reservations',referralHash(`${uid}:${requestId}`)),gref=this.ref('referral_grants',referralHash(uid));
       const [receipt,grant]=await Promise.all([tx.get(ref),tx.get(gref)]),r=receipt.data(),g=grant.data();
-      reject(r&&!r.released&&!r.settled&&g&&g.revoked!==true&&Date.parse(g.expiresAt)>this.now(),'TRIAL_EXPIRED',403);
+      reject(r&&!r.released&&!r.settled&&g&&g.revoked!==true&&Number(g.budgetReleasedYen??0)===0&&Date.parse(g.expiresAt)>this.now(),'TRIAL_EXPIRED',403);
       if(!r.dispatched)tx.update(ref,{dispatched:true,dispatchedAt:this.now()});
     });
   }
@@ -347,7 +348,7 @@ export class ReferralService {
       });
     });
   }
-  /** Already-priced numeric provider observations only. No refunds of reserved budget and no assumed zero cost. */
+  /** Numeric token estimates only. Admission reserve is returned separately after expiry and review; never assume zero provider cost. */
   async settleTrialAi(uid: string, requestId: string, estimatedCostYen: number) {
     reject(
       /^[0-9a-f-]{36}$/i.test(requestId) &&
