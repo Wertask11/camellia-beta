@@ -1,0 +1,174 @@
+{
+  "capturedUTC": "2026-11-30T05:40:55.437189+00:00",
+  "environment": "live Production content via verified HTTP transport relay; no data fixtures",
+  "limitations": [
+    "Chromium native TLS path failed; relay used",
+    "No real login, payment, notification, referral grant",
+    "Streaming latency and performance NOT TESTED",
+    "Automated browser analytics are not treated as normal-user ingestion"
+  ],
+  "records": [
+    {
+      "step": "entry",
+      "text": "Camellia β2\n今日は、自分のために何する？\n\n面倒な登録も、難しい手順も一切なし。Camelliaは、あなたの選択と行動を応援します。\n\n11月30日月曜日\n\nこんにちは\nCamellia ✿\n\n今日のCheck · 1分くらい\n\n今日の私は、どんな感じ？\n\nまずは、今日のあなたを教えてください。\nCheckすると、今日のあなたが少し見えてきます。\n\n今の気分は？\n近いものをひとつ。気分だけでも大丈夫。\n😊\nとても良い\n🙂\n良い\n😐\n普通\n😔\n少しつらい\n😣\nつらい\n記録の取り扱いについて（別タブ）\nCheckをせずに選択肢を見る\n\nCheckすると、ここに返ってきます\n\n1\n今日のあなた ・ 昨日との違い\n2\n今日の過ごし方\n3\n今日の一枚\nToday\nCamellia\nDiscover\nMy",
+      "buttons": [
+        "😊とても良い",
+        "🙂良い",
+        "😐普通",
+        "😔少しつらい",
+        "😣つらい",
+        "Checkをせずに選択肢を見る",
+        "Today",
+        "Camellia",
+        "Discover",
+        "My"
+      ],
+      "overflow": false
+    },
+    {
+      "step": "check",
+      "text": "Camellia β2\n\n11月30日月曜日\n\nこんにちは\nCamellia ✿\n😐\n\n今日のCheck · 14:40 · 1日分の記録\n\n普通\n選び直す\n\n1 / 3 ・ 今日のあなた\n✓ 済み\n\n今日のあなた\n\n今日の気分は「普通」の記録でした。今の感覚を優先してください。\n\n今日が、最初の一日です。今日の記録が、明日のあなたを知る手がかりになります。\n\nCheckとこれまでの記録から。決めつけではありません。\nだから、今日は何をする？\nCamelliaと、どうしたいか話す\nDiscoverで選ぶ →\nPlaceで場所・体験を見る →\n\n2 / 3 ・ 今日の過ごし方\nいまここ\n\n今日のCheckを手がかりに、ひとつだけ。選ばなくても大丈夫。\n\n今日は、どんな過ごし方にする？\n希望\n自由に選ぶ\n休む\n整える\n美容\n楽しむ\n学ぶ\nつながる\n使える時間\n決めない\n2分以内\n5分以内\n10分以内\n15分以内\n30分以内\n60分以内\n\n今日のCheckは入力した場合だけ参考にします。選んだ条件と、これまでの過ごし方から、この端末で候補を並べます。合わなければ選ばなくて大丈夫です。\n\n楽しむ ・ 5分\n\n光の写真を一枚撮る\n\n楽しむ時間が、今のあなたに合いそうだから。\n\nこれにする\n紙に自由な線を描く · 5分\n→\n窓辺で空を見る · 2分\n→\n\n3 / 3 ・ 今日の一枚\n\n✿\n今の自分を、別の角度から\n未来を決めるものではなく、今日を見るための小さなきっかけ。\n一枚引く →\n今日どうする？\n\nほかの気分の過ごし方を見る\n\n🌿\n整える\n♫\n楽しむ\n📖\n学ぶ\n☾\n休む\nCamelliaに話す\n今日は何もしない\n\n明日のCamellia\n\n明日またCheckすると、今日との違いが見えてきます。\n\n今日、印象に残った人は？ My Treeに一言 →\nToday\nCamellia\nDiscover\nMy"
+    },
+    {
+      "step": "discover",
+      "text": "Camellia β2\n\n今日の私に関係するものと出会う\n\nDiscover\n\n今日の自分に合う選択肢を見つけて、「これしたい」につなげる場所です。\n\n知った、その先へ\n\n今日の自分に合う、場所と体験。\n\n静かに過ごす。身体を動かす。誰かと楽しむ。今の希望から選んでみませんか。\n\nPlaceで、今日の選択肢を見る →\nすべて\n休む\n整える\n美容\n楽しむ\n学ぶ\nつながる\nTodayの提案とは別に\n\n今日のCheckに近い順。Todayに出した3件は除いています。\n\nCircle · 同じテーマや関心を持つ人とつながる →\n楽しむ · 5分\n好きな写真を3枚眺める\n公開せず、自分にとって好きな写真を選びます。\n楽しむ · 5分\n好きな曲を1曲だけ聴く\nほかのことをせず、お気に入りの一曲だけ。\n楽しむ · 10分\n漫画を一話だけ読む\n区切りのよい一話を、ほかの作業をせず楽しみます。\n楽しむ · 10分\n気分に合う3曲を選ぶ\n今の気分に近い曲も、少し違う曲も自由に。\n楽しむ · 10分\nおやつをゆっくり味わう\n食べ慣れた物を、食べたい量だけ楽しみます。\n楽しむ · 15分\n季節の変化を一つ探す\n安全な道で、植物や空などの小さな変化を見つけます。\n楽しむ · 30分\n図書館をのぞく\n借りる本を決めず、気になる棚を眺めます。\n楽しむ · 30分\n手持ちの材料で小さく作る\n紙や糸など、今ある材料で短い手仕事を。\n楽しむ · 45分\n気になっていたカフェへ\nいつもの場所から少し離れて気分転換。\n楽しむ · 60分\n映画や番組を途中まで楽しむ\n最後まで見なくてもよい、自分のための鑑賞時間。\n休む · 時間を決めない\n今日は何もしない\n予定を足さないことも、自分を大切にする選択です。\n休む · 2分\n画面から目を離す\n端末を置いて、少し遠くの景色へ視線を移します。\nもっと見る（あと59件）\n同じ気持ちの人とつながる\nCircle →\n近くで体験する\nPlace →\nToday\nCamellia\nDiscover\nMy"
+    },
+    {
+      "step": "place",
+      "text": "Camellia β2\n← Discoverへ戻る\n\n今日の自分に合う、現実の場所へ\n\nPlace\n今日は、どんな時間にしたい？\n\n場所から選ぶ、今日の小さな一歩。\n\n静かに過ごす\nゆっくり過ごす\n新しいことに触れる\n軽く動く\n誰かと過ごす\n今日のCheckと選んだ行動を、候補の並び替えに使う\nこの端末内で処理します。会話・月経・My Treeは使わず、店舗へ渡しません。\nPlusで広がるPlaceの体験を見る · 月500円\n\n地域と過ごし方から探せます。位置情報の許可は必要ありません。\n\n条件を調整する（エリア・料金・時間など）\n選んだ候補を比較する（0/3）\nPlusのパーソナル比較\nCamelliaの紹介\nABURAYAMA FUKUOKA（油山市民の森）\n公園 / 自然 · 南区\n市内から近い森で、静かに歩ける場所。\n入園無料（駐車場は有料の場合あり）\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\nブックスキューブリック 箱崎店\n本屋 · 東区\n選び抜かれた本とカフェのある、地元の本屋。\n入店無料\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n珈琲美美\nカフェ · 中央区（赤坂）\nひとりで丁寧な一杯を味わえる喫茶店。\n価格は公式情報をご確認ください\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n太宰府天満宮\nその他 · 太宰府市\n参道を歩いてお茶を楽しめる、季節の花が美しい神社。\n参拝無料（宝物殿・菅公歴史館は有料）\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n福岡市美術館\n文化施設 · 中央区（大濠公園内）\n大濠公園の中にある美術館。散歩と組み合わせやすい。\nコレクション展 一般200円、高大生150円、中学生以下無料（特別展は別料金）\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n福岡アジア美術館\n文化施設 · 博多区\nアジアの近現代美術に出会える美術館。\n入館無料（アジアギャラリー 一般200円、高大生150円、中学生以下無料）\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n福岡市動植物園（植物園）\n公園 / 自然 · 中央区\n温室と季節の花をゆっくり見て回れる植物園。\n大人600円、高校生300円、中学生以下無料\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n福岡市博物館\n文化施設 · 早良区\n福岡の歴史に触れられる博物館。百道浜の散歩とセットに。\n価格は公式情報をご確認ください\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n福岡市総合図書館\n学び · 早良区\n無料で、好きなだけ本と過ごせる大きな図書館。\n無料（映像ホールは有料）\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n福岡県立美術館\n文化施設 · 中央区\n須崎公園の中にある、落ち着いて作品を見られる美術館。\n展覧会ごとに異なります\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n「博多町家」ふるさと館\nワークショップ · 博多区\n博多の暮らしと伝統工芸に触れられる場所。\n価格は公式情報をご確認ください\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n櫛田神社\nその他 · 博多区\n街なかで少し立ち寄って、気持ちを落ち着けられる神社。\n参拝無料\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n九州国立博物館\n文化施設 · 太宰府市\n建物そのものも見どころ。太宰府天満宮と一緒に回れる博物館。\n文化交流展 一般700円、大学生350円（特別展は別料金）\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n舞鶴公園（福岡城跡）\n公園 / 自然 · 中央区\n石垣と季節の花を見ながら歩ける城跡の公園。\n無料（施設により有料）\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\nmanu coffee 春吉店\nカフェ · 中央区（渡辺通）\n気軽に入れる、地元のコーヒー店。\n価格は公式情報をご確認ください\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n西公園\n公園 / 自然 · 中央区\n展望台から博多湾が見える、少し坂のある公園。\n無料\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\nのこのしまアイランドパーク\n公園 / 自然 · 西区（能古島）\n船に乗るだけで小旅行。花畑と海で一日を過ごせる島の公園。\n大人1,500円、小・中学生800円、3歳以上500円\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n大濠公園\n公園 / 自然 · 中央区\n池のまわりを1周歩くだけで気分が変わる、街なかの大きな公園。\n無料（施設により有料）\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\n大濠公園 日本庭園\n公園 / 自然 · 中央区\n人が少なめで、座って何もしない時間がとれる日本庭園。\n一般250円、児童120円、6歳未満無料\n気になる場所から、自分で選べます。\n候補を比べる\nCamelliaの紹介\nREC COFFEE 薬院駅前店\nカフェ · 中央区（薬院）\n明るい店内で、ひとりでも過ごしやす"
+    },
+    {
+      "apiResponse": {
+        "status": 200,
+        "sse": false
+      }
+    },
+    {
+      "step": "conversation",
+      "text": "会話一覧\n新しい会話\n\n答えを急がないパートナー\n\nCamellia\nYURA\n気持ちをほどく\nCamellia\n· YURA\n\n登録不要の会話は1日30回まで（日本時間）。同じ通信元では利用枠を共有する場合があります。入力した文と、この会話の直近最大8件を外部AIへ送ります。提供条件によってはサービス改善に使われる場合があります。MemoryやMy Treeは自動送信しません。データの扱い\n\n今日のCheckから気になったことや、その後のこと。今の気持ちから続けてみませんか。\n\n今日のCheckについて話したい\n今日あったことを話したい\n頭の中を整理したい\n\n今日のCheck：😐 普通\n\nToday\nCamellia\nDiscover\nMy"
+    },
+    {
+      "step": "my",
+      "text": "Camellia β2\n\n私が積み重なっていく場所\n\nMy Camellia\n\n自分で選んだこと、やってみたことが、次の私につながる。\n\nCamellia IDは無料。記録を別の端末へ引き継ぎたいときに使えます。\n\nCamelliaのプラン\n\nいまのプラン：Free（無料）\n\nFreeで、選ぶ・行動する\n\n今日の自分から、選択肢を見つけて、自分で選ぶ。Camellia IDは無料です。\n\nPlusで広がる体験を見る · 月500円\n最近の私\n\n今日の気分は「普通」の記録でした。今の感覚を優先してください。\n\n今日が、最初の一日です。今日の記録が、明日のあなたを知る手がかりになります。明日またCheckすると、今日との違いが少し見えてきます。\n\n今週の振り返り\n\n今週（月曜から）は1日分のCheckがあります。まだ分からないこともあります。\n\n♧\nMy Tree\n人とのつながりから、自分を知る\n振り返る →\n参加中のCircleを見る →保存したPlaceを見る →\n\nCamelliaがあなたについて気づいたこと\n\nこれまでの記録からの気づき\nまだ分からないこともたくさんあります。\n少しずつ一緒に見つけていきましょう。\nCamelliaのキャラクター\nこの端末に残る記録\n\n登録せずに、このブラウザへ保存しています。保存期間を決めて自動削除はしませんが、ブラウザのデータ削除・機種変更・プライベートモード・容量不足で失われることがあります。共有端末では次に使う人から見える場合があります。\n\nCamellia IDで引き継ぐ（無料）この端末の控えをファイルに保存する\nCamelliaに覚えてもらったこと\n\n会話で保存を選んだ一言だけが、ここに残ります。\n\nやってみたこと\n\nやってみた小さな選択が、ここに残ります。\n\nあとで見る\n\n保存した行動はありません\n\n状態の履歴\n😐 普通\n11/30 14:40\nCamelliaは医療診断を行うサービスではありません。\n体調に不安がある場合は専門家へ相談してください。\n表示\n説明を少なめにする\n\n画面の補足の文章を減らします。あなたが選ぶ設定で、年齢などから自動では変えません。この端末だけに保存します。\n\nその他\nToday\nCamellia\nDiscover\nMy"
+    }
+  ],
+  "transport": [
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/_next/static/css/layout.LsTKtTa2.css",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/_next/static/chunks/index-gJQJFwGK.js",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/_next/static/chunks/rolldown-runtime-QTnfLwEv.js",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/_next/static/chunks/framework-rtnueQ_9.js",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/_next/static/chunks/layout-segment-context-BhZWmCs0.js",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/_next/static/chunks/page-BEWvqb86.js",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-98bbbccb.woff2",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/icons/camellia-icon-192.png",
+      "status": 200
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "images.unsplash.com",
+      "error": "URLError"
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/api/camellia/place",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/api/camellia/free-chat",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/character/full/yura-listen.svg",
+      "status": 200
+    },
+    {
+      "host": "camellia-beta.vercel.app",
+      "path": "/character/full/lactone-listen.svg",
+      "status": 200
+    }
+  ]
+}

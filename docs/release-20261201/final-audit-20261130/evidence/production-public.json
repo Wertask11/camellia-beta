@@ -1,0 +1,191 @@
+{
+  "capturedUTC": "2026-11-30T05:27:59.114959+00:00",
+  "scope": "unauthenticated GET only; no payment, refund, notification or authenticated user data",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "a22b5c15d9880f7e4c808885ca8b08902b72d8560cc0bcc63e566fb712f44e8d",
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/privacy.html",
+      "status": 200,
+      "sha256": "ff0e756b4996561c8a235cf3c26813b016f664ccb85779814578ba1a763b6dcd",
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/terms.html",
+      "status": 200,
+      "sha256": "9dde3bad7573c2d456d5e43ad88ba10f9366f5312bcd47fa795f33e16cae45cd",
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/tokushoho.html",
+      "status": 200,
+      "sha256": "a937fdc500e80e5f6973f18b852291d2e5bb942fbac0e374005dc734362951bb",
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200,
+      "sha256": "1c51395c991a332b62981d471c5341f106ce197be1ba708272209be10f031b8e",
+      "contentType": "application/manifest+json; charset=utf-8",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/sw.js",
+      "status": 200,
+      "sha256": "fdee601f578e8ca417951d2c125f42ac6d5e595dcf75ae322f43d38a8f6adbb4",
+      "contentType": "application/javascript; charset=utf-8",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/icons/camellia-icon-192.png",
+      "status": 200,
+      "sha256": "2dd6126045f7559403e9f145da1190851a65b0a887d75f8acd193d06326c60da",
+      "contentType": "image/png",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/icons/camellia-icon-512.png",
+      "status": 200,
+      "sha256": "32492bbf9264164f5a398b79e781a1f854fea5fada854b40d81fa9cbc8a4a2f9",
+      "contentType": "image/png",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/api/camellia/chat",
+      "status": 200,
+      "sha256": "1649e61b8067a15b65eb3a32391e4d86e8924fa1dd2f82d15114dc1ecc9d8a4d",
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "enabled": true,
+        "dataPolicy": "unknown",
+        "serverAuthConfiguration": "present",
+        "rateLimitMode": "firestore"
+      }
+    },
+    {
+      "path": "/api/camellia/free-chat",
+      "status": 200,
+      "sha256": "322d0269b0a90141c2db13101d627cca5fb637773504c4c858faa612cacd9bdb",
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "enabled": true,
+        "dataPolicy": "unknown"
+      }
+    },
+    {
+      "path": "/api/camellia/membership",
+      "status": 200,
+      "sha256": "4c15da9c67dd11f286220832555b7a031982f5a80919c7a8b21d88d05bc70f35",
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "plan": "free",
+        "trial": false,
+        "paid": false,
+        "checkoutReady": false,
+        "priceYen": 500
+      }
+    },
+    {
+      "path": "/api/camellia/referral",
+      "status": 200,
+      "sha256": "183a00466f7cea291d0a69a114677e0a0a04b0350925dde85d778ba1631ebbcd",
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "enabled": true,
+        "trialDays": 7,
+        "referrerMonthlyRewards": 3,
+        "automaticBilling": false
+      }
+    },
+    {
+      "path": "/api/camellia/circle?status=1&check=feed",
+      "status": 200,
+      "sha256": "39cecb87a9b8765b99412c3f060cd8759c554e79f6d4ff6c85cc8f082c803150",
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "enabled": true,
+        "configurationStatus": "ready",
+        "storageStatus": "initialized",
+        "feedQueryStatus": "ready"
+      }
+    },
+    {
+      "path": "/api/camellia/notification-settings",
+      "status": 401,
+      "sha256": "63c41420a584f8f230efd4c05a2f1a6c896bd53a558d4cb6413f84b3d5460621",
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "error": "LOGIN_REQUIRED"
+      }
+    },
+    {
+      "path": "/api/camellia/checkout",
+      "status": 405,
+      "sha256": "0e588e80f36c81c386c622f80591a76e6d94d104ffdab23b24843fdd9a957476",
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "body": {
+        "error": "METHOD_NOT_ALLOWED"
+      }
+    }
+  ],
+  "placePages": [
+    {
+      "path": "/api/camellia/place",
+      "status": 200,
+      "sha256": "767088b6802e96147f22b7e74e5c81d5445f1066ec7b4c453ffdd4e2a8ae7bda",
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "count": 20
+    },
+    {
+      "path": "/api/camellia/place?cursor=rec-coffee",
+      "status": 200,
+      "sha256": "32b8beb442e89fb1abd559449a67ea0f90d7e5645b7196d22c3fc909224c0cc7",
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "count": 1
+    }
+  ],
+  "placeSummary": {
+    "publicTotal": 21,
+    "introduction": 21,
+    "formalListing": 0,
+    "draft": "NOT TESTED: operator authorization unavailable",
+    "suspended": "NOT TESTED: operator authorization unavailable",
+    "categories": {
+      "公園 / 自然": 8,
+      "本屋": 1,
+      "カフェ": 3,
+      "その他": 2,
+      "文化施設": 5,
+      "学び": 1,
+      "ワークショップ": 1
+    },
+    "regions": {
+      "福岡": 21
+    },
+    "checkedDateVisible": 21,
+    "withMap": 0,
+    "withPhotos": 0,
+    "withBudget": 0,
+    "withDuration": 0,
+    "withWeeklyHours": 0,
+    "withReservation": 0,
+    "hasMore": false
+  }
+}

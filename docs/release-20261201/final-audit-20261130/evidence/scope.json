@@ -1,0 +1,11 @@
+{
+  "sourceBaseline": "930c0d8a84dd331c977f8fb31e72bde5558f5297",
+  "mode": "audit, code fixes, tests and candidate PR; no live charge/refund/notification/campaign/data deletion",
+  "networkPreview": "request rejected: The published configuration does not allow this network access.",
+  "servicesNotConnected": [
+    "Vercel",
+    "Stripe",
+    "Firebase admin"
+  ],
+  "realTokensOrSecretsSaved": false
+}

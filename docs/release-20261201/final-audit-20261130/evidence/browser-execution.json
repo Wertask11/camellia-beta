@@ -1,0 +1,26 @@
+{
+  "source": "97054133f6fdd979bf02fb8c12c1ef520803e4c8",
+  "scope": "actual Chromium; synthetic Auth/provider/cloud only; no OS or live acceptance",
+  "results": [
+    {
+      "feature": "free",
+      "command": [
+        "python3",
+        "tests/free-experience-browser.py"
+      ],
+      "startedUTC": "2026-11-30T06:16:43.120258+00:00",
+      "finishedUTC": "2026-11-30T06:17:55.864209+00:00",
+      "exitCode": 0
+    },
+    {
+      "feature": "conversation",
+      "command": [
+        "python3",
+        "tests/conversation-v3-browser.py"
+      ],
+      "startedUTC": "2026-11-30T06:17:55.865364+00:00",
+      "finishedUTC": "2026-11-30T06:19:27.575971+00:00",
+      "exitCode": 0
+    }
+  ]
+}

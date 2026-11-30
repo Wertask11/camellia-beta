@@ -1,0 +1,251 @@
+
+> sites-project@0.1.0 test:firestore
+> node tests/run-firestore.mjs
+
+⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection.
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-camellia", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node tests/email-id-firestore.mjs && node tests/free-experience-firestore.mjs && node tests/phase1-firestore.mjs && node tests/check-first-firestore.mjs && node tests/commerce-firestore.mjs && node tests/quality-place-firestore.mjs && node tests/place-introductions-firestore.mjs && node tests/stripe-billing-firestore.mjs && node tests/member-free-limit-firestore.mjs && node tests/webpush-firestore.mjs && node tests/quality-circle-place-firestore.mjs && node tests/quality-operator-firestore.mjs && node tests/quality-referral-firestore.mjs && node tests/completion-sync-firestore.mjs && node tests/completion-operations-firestore.mjs && node tests/completion-ai-firestore.mjs && node tests/completion-operator-firestore.mjs && node tests/completion-activation-firestore.mjs && node tests/completion-billing-firestore.mjs && node tests/final-release-firestore.mjs
+[2026-11-30T06:17:00.019Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x34a9d108 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L870, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L874, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:01.273Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x34a9d10b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:01.620Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x34a9d109 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
+PASS actual Camellia Rules: verified-email own record access, unverified/cross-owner/paid forgery denial, legacy custom/Google preserved; server email verification before profile access. No live Auth or Rules deployment.
+(node:27115) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+Local quota burst: admitted 30 of34; remaining capacity admitted sequentially to30, then denied.
+PASS atomic 30/day concurrency, cookie/network reset resistance, JST/replay, actual Free gateway with stream SDK fixture, CSRF/referral lane refusal, invite/emergency stop. No real Gemini or Production.
+WebSocket server error: Port 24678 is already in use
+6:17:23 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+[2026-11-30T06:17:26.444Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3ee error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS rules deny direct community reads/writes even for moderator claims
+[2026-11-30T06:17:26.477Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3ef error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS rules deny direct shared counter manipulation
+[2026-11-30T06:17:26.553Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS rules deny direct activity counter reads and writes
+[2026-11-30T06:17:26.654Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS rules deny direct community reads/writes even for moderator claims
+[2026-11-30T06:17:26.720Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS rules deny direct shared counter manipulation
+[2026-11-30T06:17:26.762Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS rules deny direct activity counter reads and writes
+[2026-11-30T06:17:26.864Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS rules deny direct community reads/writes even for moderator claims
+[2026-11-30T06:17:26.936Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS rules deny direct shared counter manipulation
+[2026-11-30T06:17:27.029Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS rules deny direct activity counter reads and writes
+(node:27550) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS six seeded circles with no memberships
+PASS cannot join without guidelines or impersonate operator
+PASS join then list membership
+PASS non-members cannot read, post or comment
+(node:27550) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+PASS member-only activity is shared across server clients and contains no identity
+PASS public projection never publishes Firebase UID or role fields
+PASS other identity cannot edit or delete
+PASS owner edits own post
+PASS edits and another member comment advance the same circle revision
+PASS comment, gentle reaction and idempotent report
+PASS other identity cannot delete comment or impersonate moderator
+PASS block hides both posts and comments without exposing actor
+PASS member leaves; cannot post, but can delete own old content
+PASS moderator resolves report, removes text and writes audit
+PASS contact info and unsafe promotion rejected
+PASS two independent limiter clients share one atomic user budget under concurrency
+PASS global limit shared across identities and instances
+PASS window resets without relying on TTL deletion
+PASS Today context only allows stage and catalog action; no arbitrary client text
+PASS Phase2A pagination uses stable ordering, reaches old posts and rejects foreign cursors
+PASS Phase2A counts reflect memberships, reaction selection survives reload
+PASS Phase2A dismiss preserves content, audits and conflicting moderator retries are safe
+[2026-11-30T06:17:37.017Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1c2ed3f9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
+PASS a report that she may not be eligible lets a moderator remove the text and stop the account; she cannot undo it herself
+PASS Phase2A duplicate reports do not consume quota, unique report spam is bounded
+PASS received reactions start empty, ignore client counts, and are private to the author
+PASS different actors accumulate independently and own reactions are excluded
+PASS switching moves a reaction and cancellation removes it without negative counts
+PASS comments receive separate counts, including in the author history
+PASS existing posts reconstruct counts once; comment IDs, prefix collisions and own reactions stay separate
+PASS first reaction on a legacy post seeds existing data before applying the change
+PASS independent server clients update counts atomically under concurrent reactions
+Phase 1 Firestore checks: 40 passed (real local emulator, no production auth/data)
+WebSocket server error: Port 24678 is already in use
+6:17:45 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+[2026-11-30T06:17:48.172Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x8a83d230 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:48.325Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x8a83d231 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L1545, false for 'update' @ L1551
+Check-first Firestore PASS: no guest archive, owner save, retry idempotence, exact restore, existing records preserved, foreign/unauthenticated writes denied (local emulator only).
+(node:27956) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-11-30T06:17:51.130Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:51.151Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:51.222Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:51.357Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:51.376Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e0101f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:51.441Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01021 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:51.512Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01022 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:51.543Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01023 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:17:51.613Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x47e01025 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS local sharing-service boundary: protected entitlements/quota, Free denial, hash-only token, public projection, owner-only revoke + content scrub, expiry, delete/recreate invalidation, separate rate limits. API issuance remains disabled; no real payment.
+WebSocket server error: Port 24678 is already in use
+(node:28034) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS local publication: operator authorization, draft/private preview, separate real/permission/photo/details proof, public redaction, revision audit, re-review after edit, suspension, introduction listing (public-info source, no photos/partnership). No real place was registered.
+WebSocket server error: Port 24678 is already in use
+6:17:54 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:28083) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+place introductions firestore: ok
+WebSocket server error: Port 24678 is already in use
+6:17:58 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:28206) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+camellia_billing_webhook_unavailable { status: 400, stage: 'verification_or_storage' }
+PASS Stripe on emulator: checkout waits for operator approval, one customer bound to the verified user, approved price only, signed invoice.paid grants Plus once, cancel keeps paid period, forged events rejected. Fake Stripe API only; no real payment.
+WebSocket server error: Port 24678 is already in use
+6:18:01 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:28306) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS logged-in Free: 30 AI replies per JST day per account, daily limit reported as such, Plus unchanged.
+(node:28326) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Web Push job on emulator: waits for operator approval, 1/day, 3/week, new week resumes, ended subscriptions removed, opt-out respected. Fake driver only.
+WebSocket server error: Port 24678 is already in use
+6:18:04 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:28360) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS manual public-only links, suspension visibility, no private proof/UID, protected merchant scope, fake-role/other-store/ad-comment denial, genuine event separation, explicit unlink, deletion scrub, integration OFF.
+WebSocket server error: Port 24678 is already in use
+6:18:06 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:28410) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS own-store scope, other-store denial, admin-only publication, concurrent dedup, no private payload, online-only metrics, free pilot no auto billing, merchant event without community membership/read access, event edit/delete, token ledger dedup, suspension and scope removal.
+WebSocket server error: Port 24678 is already in use
+6:18:15 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:28567) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-11-30T06:18:24.487Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824883 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:18:24.522Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824884 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:18:24.546Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824885 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L888, false for 'create' @ L900, false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L888, false for 'update' @ L900, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:18:24.563Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824886 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L906, false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L906, false for 'update' @ L1545, false for 'update' @ L1551
+[2026-11-30T06:18:24.583Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x1d824887 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS local-only referral foundation: strict missing config, new verified registration, no self/linked duplication, atomic retry, exact seven days/no auto billing, monthly three permanent choices, explicit over-cap policy, concurrent budget/quota, existing grants survive stop, targeted revocation, expiry, protected ledgers. No campaign launched.
+6:18:26 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+6:18:26 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+SchoolPark管理画面への同期に失敗しました: SYNC_CONFLICT
+[2026-11-30T06:18:28.244Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e6e error. Code: 14 Message: 14 UNAVAILABLE: Connection dropped
+[2026-11-30T06:18:28.260Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e77 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:28.258Z). Resolution note: 
+[2026-11-30T06:18:28.918Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e79 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:28.258Z). Resolution note: 
+SchoolPark管理画面への同期に失敗しました: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:36.310Z). Resolution note: 
+[2026-11-30T06:18:36.453Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e7e error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:36.310Z). Resolution note: 
+[2026-11-30T06:18:38.654Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x43321e81 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T06:18:36.310Z). Resolution note: 
+PASS actual Firestore client SDK: two isolated clients, v3→v4, exact backup, stale CAS rejection, remote restore and private backup, individual tombstone, offline protection/retry, logout/login, foreign-user denial, deletion lock, no automatic resurrection, explicit fresh start. Auth identities are emulator fixtures, not real LINE/Google.
+6:18:42 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:29086) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS operator-only scope dry-run/grant/revoke/audit, pending retention stops, approved job dry-run, stale approval rejection, actual expiry deletion, fresh/unknown records held, fixed collection boundary. No Production action.
+6:18:44 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:29104) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+camellia_provider_usage {
+  model: 'gemini-test-primary',
+  attempt: 1,
+  outcome: 'error',
+  durationMs: 1,
+  usage: {
+    input: null,
+    output: null,
+    thinking: null,
+    cached: null,
+    total: null
+  }
+}
+camellia_provider_attempt_failed {
+  attempt: 1,
+  model: 'gemini-test-primary',
+  status: 503,
+  timedOut: false,
+  reason: 'server_error'
+}
+camellia_provider_usage {
+  model: 'gemini-test-fallback',
+  attempt: 2,
+  outcome: 'success',
+  durationMs: 0,
+  usage: { input: 100, output: 20, thinking: 10, cached: 0, total: 130 }
+}
+camellia_provider_text_received { route: 'fallback', model: 'gemini-test-fallback', elapsedMs: 32 }
+camellia_provider_usage {
+  model: 'gemini-test-fallback',
+  attempt: 1,
+  outcome: 'success',
+  durationMs: 0,
+  usage: { input: 100, output: 20, thinking: 10, cached: 0, total: 130 }
+}
+camellia_provider_text_received { route: 'fallback', model: 'gemini-test-fallback', elapsedMs: 23 }
+PASS dedicated trial runtime: absent settings stop, real token-count boundary, atomic reserve, no-dispatch idempotent return, no replay, dispatch, estimated settlement, no refund of possible provider work, unknown cost hold, emergency revocation. All money/quotas are local fixtures.
+PASS concurrent request/attempt dedup, cross-owner separation, finished replay denied, approved-only storage, failed+fallback attempts, thinking tokens, unknown usage and estimate/invoice distinction. Local emulator, no real billing.
+6:18:53 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:29155) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS scoped creation, stale edit/new-slug overwrite rejection and other-store denial in actual transactions.
+(node:29173) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS server-timestamp registration intents, Google and LINE identity fixtures, concurrent completion idempotency, old-account/cross-user/expired rejection, earned decoration claim/equip/off/permanence, stale Place edit rejection, notification JST/global frequency/dedup/off/retry/unknown/opt-out race/no provider. Local emulator only; no campaign, payment or delivery activated.
+6:19:12 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:29228) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+camellia_billing_webhook_unavailable { status: 409, stage: 'verification_or_storage' }
+camellia_billing_webhook_unavailable { status: 503, stage: 'verification_or_storage' }
+camellia_billing_webhook_unavailable { status: 400, stage: 'verification_or_storage' }
+camellia_billing_webhook_unavailable { status: 400, stage: 'verification_or_storage' }
+camellia_billing_webhook_unavailable { status: 400, stage: 'verification_or_storage' }
+camellia_billing_webhook_unavailable { status: 400, stage: 'verification_or_storage' }
+camellia_billing_webhook_unavailable { status: 409, stage: 'verification_or_storage' }
+PASS verified adapter only, protected customer binding, 500 JPY plan, concurrent webhook idempotency, altered replay rejection, paid period cancellation, failed renewal, renewal/old-refund ordering, full refund/late paid, expiry, legacy trial rights, dedup analytics outbox. Local fixtures only; no real payment or PostHog event.
+6:19:18 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+(node:29287) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"checks":34,"localFirestore":true,"realStripe":false,"realPostHog":false,"realPush":false}
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
