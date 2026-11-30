@@ -19,8 +19,8 @@ try{
  const original=PartnerShareService.prototype.create;PartnerShareService.prototype.create=async()=>{createCalls++;throw new Error('Must never issue shares during preview-only release');};
  const call=async(method,body,token)=>{let status,value;await handler({method,body,headers:token?{authorization:`Bearer ${token}`} :{}},{setHeader(){},status(code){status=code;return{json(v){value=v;}};}});return{status,value};};
  assert.equal((await call('GET',{})).status,405);
- assert.equal((await call('POST',{operation:'create',...valid})).value.error,'BILLING_NOT_READY');
- assert.equal((await call('POST',{operation:'create',...valid},'valid')).value.error,'BILLING_NOT_READY');
+ assert.equal((await call('POST',{operation:'create',...valid})).value.error,'LOGIN_REQUIRED');
+ assert.equal((await call('POST',{operation:'create',...valid},'valid')).value.error,'PLUS_REQUIRED');
  assert.equal(createCalls,0,'No URL is created, even for a valid authenticated request');
  assert.equal((await call('POST',{operation:'read',token:'bad'})).status,404);
  PartnerShareService.prototype.create=original;

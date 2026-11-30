@@ -49,9 +49,19 @@ export class PartnerShareService{
   const owner=await this.db.doc(`camellia_users/${v.ownerUid}`).get();
   if(!owner.exists||owner.data()?.personalDeleteInProgress===true||owner.createTime?.toMillis()!==v.ownerCreatedAt){await record.ref.update({revoked:true,content:{}});throw new ShareError(404,'SHARE_NOT_FOUND');}
   const c=v.content as PublicShare;
+  if(c.kind==='place' && c.placeSlug && !c.demo){
+    try{const current=await new PlaceService(this.db).detail(c.placeSlug);c.title=current.name;c.description=current.shortDescription;}catch{throw new ShareError(404,'SHARE_NOT_FOUND');}
+  }
   return {kind:c.kind,title:c.title,description:c.description,timing:c.timing,expiresAt:c.expiresAt,demo:c.demo,...(c.placeSlug?{placeSlug:c.placeSlug}:{})};
  }
  async list(uid:string){const docs=await this.own(uid).orderBy('createdAt','desc').limit(30).get();return docs.docs.map(d=>({id:d.id,...d.data()}));}
+ async listPage(uid:string,after:unknown){
+  if(after!==undefined&&!validHash(after))throw new ShareError(400,'INVALID_CURSOR');
+  let query=this.own(uid).orderBy('createdAt','desc').orderBy('__name__','desc').limit(31);
+  if(typeof after==='string'){const cursor=await this.own(uid).doc(after).get();if(!cursor.exists)throw new ShareError(400,'INVALID_CURSOR');query=query.startAfter(cursor);}
+  const docs=await query.get(),rows=docs.docs.slice(0,30);
+  return {shares:rows.map(d=>({id:d.id,...d.data()})),...(docs.size>30?{nextCursor:rows.at(-1)!.id}:{})};
+ }
  async revoke(uid:string,id:unknown){
   if(!validHash(id))throw new ShareError(404,'SHARE_NOT_FOUND');
   await this.db.runTransaction(async tx=>{const ref=this.global().doc(id),record=await tx.get(ref);if(!record.exists||record.data()?.ownerUid!==uid)throw new ShareError(404,'SHARE_NOT_FOUND');tx.update(ref,{revoked:true,content:{}});tx.set(this.own(uid).doc(id),{revoked:true},{merge:true});});
