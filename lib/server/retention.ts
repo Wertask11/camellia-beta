@@ -93,6 +93,7 @@ export async function expiryCleanup(
         if(collection.endsWith('analytics_outbox')&&!['http_accepted','http_rejected','suppressed'].includes(value.status))return false;
         if (value.legalHold === true || value.retentionHold === true) return false;
         if (collection === 'ai_usage_receipts') {
+          if(policy.requireInvoiceVerified!==false&&value.invoiceVerified!==true)return false;
           const usage = value.usage, estimate = value.estimate;
           if (value.usageIncomplete === true || estimate?.status !== 'estimate' ||
               !Number.isFinite(estimate.amountYen) || estimate.amountYen < 0 ||

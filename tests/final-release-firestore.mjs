@@ -79,6 +79,8 @@ try{
  await db.doc(root+'/config/retention').set({collections:{ai_usage_receipts:{approved:true,retentionMs:1000,approvedBy:'LOCAL OPERATOR',approvedAt:new Date(now).toISOString()}}});
  const unresolved=db.doc(root+'/ai_usage_receipts/final-unresolved');await unresolved.set({createdAt:new Date(now-100000),expiresAt:new Date(now-50000),usage:null,estimate:{status:'usage_incomplete'}});
  const plan=await expiryCleanup(db,'ai_usage_receipts',{now});await expiryCleanup(db,'ai_usage_receipts',{now,apply:true,approvedDigest:plan.digest});ok((await unresolved.get()).exists,'unknown usage survives approved cleanup');
+ const unreconciled=db.doc(root+'/ai_usage_receipts/final-unreconciled');await unreconciled.set({createdAt:new Date(now-100000),expiresAt:new Date(now-50000),usage:{input:1,output:1,thinking:0,cached:0},estimate:{status:'estimate',amountYen:0.1},invoiceVerified:false});
+ const held=await expiryCleanup(db,'ai_usage_receipts',{now});await expiryCleanup(db,'ai_usage_receipts',{now,apply:true,approvedDigest:held.digest});ok((await unreconciled.get()).exists,'a numeric estimate is not invoice reconciliation');
  const {NotificationDelivery,registerPushRecipient,saveNotificationSettings,stopNotificationSettings}=await server.ssrLoadModule('/lib/notifications/delivery.ts');
  const notificationA='final-notification-a',notificationB='final-notification-b',endpointA='https://fcm.googleapis.com/fcm/send/LOCALFINAL-A',endpointB='https://fcm.googleapis.com/fcm/send/LOCALFINAL-B';
  await db.doc(root+'/config/notification_delivery').set({approved:true,enabled:true});
