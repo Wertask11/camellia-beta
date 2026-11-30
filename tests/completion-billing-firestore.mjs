@@ -220,11 +220,12 @@ try {
   assert.ok(
     outbox.docs.every(
       (d) =>
-        d.data().event === 'plus_complete' &&
+        ['plus_complete','plus_renewed'].includes(d.data().event) &&
         d.data().properties.amount === 500 &&
         !JSON.stringify(d.data().properties).includes('invoice'),
     ),
   );
+  assert.ok(outbox.docs.some(d=>d.data().event==='plus_renewed'),'renewals are not counted as first-purchase conversions');
   console.log(
     'PASS verified adapter only, protected customer binding, 500 JPY plan, concurrent webhook idempotency, altered replay rejection, paid period cancellation, failed renewal, renewal/old-refund ordering, full refund/late paid, expiry, legacy trial rights, dedup analytics outbox. Local fixtures only; no real payment or PostHog event.',
   );

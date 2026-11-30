@@ -24,7 +24,7 @@ async function readRaw(req: Req) {
 export default async function billingWebhook(req: Req, res: Res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  const config = stripeConfig();
+  const config = stripeConfig(process.env,true);
   if (!config || !adminConfigured()) return res.status(503).json({ error: 'BILLING_NOT_READY' });
   if (req.method !== 'POST') return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' });
   const signature = req.headers['stripe-signature'];

@@ -15,8 +15,8 @@ try {
   const calls = [], stripeLists = { open: [], paid: [] };
   const fakeStripe = async (url, init) => {
     calls.push({ url, body: init.body ?? '', key: init.headers['Idempotency-Key'] });
-    const json = url.endsWith('/customers') ? { id: 'cus_LOCAL1' } : url.endsWith('/checkout/sessions') ? { url: 'https://checkout.stripe.com/c/pay/LOCAL' } : url.endsWith('/billing_portal/sessions') ? { url: 'https://billing.stripe.com/p/session/LOCAL' }
-      : url.includes('/checkout/sessions?') ? { data: stripeLists.open } : url.includes('/invoices?') ? { data: stripeLists.paid } : {};
+    const json = url.includes('/prices/') ? {id:'price_LOCAL',active:true,livemode:false,currency:'jpy',unit_amount:500,billing_scheme:'per_unit',recurring:{interval:'month',interval_count:1,usage_type:'licensed'}} : url.endsWith('/customers') ? { id: 'cus_LOCAL1',livemode:false } : url.endsWith('/checkout/sessions') ? { url: 'https://checkout.stripe.com/c/pay/LOCAL' } : url.endsWith('/billing_portal/sessions') ? { url: 'https://billing.stripe.com/p/session/LOCAL' }
+      : url.includes('/checkout/sessions?') ? { data: stripeLists.open } : url.includes('/invoices?') ? { data: stripeLists.paid } : url.includes('/subscriptions?') ? {data:[]} : url.endsWith('/invoices/in_LOCAL1') ? invoice : {};
     return { ok: true, status: 200, json: async () => json };
   };
   assert.equal((await memberStatus(db, uid)).checkoutReady, false, 'keys alone do not open checkout without operator approval');
@@ -28,7 +28,7 @@ try {
   const session = new URLSearchParams(calls.find((c) => c.url.endsWith('/checkout/sessions')).body);
   assert.equal(session.get('customer'), 'cus_LOCAL1'); assert.equal(session.get('line_items[0][price]'), 'price_LOCAL'); assert.equal(session.get('mode'), 'subscription');
   assert.equal(session.get('metadata[camellia]'), 'plus');
-  assert.match(calls.find((c) => c.url.endsWith('/checkout/sessions')).key, /^camellia-checkout-stripe-local-owner-\d+$/, 'a double tap within a minute reuses the same Checkout session');
+  assert.match(calls.find((c) => c.url.endsWith('/checkout/sessions')).key, /^camellia-checkout-test-stripe-local-owner-[a-f0-9-]+$/, 'a double tap within a minute reuses the same Checkout session');
   await startCheckout({ db, auth }, uid, config, fakeStripe);
   assert.equal(calls.filter((c) => c.url.endsWith('/customers')).length, 1, 'customer is reused');
   assert.ok(calls.some((c) => c.url.includes('/invoices?status=paid') && c.url.includes('customer=cus_LOCAL1')), 'paid invoices are checked before a new Checkout');
@@ -41,12 +41,12 @@ try {
   stripeLists.paid = [{ id: 'in_EARLY', lines: { data: [{ price: { id: 'price_LOCAL' }, period: { start: nowSec, end: nowSec + 86400 } }] } }];
   await assert.rejects(startCheckout({ db, auth }, uid, config, fakeStripe), { code: 'ALREADY_PLUS' }, 'paid in Stripe but webhook not yet arrived: no second subscription');
   stripeLists.paid = [];
-  assert.equal((await db.doc(billingAccountPath(uid)).get()).data().customerId, 'cus_LOCAL1');
+  assert.equal((await db.doc(billingAccountPath(uid,false)).get()).data().customerId, 'cus_LOCAL1');
 
   const now = Date.parse('2026-11-25T00:00:00Z'), t = Math.floor(now / 1000);
   const handler = createBillingWebhook({ adapter: createStripeAdapter(config, fakeStripe, () => now), dependencies: () => ({ db, auth }), now: () => now });
-  const send = (event) => { const raw = new TextEncoder().encode(JSON.stringify(event)); return handler(raw, `t=${t},v1=${createHmac('sha256', 'whsec_LOCAL').update(`${t}.`).update(raw).digest('hex')}`); };
-  const invoice = { id: 'in_LOCAL1', customer: 'cus_LOCAL1', amount_paid: 500, currency: 'jpy', lines: { data: [{ price: { id: 'price_LOCAL' }, period: { start: t, end: t + 30 * 86400 } }] } };
+  const send = (event) => { const raw = new TextEncoder().encode(JSON.stringify({livemode:false,...event})); return handler(raw, `t=${t},v1=${createHmac('sha256', 'whsec_LOCAL').update(`${t}.`).update(raw).digest('hex')}`); };
+  const invoice = { status:'paid',livemode:false, id: 'in_LOCAL1', customer: 'cus_LOCAL1', amount_paid: 500, currency: 'jpy', lines: { data: [{ price: { id: 'price_LOCAL' }, period: { start: t, end: t + 30 * 86400 } }] } };
   assert.deepEqual((await send({ id: 'evt_ignored', type: 'customer.created', created: t, data: { object: {} } })).body, { accepted: true, ignored: true });
   assert.deepEqual((await send({ id: 'evt_other_price', type: 'invoice.paid', created: t, data: { object: { ...invoice, lines: { data: [{ price: { id: 'price_OTHER' }, period: { start: t, end: t + 100 } }] } } } })).body, { accepted: true, ignored: true }, 'other prices are ignored, never grant Plus');
   assert.equal((await memberStatus(db, uid, now + 1000)).plan, 'free');
@@ -77,27 +77,28 @@ try {
   const liveStripe = async (url, init) => {
     liveCalls.push({ url, body: init.body ?? '' });
     if (/\/(customers|invoices)\/(cus|in)_LOCAL1$/.test(url)) return { ok: false, status: 404, json: async () => ({ error: { code: 'resource_missing' } }) };
-    const json = url.endsWith('/customers') ? { id: 'cus_LIVE1', livemode: true } : url.endsWith('/checkout/sessions') ? { url: 'https://checkout.stripe.com/c/pay/LIVE' } : url.endsWith('/billing_portal/sessions') ? { url: 'https://billing.stripe.com/p/session/LIVE' } : url.includes('?') ? { data: [] } : { livemode: true };
+    const json = url.includes('/prices/') ? {id:'price_LOCAL',active:true,livemode:true,currency:'jpy',unit_amount:500,billing_scheme:'per_unit',recurring:{interval:'month',interval_count:1,usage_type:'licensed'}} : url.endsWith('/customers') ? { id: 'cus_LIVE1', livemode: true } : url.endsWith('/checkout/sessions') ? { url: 'https://checkout.stripe.com/c/pay/LIVE' } : url.endsWith('/billing_portal/sessions') ? { url: 'https://billing.stripe.com/p/session/LIVE' } : url.includes('?') ? { data: [] } : url.endsWith('/invoices/in_LIVE1') ? liveInvoice : { livemode: true };
     return { ok: true, status: 200, json: async () => json };
   };
   const { paidRecordInMode } = await server.ssrLoadModule('/lib/billing/stripe.ts');
   assert.equal(await paidRecordInMode(db, uid, liveConfig, liveStripe), undefined, 'a period recorded in test mode is not Plus with live keys');
   assert.ok(await paidRecordInMode(db, uid, config, liveStripe), 'still valid with test keys');
-  const { FieldValue } = await import('firebase-admin/firestore');
-  await db.doc(`camellia_users/${uid}/admin/billing_subscription`).update({ livemode: FieldValue.delete() });
-  await db.doc(billingAccountPath(uid)).update({ livemode: FieldValue.delete() });
-  assert.equal(await paidRecordInMode(db, uid, liveConfig, liveStripe), undefined, 'a record without a mode (written before 2026-11-26) is looked up: the live key cannot see the sandbox invoice');
-  assert.equal((await db.doc(`camellia_users/${uid}/admin/billing_subscription`).get()).data().livemode, false, 'the answer is saved, so Stripe is asked once');
+  // Existing unscoped records are not overwritten or assigned a guessed mode.
+  const legacyUid='stripe-legacy-mode', legacyRef=db.doc(`camellia_users/${legacyUid}/admin/billing_subscription`);
+  await legacyRef.set({source:'verified_payment',paymentReceipt:'in_LOCAL1',plan:'plus',expiresAt:'2026-12-25T00:00:00Z'});
+  assert.equal(await paidRecordInMode(db,legacyUid,liveConfig,liveStripe),undefined);
+  assert.equal((await legacyRef.get()).data().livemode,undefined,'legacy source remains untouched after a mode mismatch');
   await assert.rejects(openBillingPortal(db, uid, liveConfig, liveStripe), { code: 'NO_SUBSCRIPTION' }, 'a sandbox customer is never sent to live Stripe');
   assert.equal(await startCheckout({ db, auth }, uid, liveConfig, liveStripe, now + 1000), 'https://checkout.stripe.com/c/pay/LIVE', 'the sandbox purchase does not block a real one');
-  assert.equal(new URLSearchParams(liveCalls.filter((c) => c.url.endsWith('/checkout/sessions')).at(-1).body).get('customer'), 'cus_LIVE1', 'a new live customer replaces the sandbox one');
-  assert.deepEqual((({ customerId, livemode }) => ({ customerId, livemode }))((await db.doc(billingAccountPath(uid)).get()).data()), { customerId: 'cus_LIVE1', livemode: true });
+  assert.equal(new URLSearchParams(liveCalls.filter((c) => c.url.endsWith('/checkout/sessions')).at(-1).body).get('customer'), 'cus_LIVE1', 'a separate live customer is used; the sandbox binding is preserved');
+  assert.deepEqual((({ customerId, livemode }) => ({ customerId, livemode }))((await db.doc(billingAccountPath(uid,true)).get()).data()), { customerId: 'cus_LIVE1', livemode: true });
+  assert.equal((await db.doc(billingAccountPath(uid,false)).get()).data().customerId,'cus_LOCAL1','switching to live never destroys test management');
   assert.equal(await openBillingPortal(db, uid, liveConfig, liveStripe), 'https://billing.stripe.com/p/session/LIVE');
   const liveHandler = createBillingWebhook({ adapter: createStripeAdapter(liveConfig, liveStripe, () => now), dependencies: () => ({ db, auth }), now: () => now });
-  const liveInvoice = { ...invoice, id: 'in_LIVE1', customer: 'cus_LIVE1', lines: { data: [{ price: { id: 'price_LOCAL' }, period: { start: t, end: t + 20 * 86400 } }] } };
+  const liveInvoice = { ...invoice, livemode:true, id: 'in_LIVE1', customer: 'cus_LIVE1', lines: { data: [{ price: { id: 'price_LOCAL' }, period: { start: t, end: t + 20 * 86400 } }] } };
   const liveRaw = new TextEncoder().encode(JSON.stringify({ id: 'evt_live_paid', type: 'invoice.paid', created: t, livemode: true, data: { object: liveInvoice } }));
   assert.equal((await liveHandler(liveRaw, `t=${t},v1=${createHmac('sha256', 'whsec_LOCAL').update(`${t}.`).update(liveRaw).digest('hex')}`)).body.effect, 'paid_period_recorded', 'a longer sandbox period does not hide a real payment');
-  const liveSub = (await db.doc(`camellia_users/${uid}/admin/billing_subscription`).get()).data();
+  const liveSub = (await db.doc(`camellia_users/${uid}/admin/billing_live_subscription`).get()).data();
   assert.equal(liveSub.paymentReceipt, 'in_LIVE1'); assert.equal(liveSub.livemode, true);
   const forged = new TextEncoder().encode(JSON.stringify({ id: 'evt_forged', type: 'invoice.paid', created: t, data: { object: { ...invoice, id: 'in_FORGED' } } }));
   assert.equal((await handler(forged, `t=${t},v1=${'0'.repeat(64)}`)).status, 400, 'unsigned event rejected');
