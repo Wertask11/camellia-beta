@@ -1,4 +1,5 @@
 'use client';
+import { openBillingPage } from '@/lib/billing/client';
 
 import { useEffect, useState } from 'react';
 import { inAppBrowser, IN_APP_GOOGLE_NOTE } from '@/lib/auth/in-app-browser';
@@ -112,6 +113,8 @@ export function AccountSettings({ distinctId }: { distinctId: string }) {
       {account && (unknown || linked && !linked.schoolpark) && <button className="settings-link" disabled={directId} onClick={() => connect('schoolpark')}>SchoolPark Passportもつなぐ</button>}
       {account && (unknown || linked && !linked.line) && <button className="settings-link" disabled={directId} onClick={() => connect('line')}>LINEもつなぐ</button>}
       {directId && <small className="account-link-limit">Googleだけで作成したアカウントでは、LINE / Passportを同じ記録へつなぐ操作は未対応です。以前LINEを使っていた方は、LINEでログインしてからGoogleをつないでください。</small>}
+      {account && <button className="settings-link" onClick={() => { void openBillingPage('portal').catch(()=>setError('お支払いの管理を開けませんでした。接続を確かめて、もう一度お試しください。')); }}>支払い履歴・解約を開く</button>}
+      {account && <button className="settings-link" onClick={() => {void (async()=>{try{const token=await user!.getIdToken();const response=await fetch('/api/camellia/billing-analytics',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({operation:'stop'})});if(!response.ok)throw new Error();setError('支払いの利用状況の計測を停止しました。契約や通常の利用には影響しません。');}catch{setError('計測の停止を確認できませんでした。もう一度お試しください。');}})();}}>支払いの利用状況の計測を停止する</button>}
       {account && <button className="settings-link" onClick={() => void leave()}>ログアウト</button>}
       {error && <p className="auth-error" role="alert">{error}</p>}
       <small>つないだ方法なら、どちらでログインしても同じ記録に戻ります。別のCamelliaアカウントで使っている方法は、記録を守るため自動ではつなぎません。ログアウトしても保存済みデータは削除されません。</small>

@@ -1,3 +1,6 @@
+import {analyticsEventDeployment} from '../analytics/deployment.js';
+import { billingAnalyticsPreferencePath } from './analytics.js';
+import { billingCollection, billingAdminPath } from './scope.js';
 import { createHash, randomUUID } from 'node:crypto';
 import type { Firestore } from 'firebase-admin/firestore';
 import type { Auth } from 'firebase-admin/auth';
@@ -24,10 +27,9 @@ export type BillingAdapter = {
   verify: (raw: Uint8Array, signature: string) => Promise<unknown>;
 };
 const hash = (v: string) => createHash('sha256').update(v).digest('hex');
-export const billingCustomerPath = (provider: string, id: string) =>
-  `${SERVER_ROOT}/billing_customers/${hash(`${provider}:${id}`)}`;
-export const billingSubscriptionPath = (uid: string) =>
-  `camellia_users/${uid}/admin/billing_subscription`;
+export const billingCustomerPath = (provider: string, id: string, live?: boolean) =>
+  `${billingCollection('customers',live)}/${hash(`${provider}:${id}`)}`;
+export const billingSubscriptionPath = (uid: string, live?: boolean) => billingAdminPath(uid,'subscription',live);
 class BillingError extends Error {
   constructor(readonly status: number) {
     super('BILLING_UNAVAILABLE');
@@ -116,16 +118,17 @@ export function createBillingWebhook(options: {
         if (verified && typeof verified === 'object' && (verified as Record<string, unknown>).ignored === true)
           return { status: 200, body: { accepted: true, ignored: true } };
         event = normalize(verified);
-      } catch {
-        throw new BillingError(400);
+      } catch(error) {
+        const status=error&&typeof error==='object'&&'status' in error?Number(error.status):0;
+        throw new BillingError(status>=500||error instanceof TypeError||error instanceof Error&&['TimeoutError','AbortError'].includes(error.name)?503:400);
       }
       const provider = options.adapter.id;
       if (!/^[a-z0-9-]{1,60}$/.test(provider)) throw new BillingError(503);
       const { db, auth } = options.dependencies(),
         customer = await db
-          .doc(billingCustomerPath(provider, event.customerId))
+          .doc(billingCustomerPath(provider, event.customerId, event.livemode))
           .get(),
-        binding = customer.data();
+        binding = customer.data() ?? (await db.doc(billingCustomerPath(provider,event.customerId)).get()).data();
       if (
         !binding ||
         binding.provider !== provider ||
@@ -143,30 +146,32 @@ export function createBillingWebhook(options: {
         throw new BillingError(409);
       const owner = hash(binding.uid),
         eventRef = db.doc(
-          `${SERVER_ROOT}/billing_events/${hash(`${provider}:${event.id}`)}`,
+          `${billingCollection('events',event.livemode)}/${hash(`${provider}:${event.id}`)}`,
         ),
         invoiceRef = db.doc(
-          `${SERVER_ROOT}/billing_receipts/${hash(`${provider}:${event.paymentReceipt}`)}`,
+          `${billingCollection('receipts',event.livemode)}/${hash(`${provider}:${event.paymentReceipt}`)}`,
         ),
-        subRef = db.doc(billingSubscriptionPath(binding.uid)),
+        subRef = db.doc(billingSubscriptionPath(binding.uid,event.livemode)),
         legacyRef = db.doc(`camellia_users/${binding.uid}/admin/subscription`),
         digest = hash(JSON.stringify(event)),
         now = options.now?.() ?? Date.now();
       const result = await db.runTransaction(async (tx) => {
-        const [cfg, oldEvent, invoice, subscription, legacy] =
+        const [cfg, oldEvent, invoice, subscription, legacy, currentBinding, analyticsPreference, profile] =
             await Promise.all([
               tx.get(db.doc(`${SERVER_ROOT}/config/billing`)),
               tx.get(eventRef),
               tx.get(invoiceRef),
               tx.get(subRef),
               tx.get(legacyRef),
+              tx.get(db.doc(billingCustomerPath(provider,event.customerId,event.livemode))),
+              tx.get(db.doc(billingAnalyticsPreferencePath(binding.uid,event.livemode))),
+              tx.get(db.doc(`camellia_users/${binding.uid}`)),
             ]),
           config = cfg.data(),
           receipt = invoice.data(),
           sub = subscription.data();
         if (
           config?.approved !== true ||
-          config.enabled !== true ||
           config.provider !== provider ||
           config.priceYen !== PLUS_PRICE_YEN ||
           config.currency !== 'JPY' ||
@@ -183,6 +188,9 @@ export function createBillingWebhook(options: {
           return { accepted: true, duplicate: true };
         }
         if (receipt && receipt.owner !== owner) throw new BillingError(409);
+        const attribution=currentBinding.data();
+        const analyticsAllowed=event.livemode===true&&analyticsPreference.data()?.disabled===false&&attribution?.analyticsEnabled===true&&profile.exists&&profile.data()?.personalDeleteInProgress!==true&&profile.createTime?.toMillis()===attribution.analyticsProfileEpoch;
+        const deploymentTags=analyticsEventDeployment({build_sha:process.env.VERCEL_GIT_COMMIT_SHA,deployment:process.env.VERCEL_ENV,release_version:process.env.VITE_RELEASE_VERSION??'beta'});
         let effect = 'recorded';
         if (event.kind === 'paid') {
           if (
@@ -218,15 +226,16 @@ export function createBillingWebhook(options: {
             if (receipt?.analyticsEnqueued !== true)
               tx.create(
                 db.doc(
-                  `${SERVER_ROOT}/billing_analytics_outbox/${hash(`${provider}:${event.paymentReceipt}`)}`,
+                  `${billingCollection('analytics_outbox',event.livemode)}/${hash(`${provider}:${event.paymentReceipt}`)}`,
                 ),
                 {
-                  event: 'plus_complete',
-                  distinctId: `camellia_${binding.uid}`,
+                  event: sub?.source==='verified_payment'?'plus_renewed':'plus_complete',
+                  ...(analyticsAllowed?{ownerUid:binding.uid,customerBindingId:currentBinding.id,profileEpoch:attribution!.analyticsProfileEpoch,consentId:attribution!.analyticsConsentId}:{}),
+                  distinctId: analyticsAllowed?`camellia_${attribution!.analyticsProfileId}`:'',
                   insertId: randomUUID(),
-                  properties: { currency: 'JPY', amount: PLUS_PRICE_YEN },
+                  properties: { ...deploymentTags,currency: 'JPY', amount: PLUS_PRICE_YEN, billing_kind: sub?.source==='verified_payment'?'renewal':'initial', environment: event.livemode===true?'production':event.livemode===false?'test':'unknown' },
                   timestamp: event.occurredAt,
-                  status: 'pending',
+                  status: event.livemode===undefined?'pending':analyticsAllowed?'pending':'suppressed',
                   createdAt: new Date(now),
                 },
               );
@@ -282,16 +291,18 @@ export function createBillingWebhook(options: {
                 : 'other_payment_refunded';
         } else if (
           event.kind === 'cancel' &&
-          sub?.paymentReceipt === event.paymentReceipt
+          sub?.paymentReceipt === event.paymentReceipt &&
+          (!sub.lifecycleAt || Date.parse(sub.lifecycleAt) <= Date.parse(event.occurredAt))
         ) {
-          tx.update(subRef, { cancelAtPeriodEnd: true });
+          tx.update(subRef, { cancelAtPeriodEnd: true, lifecycleAt:event.occurredAt });
           effect = 'paid_rights_preserved';
         } else if (
           event.kind === 'resume' &&
-          sub?.paymentReceipt === event.paymentReceipt
+          sub?.paymentReceipt === event.paymentReceipt &&
+          (!sub.lifecycleAt || Date.parse(sub.lifecycleAt) <= Date.parse(event.occurredAt))
         ) {
           // The member undid the cancellation in the portal: renewal continues.
-          tx.update(subRef, { cancelAtPeriodEnd: false });
+          tx.update(subRef, { cancelAtPeriodEnd: false, lifecycleAt:event.occurredAt });
           effect = 'renewal_resumed';
         } else if (
           event.kind === 'expired' &&
@@ -301,6 +312,7 @@ export function createBillingWebhook(options: {
           tx.update(subRef, { status: 'expired' });
           effect = 'expired';
         }
+        if(analyticsAllowed && (event.kind==='cancel'||event.kind==='refund'&&Number(event.refundedYen)>Number(receipt?.refundedYen??0)))tx.create(db.doc(`${billingCollection('analytics_outbox',true)}/${hash(`${provider}:${event.id}`)}`),{event:event.kind==='cancel'?'plus_cancelled':'plus_refunded',ownerUid:binding.uid,customerBindingId:currentBinding.id,profileEpoch:attribution!.analyticsProfileEpoch,consentId:attribution!.analyticsConsentId,distinctId:`camellia_${attribution!.analyticsProfileId}`,insertId:randomUUID(),properties:{...deploymentTags,currency:'JPY',amount:event.kind==='cancel'?0:Math.max(0,Number(event.refundedYen)-Number(receipt?.refundedYen??0))},timestamp:event.occurredAt,status:'pending',createdAt:new Date(now)});
         // Failed renewal never grants Plus and never removes a still-paid period.
         tx.create(eventRef, {
           owner,

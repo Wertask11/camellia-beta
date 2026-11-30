@@ -1,6 +1,7 @@
+import { BILLING_TERMS_VERSION } from './terms-version';
 import { schoolParkAuth } from '@/lib/schoolpark/firebase';
 /** Ask the server for a Stripe-hosted page (checkout or subscription management) and go there. */
-export async function openBillingPage(operation: 'checkout' | 'portal') {
+export async function openBillingPage(operation: 'checkout' | 'portal', analyticsConsent=false) {
   const user = schoolParkAuth.currentUser;
   if (!user || user.isAnonymous) throw new Error('Plusの申し込みには、Camellia IDでのログインが必要です。');
   let url = '',
@@ -9,7 +10,7 @@ export async function openBillingPage(operation: 'checkout' | 'portal') {
     const response = await fetch('/api/camellia/checkout', {
       method: 'POST',
       headers: { Authorization: `Bearer ${await user.getIdToken()}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ operation }),
+      body: JSON.stringify({ operation, ...(operation==='checkout'?{analyticsConsent,confirmation:{agreed:true,termsVersion:BILLING_TERMS_VERSION}}: {}) }),
       cache: 'no-store',
       signal: AbortSignal.timeout(20000),
     });
@@ -19,6 +20,7 @@ export async function openBillingPage(operation: 'checkout' | 'portal') {
   } catch {
     /* handled below */
   }
+  if(code==='CONFIRMATION_REQUIRED')throw new Error('申し込み内容が更新されています。ページを読み込み直し、内容をご確認ください。');
   if (code === 'ALREADY_PLUS')
     throw new Error('お支払いはすでに完了しています。反映まで少しかかることがあります。もう一度申し込む必要はありません。');
   if (code === 'NO_SUBSCRIPTION') throw new Error('このアカウントには、管理できるお支払いがありません。');

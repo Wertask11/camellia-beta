@@ -45,7 +45,7 @@ export default defineConfig(async () => {
   const { cloudflare } = await import('@cloudflare/vite-plugin');
 
   return {
-    define: { __CAMELLIA_ANALYTICS_DIAGNOSTICS__: JSON.stringify(process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development') },
+    define: { __CAMELLIA_BUILD_SHA__:JSON.stringify(process.env.VERCEL_GIT_COMMIT_SHA??'unknown'),__CAMELLIA_DEPLOYMENT__:JSON.stringify(process.env.VERCEL_ENV??'development'),__CAMELLIA_RELEASE_VERSION__:JSON.stringify(process.env.VITE_RELEASE_VERSION??'beta'),__CAMELLIA_ANALYTICS_DIAGNOSTICS__: JSON.stringify(process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development') },
     css: { postcss: { plugins: [tailwindcss()] } },
     server: {
       host: '0.0.0.0',

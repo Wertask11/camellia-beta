@@ -1,8 +1,11 @@
+import { randomUUID } from 'node:crypto';
+import { billingAdminPath } from './scope.js';
+import { SERVER_ROOT } from '../server/admin.js';
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
+import type { Firestore } from 'firebase-admin/firestore';
 import type { Auth } from 'firebase-admin/auth';
 import { PLUS_PRICE_YEN } from '../membership/model.js';
-import { billingCustomerPath, billingSubscriptionPath, type BillingAdapter, type BillingEvent } from './webhook.js';
+import { billingCustomerPath, type BillingAdapter, type BillingEvent } from './webhook.js';
 
 /**
  * Stripe connection for Camellia Plus (500 JPY / month).
@@ -11,25 +14,33 @@ import { billingCustomerPath, billingSubscriptionPath, type BillingAdapter, type
  */
 export const STRIPE_PROVIDER = 'stripe';
 const API = 'https://api.stripe.com/v1';
-export type StripeConfig = { secretKey: string; webhookSecret: string; priceId: string; appUrl: string };
+export type StripeConfig = { secretKey: string; webhookSecret: string; priceId: string; appUrl: string; checkoutEnabled?: boolean };
 type Env = Record<string, string | undefined>;
 
-export function stripeConfig(env: Env = process.env): StripeConfig | undefined {
+export function stripeConfig(env: Env = process.env, allowPaused = false): StripeConfig | undefined {
   const secretKey = env.STRIPE_SECRET_KEY ?? '',
     webhookSecret = env.STRIPE_WEBHOOK_SECRET ?? '',
     priceId = env.STRIPE_PLUS_PRICE_ID ?? '',
     appUrl = env.CAMELLIA_APP_URL ?? '';
-  if (env.CAMELLIA_BILLING_ENABLED !== 'true') return undefined;
+  if (!allowPaused && env.CAMELLIA_BILLING_ENABLED !== 'true') return undefined;
   if (!/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/.test(secretKey)) return undefined;
   if (!/^whsec_[A-Za-z0-9]+$/.test(webhookSecret)) return undefined;
   if (!/^price_[A-Za-z0-9]+$/.test(priceId)) return undefined;
   try {
     const url = new URL(appUrl);
     if (url.protocol !== 'https:' && url.hostname !== 'localhost') return undefined;
-    return { secretKey, webhookSecret, priceId, appUrl: url.origin };
+    return { secretKey, webhookSecret, priceId, appUrl: url.origin, checkoutEnabled:env.CAMELLIA_BILLING_ENABLED==='true' };
   } catch {
     return undefined;
   }
+}
+
+/** Existing payment management needs neither a working webhook secret nor an approved new-purchase price. */
+export function stripeManagementConfig(env:Env=process.env):StripeConfig|undefined{
+ const secretKey=env.STRIPE_SECRET_KEY??'';
+ if(!/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/.test(secretKey))return;
+ try{const url=new URL(env.CAMELLIA_APP_URL??'');if(url.protocol!=='https:'&&url.hostname!=='localhost')return;
+ return {secretKey,appUrl:url.origin,webhookSecret:env.STRIPE_WEBHOOK_SECRET??'',priceId:env.STRIPE_PLUS_PRICE_ID??'',checkoutEnabled:false};}catch{return;}
 }
 
 /** Stripe-Signature: t=timestamp,v1=hex(hmac_sha256(secret, `${t}.${payload}`)). */
@@ -163,35 +174,37 @@ export const stripeLive = (config: Pick<StripeConfig, 'secretKey'>) => /^(sk|rk)
  * an object the current key cannot see belongs to the other mode. The answer is saved on the record.
  * Returns undefined only when Stripe could not be asked; callers keep the record in that case.
  */
-async function recordInMode(ref: DocumentReference, field: 'customerId' | 'paymentReceipt', path: (id: string) => string, config: StripeConfig, fetcher: typeof fetch) {
-  const live = stripeLive(config),
-    data = (await ref.get()).data(),
-    id = text(data?.[field]);
-  if (!data || !id) return undefined;
-  if (typeof data.livemode === 'boolean') return data.livemode === live;
-  let livemode: boolean;
-  try {
-    livemode = (await stripeCall(config, path(id), undefined, fetcher)).livemode === true;
-  } catch (e) {
-    if (!(e instanceof StripeError && (e.status === 404 || e.stripeCode === 'resource_missing'))) return undefined;
-    livemode = !live;
+async function recordInMode(db: Firestore, uid:string, kind:'account'|'subscription', config:StripeConfig, fetcher:typeof fetch):Promise<Record<string,unknown>|undefined> {
+  const live=stripeLive(config), scoped=db.doc(billingAdminPath(uid,kind,live));
+  const existing=(await scoped.get()).data();
+  if(existing){
+    if(existing.livemode!==live)throw new CheckoutError(503,'BILLING_MODE_UNVERIFIED');
+    return existing;
   }
-  await ref.firestore.runTransaction(async (tx) => {
-    const current = (await tx.get(ref)).data();
-    if (current && text(current[field]) === id && typeof current.livemode !== 'boolean') tx.update(ref, { livemode });
+  const legacyRef=db.doc(billingAdminPath(uid,kind)), old=(await legacyRef.get()).data();
+  const field=kind==='account'?'customerId':'paymentReceipt', id=text(old?.[field]);
+  if(!old || !id)return undefined;
+  if(typeof old.livemode==='boolean' && old.livemode!==live)return undefined;
+  if(typeof old.livemode!=='boolean'){
+    let actual:Obj;
+    try{actual=await stripeCall(config,`/${kind==='account'?'customers':'invoices'}/${encodeURIComponent(id)}`,undefined,fetcher);}
+    catch(error){if(error instanceof StripeError && error.status===404)return undefined;throw error;}
+    if(typeof actual.livemode!=='boolean')throw new CheckoutError(503,'BILLING_MODE_UNVERIFIED');
+    if(actual.livemode!==live)return undefined;
+  }
+  // Additive copy only after verification; preserve the original and a concurrently-created scoped record.
+  return db.runTransaction(async tx=>{
+    const [current,target]=await Promise.all([tx.get(legacyRef),tx.get(scoped)]);
+    if(target.exists)return target.data();
+    if(current.data()?.[field]!==id)throw new CheckoutError(503,'BILLING_MODE_UNVERIFIED');
+    const data:Record<string,unknown>={...current.data(),livemode:live}; tx.create(scoped,data);return data;
   });
-  return livemode === live;
 }
-/** The verified paid-period record, or undefined when it was made in the other Stripe mode (e.g. a sandbox test). */
-export async function paidRecordInMode(db: Firestore, uid: string, config: StripeConfig, fetcher: typeof fetch = fetch) {
-  const ref = db.doc(billingSubscriptionPath(uid));
-  const matches = await recordInMode(ref, 'paymentReceipt', (id) => `/invoices/${encodeURIComponent(id)}`, config, fetcher);
-  return matches === false ? undefined : (await ref.get()).data();
+export async function paidRecordInMode(db:Firestore,uid:string,config:StripeConfig,fetcher:typeof fetch=fetch){
+  return recordInMode(db,uid,'subscription',config,fetcher);
 }
-async function customerInMode(db: Firestore, uid: string, config: StripeConfig, fetcher: typeof fetch) {
-  const ref = db.doc(billingAccountPath(uid));
-  const matches = await recordInMode(ref, 'customerId', (id) => `/customers/${encodeURIComponent(id)}`, config, fetcher);
-  return matches === false ? '' : text((await ref.get()).data()?.customerId);
+async function customerInMode(db:Firestore,uid:string,config:StripeConfig,fetcher:typeof fetch){
+  return text((await recordInMode(db,uid,'account',config,fetcher))?.customerId);
 }
 
 export function createStripeAdapter(config: StripeConfig, fetcher: typeof fetch = fetch, now = () => Date.now()): BillingAdapter {
@@ -200,7 +213,25 @@ export function createStripeAdapter(config: StripeConfig, fetcher: typeof fetch 
     async verify(raw, signature) {
       if (!verifyStripeSignature(raw, signature, config.webhookSecret, Math.floor(now() / 1000))) throw new Error('INVALID_SIGNATURE');
       const event = obj(JSON.parse(Buffer.from(raw).toString('utf8')));
-      const normalized = await normalizeStripeEvent(event, (id) => stripeCall(config, `/invoices/${encodeURIComponent(id)}`, undefined, fetcher));
+      if(typeof event.livemode!=='boolean')throw new Error('INVALID_STRIPE_EVENT');
+      if (event.livemode !== stripeLive(config)) return {ignored:true,type:text(event.type)};
+      let data=obj(obj(event.data).object);
+      if(event.type==='charge.refunded' && !str(data.invoice) && str(data.payment_intent)){
+        const intent=await stripeCall(config,`/payment_intents/${encodeURIComponent(str(data.payment_intent))}`,undefined,fetcher);
+        if(intent.livemode!==stripeLive(config) || str(intent.customer)!==str(data.customer))throw new Error('INVALID_STRIPE_EVENT');
+        if(str(intent.invoice)){data={...data,invoice:str(intent.invoice)};event.data={...obj(event.data),object:data};}
+      }
+      if (['invoice.paid','invoice.payment_failed'].includes(text(event.type))) {
+        const ids=((obj(data.lines).data as unknown[]|undefined)??[]).map(value=>str(obj(value).price)||str(obj(obj(obj(value).pricing).price_details).price));
+        if(!ids.includes(config.priceId))return {ignored:true,type:text(event.type)};
+      }
+      const canonicalInvoice=async(id:string)=>{const value=await stripeCall(config,`/invoices/${encodeURIComponent(id)}`,undefined,fetcher);if(value.livemode!==stripeLive(config))throw new Error('INVALID_STRIPE_EVENT');return value;};
+      if(event.type==='invoice.paid'){
+        const canonical=await canonicalInvoice(str(data));
+        if(canonical.status!=='paid'||str(canonical.customer)!==str(data.customer))throw new Error('INVALID_STRIPE_EVENT');
+        event.data={...obj(event.data),object:canonical};
+      }
+      const normalized = await normalizeStripeEvent(event,canonicalInvoice);
       // The Stripe account may also sell other products. Acknowledge their events without touching Camellia,
       // so Stripe never sees errors and never disables the endpoint.
       if (!('ignored' in normalized) && normalized.priceId !== config.priceId) return { ignored: true, type: text(event.type) };
@@ -209,17 +240,17 @@ export function createStripeAdapter(config: StripeConfig, fetcher: typeof fetch 
   };
 }
 
-export const billingAccountPath = (uid: string) => `camellia_users/${uid}/admin/billing_account`;
+export const billingAccountPath = (uid: string, live?:boolean) => billingAdminPath(uid,'account',live);
 export class CheckoutError extends Error {
   constructor(readonly status: number, readonly code: string) {
     super(code);
   }
 }
 /** The operator approval in config/billing (scripts/billing-config.mjs) for exactly this price. */
-export function billingApproved(cfg: Record<string, unknown> | undefined, config: Pick<StripeConfig, 'priceId'> | undefined) {
+export function billingApproved(cfg: Record<string, unknown> | undefined, config: Pick<StripeConfig, 'priceId'|'checkoutEnabled'> | undefined) {
   return Boolean(
-    config && cfg?.approved === true && cfg.enabled === true && cfg.provider === STRIPE_PROVIDER &&
-      cfg.priceYen === PLUS_PRICE_YEN && cfg.currency === 'JPY' && cfg.interval === 'month' && cfg.monthlyPriceId === config.priceId,
+    config && !(process.env.VERCEL_ENV==='production' && 'secretKey' in config && !stripeLive(config as StripeConfig)) && config.checkoutEnabled!==false && cfg?.approved === true && cfg.enabled === true && cfg.provider === STRIPE_PROVIDER &&
+      typeof cfg.approvedBy==='string' && cfg.approvedBy.length>0 && Number.isFinite(Date.parse(String(cfg.approvedAt))) && cfg.priceYen === PLUS_PRICE_YEN && cfg.currency === 'JPY' && cfg.interval === 'month' && cfg.monthlyPriceId === config.priceId,
   );
 }
 /** A paid period for this price that has not ended yet, from Stripe's own invoices (the webhook may still be on its way). */
@@ -240,8 +271,11 @@ function hasPaidPeriod(invoices: Obj, priceId: string, now: number) {
  * gets ALREADY_PLUS, and an unfinished Checkout page is reused instead of creating another.
  */
 export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'getUser'> }, uid: string, config: StripeConfig, fetcher: typeof fetch = fetch, now = Date.now()) {
+  if(!billingApproved((await deps.db.doc(`${SERVER_ROOT}/config/billing`).get()).data(),config))throw new CheckoutError(503,'BILLING_NOT_READY');
+  const price=await stripeCall(config,`/prices/${encodeURIComponent(config.priceId)}`,undefined,fetcher);
+  if(price.id!==config.priceId || price.active!==true || price.livemode!==stripeLive(config) || price.currency!=='jpy' || price.unit_amount!==PLUS_PRICE_YEN || obj(price.recurring).interval!=='month' || obj(price.recurring).interval_count!==1 || obj(price.recurring).usage_type==='metered' || price.billing_scheme!=='per_unit')throw new CheckoutError(503,'BILLING_PRICE_INVALID');
   const account = await deps.auth.getUser(uid),
-    accountRef = deps.db.doc(billingAccountPath(uid));
+    accountRef = deps.db.doc(billingAccountPath(uid,stripeLive(config)));
   const live = stripeLive(config);
   const [current, existingCustomer] = await Promise.all([paidRecordInMode(deps.db, uid, config, fetcher), customerInMode(deps.db, uid, config, fetcher)]);
   if (current?.source === 'verified_payment' && current.status === 'active' && Date.parse(String(current.expiresAt)) > now)
@@ -249,7 +283,9 @@ export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'get
   let customerId = existingCustomer;
   if (customerId) {
     const query = (path: string) => stripeCall(config, `${path}${path.includes('?') ? '&' : '?'}customer=${encodeURIComponent(customerId)}`, undefined, fetcher);
-    const [open, paid] = await Promise.all([query('/checkout/sessions?status=open&limit=10'), query('/invoices?status=paid&limit=10')]);
+    const [open, paid, subscriptions] = await Promise.all([query('/checkout/sessions?status=open&limit=100'), query('/invoices?status=paid&limit=100'),query('/subscriptions?status=all&limit=100')]);
+    if(open.has_more===true || paid.has_more===true || subscriptions.has_more===true)throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
+    if(((subscriptions.data as unknown[]|undefined)??[]).some(value=>{const sub=obj(value);return !['canceled','incomplete_expired'].includes(text(sub.status)) && ((obj(sub.items).data as unknown[]|undefined)??[]).some(item=>str(obj(item).price)===config.priceId);}))throw new CheckoutError(409,'ALREADY_PLUS');
     if (hasPaidPeriod(paid, config.priceId, now)) throw new CheckoutError(409, 'ALREADY_PLUS');
     const reusable = ((open.data as unknown[] | undefined) ?? []).map(obj).find((s) => s.mode === 'subscription' && obj(s.metadata).camellia === 'plus' && text(s.url).startsWith('https://checkout.stripe.com/'));
     if (reusable) return text(reusable.url);
@@ -257,7 +293,7 @@ export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'get
   if (!customerId) {
     const customer = await stripeCall(config, '/customers', { 'metadata[camellia]': 'plus' }, fetcher, `camellia-customer-${live ? 'live' : 'test'}-${uid}`);
     customerId = str(customer);
-    if (!/^cus_[A-Za-z0-9]+$/.test(customerId)) throw new CheckoutError(503, 'BILLING_UNAVAILABLE');
+    if (customer.livemode!==live || !/^cus_[A-Za-z0-9]+$/.test(customerId)) throw new CheckoutError(503, 'BILLING_UNAVAILABLE');
     const createdAt = new Date(now).toISOString();
     await deps.db.runTransaction(async (tx) => {
       const existing = (await tx.get(accountRef)).data();
@@ -267,7 +303,7 @@ export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'get
         return;
       }
       tx.set(accountRef, { provider: STRIPE_PROVIDER, customerId, livemode: live, createdAt });
-      tx.set(deps.db.doc(billingCustomerPath(STRIPE_PROVIDER, customerId)), {
+      tx.set(deps.db.doc(billingCustomerPath(STRIPE_PROVIDER, customerId,live)), {
         provider: STRIPE_PROVIDER,
         uid,
         identityCreatedAt: account.metadata.creationTime,
@@ -275,20 +311,38 @@ export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'get
       });
     });
   }
-  // Same key within a minute: a double tap or two tabs get the same Checkout page, not two.
+  const intentRef=deps.db.doc(billingAdminPath(uid,'checkout_intent',live));
+  const previousIntent=(await intentRef.get()).data();
+  let expiredIntent:string|undefined;
+  if(previousIntent?.priceId===config.priceId && previousIntent.customerId===customerId && /^cs_[A-Za-z0-9_]+$/.test(text(previousIntent.sessionId))){
+    const previousSession=await stripeCall(config,`/checkout/sessions/${encodeURIComponent(text(previousIntent.sessionId))}`,undefined,fetcher);
+    if(previousSession.livemode!==live || str(previousSession.customer)!==customerId)throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
+    if(previousSession.status==='complete')throw new CheckoutError(409,'ALREADY_PLUS');
+    if(previousSession.status==='open' && text(previousSession.url).startsWith('https://checkout.stripe.com/'))return text(previousSession.url);
+    if(previousSession.status!=='expired')throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
+    expiredIntent=text(previousIntent.id);
+  }
+  const intent=await deps.db.runTransaction(async tx=>{
+    const old=(await tx.get(intentRef)).data();
+    if(old && old.id!==expiredIntent && old.priceId===config.priceId && old.customerId===customerId && Number(old.expiresAt)>now)return old;
+    const value={id:randomUUID(),priceId:config.priceId,customerId,expiresAt:now+24*3600000};tx.set(intentRef,value);return value;
+  });
   const session = await stripeCall(config, '/checkout/sessions', {
     mode: 'subscription',
     customer: customerId,
     'line_items[0][price]': config.priceId,
     'line_items[0][quantity]': '1',
+    'payment_method_types[0]':'card',
+    'consent_collection[terms_of_service]':'required',
     'metadata[camellia]': 'plus',
     'subscription_data[metadata][camellia]': 'plus',
     locale: 'ja',
     success_url: `${config.appUrl}/?plus=success`,
     cancel_url: `${config.appUrl}/?plus=cancel`,
-  }, fetcher, `camellia-checkout-${uid}-${Math.floor(now / 60000)}`);
+  }, fetcher, `camellia-checkout-${live?'live':'test'}-${uid}-${intent.id}`);
   const url = text(session.url);
   if (!url.startsWith('https://checkout.stripe.com/')) throw new CheckoutError(503, 'BILLING_UNAVAILABLE');
+  if(/^cs_[A-Za-z0-9_]+$/.test(text(session.id)))await intentRef.set({sessionId:text(session.id)},{merge:true});
   return url;
 }
 /** Stripe's hosted page for cancelling the subscription or changing the card. */

@@ -120,6 +120,7 @@ export interface AIMessage {
   /** On a user message: the reaction YURA / Lactone put on it (lib/conversation/reactions.ts). */
   reaction?: import('@/lib/conversation/reactions').ConversationReaction;
   requestModel?: ConversationModelId;
+  requestUsageLane?: 'referral_extension';
   id: string;
   role: 'user' | 'assistant' | 'system';
   type?: 'system_model_switch';

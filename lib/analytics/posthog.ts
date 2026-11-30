@@ -1,3 +1,4 @@
+import {analyticsDeployment,analyticsEventDeployment} from './deployment';
 import posthog from 'posthog-js';
 import {PERFORMANCE_KEYS} from '@/lib/conversation/performance';
 import { analyticsTimestamp } from './session';
@@ -253,6 +254,7 @@ export function sanitizeEventProperties(
     $insert_id: event.id,
     event_schema: source.experience_version==='free_id_v1'?2:1,
     app_version: 'beta-v3',
+    ...analyticsEventDeployment(source),
     usage_cohort: check
       ? fortune
         ? tree
@@ -318,7 +320,7 @@ export function captureAuthEvent(
   const event: AnalyticsEvent = { id, name, createdAt: analyticsTimestamp() };
   return captureDurably(event, {
     ...sanitizeAuthEventProperties(name, properties), ...sanitizeAttribution(properties),
-    $insert_id: id, event_schema: properties.experience_version==='free_id_v1'?2:1, app_version: 'beta-v3', $process_person_profile: false,
+    $insert_id: id, event_schema: properties.experience_version==='free_id_v1'?2:1, app_version: 'beta-v3',...analyticsDeployment(), $process_person_profile: false,
   });
 }
 
