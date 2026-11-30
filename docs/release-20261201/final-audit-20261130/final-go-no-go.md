@@ -21,3 +21,5 @@ VercelのHobby関数超過は解消した。Previewを更新しても、Stripe/�
 提携店舗0件は、21件の独立紹介型Placeを理由なく停止する根拠にしない。逆に紹介21件を店舗担当/正式提携/来店実績の合格に読み替えない。
 
 中間PR127〜129に残ったVercel failureも前段から12関数化し、後段へ履歴を保って伝播した。[stack-integration.md](stack-integration.md)にhead/tree/競合解消を記載。新headのCI/Vercelは再実行し、古い成功を流用しない。main/固定Preview/公開設定は未変更。
+
+PR135で開発依存のCritical/Highも0へ修正し、fresh全試験と30 browserケースを確認。最新アプリsource11c8e07、固定Preview発行c32465be。各PRの最終checkとReadyは配布成果物final-checks.jsonを参照。総合NO-GOを維持する。

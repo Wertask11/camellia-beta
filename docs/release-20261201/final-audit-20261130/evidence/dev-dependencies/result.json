@@ -1,0 +1,24 @@
+{
+  "source": "11c8e07df9f57b120df2ed43f2c38b294a6f96cd",
+  "base": "8e211727ed92759ff84249550885ee8cefe27f30",
+  "packageLockSha256": "ae7fb6e5f036d9c122d3a980eab5f705d5923e981666f34a8a3ce87936348ed8",
+  "npmCi": "PASS",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "unitSuites": 74,
+  "firestoreSuites": 21,
+  "build": "PASS",
+  "browserCases": 30,
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    430
+  ],
+  "authAndProvider": "fixture or blocked",
+  "realStripe": false,
+  "realPush": false,
+  "productionChanged": false
+}

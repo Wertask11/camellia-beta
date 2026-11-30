@@ -66,3 +66,5 @@ lint/typecheck・74/74 unit・全21 emulator suites・build・6幅12ケースを
 中間PR127〜129に残ったVercel failureも前段から12関数化し、後段へ履歴を保って伝播した。[stack-integration.md](stack-integration.md)にhead/tree/競合解消を記載。新headのCI/Vercelは再実行し、古い成功を流用しない。main/固定Preview/公開設定は未変更。
 
 新head2b62c6fのCI46461284281で通信復帰試験がFAIL。同期処理を緩和せず、試験用SDKのサーバー応答確認を入れ、再試行後のクラウド実保存まで検証する形に改善。対象試験は再PASS。[sync-recovery-test.md](sync-recovery-test.md)に失敗も追跡。新headは全CIを再実行する。
+
+PR135の依存修正は[dev-dependency-security.md](dev-dependency-security.md)。新依存でfresh npm ci/74 unit/21 emulator/build/30 browserケースを再実行。元の40項目・37機能の実受入不足をこの合格で埋めない。

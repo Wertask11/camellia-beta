@@ -1,0 +1,28 @@
+{
+  "source": "11c8e07df9f57b120df2ed43f2c38b294a6f96cd",
+  "scope": "actual Chromium; synthetic Auth/provider/cloud only; no OS or live acceptance",
+  "results": [
+    {
+      "feature": "free",
+      "command": [
+        "python3",
+        "tests/free-experience-browser.py"
+      ],
+      "startedUTC": "2026-11-30T16:37:31.890477+00:00",
+      "finishedUTC": "2026-11-30T16:38:27.525619+00:00",
+      "exitCode": 0
+    },
+    {
+      "feature": "conversation",
+      "command": [
+        "python3",
+        "tests/conversation-v3-browser.py"
+      ],
+      "startedUTC": "2026-11-30T16:38:27.526213+00:00",
+      "finishedUTC": "2026-11-30T16:39:55.029072+00:00",
+      "exitCode": 0
+    }
+  ],
+  "packageLockSha256": "ae7fb6e5f036d9c122d3a980eab5f705d5923e981666f34a8a3ce87936348ed8",
+  "sourceExplanation": "Fresh executions on this dependency worktree; application files match base8e21172; package/lock match source11c8e07"
+}

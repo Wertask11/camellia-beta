@@ -1,0 +1,14 @@
+{
+  "capturedUTC": "2026-11-30T16:42:42.646223+00:00",
+  "candidate": "11c8e07df9f57b120df2ed43f2c38b294a6f96cd",
+  "previousPreview": "8fc04d35cfe51c3851e4cb1ae900986e847bd4b8",
+  "publishedPreview": "c32465be9abb64ba7c51ea1e1bf93bcffaa345b5",
+  "tree": "0e01d2ca7b332c060a1ab64454660d8ee8cff89c",
+  "treeIdentical": true,
+  "historyPreserved": true,
+  "forcePush": false,
+  "mainChanged": false,
+  "environmentChanged": false,
+  "local": "npm ci/lint/typecheck/74 unit/21 emulator suites/build/30 browser cases PASS",
+  "pr": "new independent dependency PR, base134"
+}

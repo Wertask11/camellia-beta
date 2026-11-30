@@ -24,3 +24,7 @@ npm audit --omit=dev --json：変更前Critical0/High8/Moderate17/Low5（計30�
 ## 注意する残り
 
 紹介identity hashはprivateだが匿名データではない。保持・削除と再登録不正対策の承認が必要。全アカウント閉鎖や旧データ移行は、個人記録削除と同義ではない。残存リスクを隠してP0/P1=0とは報告しない。
+
+## 開発用依存まで含めた最新監査
+
+PR135/source11c8e07では開発用も対象にし、全体の2 Critical/5 Highを修正。現在0 Critical/0 High/21 Moderate/0 Low。本番実行用は0 Critical/0 High/11 Moderate/0 Low。元のprod限定値を全依存の合格と読まない。JSON・互換性試験はdev-dependency-security.mdとevidence/dev-dependencies。
