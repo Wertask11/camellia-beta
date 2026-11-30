@@ -10,6 +10,8 @@ export default async function notificationCron(req: Req, res: Res) {
   const secret = process.env.CRON_SECRET ?? '', header = req.headers.authorization;
   const expected = Buffer.from(`Bearer ${secret}`), given = Buffer.from(typeof header === 'string' ? header : '');
   if (secret.length < 16 || expected.length !== given.length || !timingSafeEqual(expected, given)) return res.status(401).json({ error: 'UNAUTHORIZED' });
+  // Preview can share Firebase with production. Never dispatch the global recipient list from it.
+  if (process.env.VERCEL_ENV === 'preview') return res.status(200).json({ skipped: 'preview_bulk_delivery_disabled' });
   const vapid = vapidConfig();
   if (!vapid || !adminConfigured()) return res.status(200).json({ skipped: 'not_configured' });
   const { db } = serverAdmin();
