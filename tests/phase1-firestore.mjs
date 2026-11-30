@@ -14,7 +14,7 @@ const {CircleService}=await server.ssrLoadModule('/lib/circle/service.ts');
 const {createSharedRateLimiter}=await server.ssrLoadModule('/lib/server/shared-limit.ts');
 const {GUIDELINES_VERSION}=await server.ssrLoadModule('/lib/circle/catalog.ts');
 const {safeTodayContext}=await server.ssrLoadModule('/lib/conversation/today-server.ts');
-const env=await initializeTestEnvironment({projectId,firestore:{rules:await readFile(new URL('./fixtures/schoolpark.firestore.rules',import.meta.url),'utf8'),host:'127.0.0.1',port:8085}});
+const env=await initializeTestEnvironment({projectId,firestore:{rules:await readFile(new URL('./fixtures/schoolpark.firestore.rules',import.meta.url),'utf8'),host:'127.0.0.1',port:8185}});
 const app=initializeApp({projectId},'circle-tests'), app2=initializeApp({projectId},'circle-other-instance');
 const db=getFirestore(app),db2=getFirestore(app2);const base='camellia_admin/release_phase1';
 const secret='unit-tests-only-no-production-secret-0123456789';const service=new CircleService(db,secret);

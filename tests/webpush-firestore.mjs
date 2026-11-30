@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'vite';
 import { initializeApp, deleteApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
-assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:8085', 'Local demo emulator only');
+assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:8185', 'Local demo emulator only');
 const app = initializeApp({ projectId: 'demo-camellia' }, 'webpush'), db = getFirestore(app);
 const server = await createServer({ configFile: false, root: process.cwd(), resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, hmr: false } });
 const root = 'camellia_admin/release_phase1', uid = 'webpush-local-owner';
