@@ -42,3 +42,7 @@ Stripe Dashboardでテスト/sandbox表示を確認 → Product catalogの対象
 ## 8. PostHog
 
 Project594848を開き、データを削除せず、候補操作のapplication/deployment/build_sha/release_versionと$insert_idを照合する。既存Insightsを保持し、正式版のJST条件を持つ新Insightsを用意する。新イベントや課金のHTTP acceptedだけを格納成功としない。報告はイベント名/時刻/版/件数だけ。
+
+### Preview通知の注意
+
+PR134以降、Vercel Previewの全体Cronは認証後もskipする。共通の受信者全員へ配信するテストに使わない。共通Firebaseであるため、購読/希望の検証は専用テストIDのみ使用する。一般配信の承認や実端末の受信を今回の合成試験で代替しない。

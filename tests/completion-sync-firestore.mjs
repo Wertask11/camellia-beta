@@ -9,7 +9,7 @@ import {
   initializeTestEnvironment,
   assertFails,
 } from '@firebase/rules-unit-testing';
-import { doc, getDoc, collection, getDocs } from 'firebase/firestore';
+import { doc, getDoc, getDocFromServer, collection, getDocs } from 'firebase/firestore';
 assert.equal(
   process.env.FIRESTORE_EMULATOR_HOST,
   '127.0.0.1:8185',
@@ -267,8 +267,28 @@ try {
     a.storage.getItem('camellia-prototype-v3').includes('PRIVATE OFFLINE'),
   );
   proxyEnabled = true;
+  // Opening the TCP proxy is not proof that the SDK's backoff channel has reconnected.
+  // Require a real server response through that same client before testing the explicit retry.
+  let reconnectTimer;
+  try {
+    const ready = await Promise.race([
+      (async () => {
+        const deadline = Date.now() + 45000;
+        for (;;) {
+          try { return await getDocFromServer(doc(a.db, `camellia_users/${uid}`)); }
+          catch (error) {
+            if (!['unavailable', 'deadline-exceeded'].includes(error.code) || Date.now() >= deadline) throw error;
+            await new Promise(resolve => setTimeout(resolve, 250));
+          }
+        }
+      })(),
+      new Promise((_, reject) => { reconnectTimer = setTimeout(() => reject(new Error('TEST_TRANSPORT_DID_NOT_RECOVER')), 45000); }),
+    ]);
+    assert.equal(ready.exists(), true, 'the test transport actually reached the server again');
+  } finally { clearTimeout(reconnectTimer); }
   await a.sync.flushSchoolParkSync();
   assert.equal(a.sync.getSyncStatus().phase, 'saved');
+  assert.equal(await a.sync.cloudContainsState(offline, uid), true, 'retry must really persist the previously offline record');
   const own = globalThis.__syncClients.a.user;
   globalThis.__syncClients.a.user = null;
   await assert.rejects(

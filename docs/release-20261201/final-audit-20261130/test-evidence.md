@@ -58,3 +58,11 @@ GitHub Actionsは#124〜#130の最初のhead（最終420080e）で全7本success
 ## 追加修正 `44084fae62ad40048038eae97e9d96a04c6e59aa`
 
 予約返却・個人識別保護を含むコードでlint/typecheck・73 unit・21 emulator suites・buildを全再実行。新規20 transactionチェックを含む。evidence/referral-reservationsに実行ログとsourceを保存。合成の成功を実決済/配信/着信には使用しない。通知入口PR132のActions run 46454638969はsuccess、固定Preview publication a594b232は候補593624aと同一tree。本人受入待ち。
+
+## 通知保護追加 `4a52abe924e2aab965dd2c884692cf8c342bce6e`
+
+lint/typecheck・74/74 unit・全21 emulator suites・build・6幅12ケースを再実行しPASS。evidence/notification-controlsにログと画面。最初の新所有者切替テストで実装不備を検出→JSON読取後照合を追加→同じテストで再PASS。実Push/認証の代替ではない。
+
+中間PR127〜129に残ったVercel failureも前段から12関数化し、後段へ履歴を保って伝播した。[stack-integration.md](stack-integration.md)にhead/tree/競合解消を記載。新headのCI/Vercelは再実行し、古い成功を流用しない。main/固定Preview/公開設定は未変更。
+
+新head2b62c6fのCI46461284281で通信復帰試験がFAIL。同期処理を緩和せず、試験用SDKのサーバー応答確認を入れ、再試行後のクラウド実保存まで検証する形に改善。対象試験は再PASS。[sync-recovery-test.md](sync-recovery-test.md)に失敗も追跡。新headは全CIを再実行する。

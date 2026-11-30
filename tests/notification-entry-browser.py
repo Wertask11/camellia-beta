@@ -14,7 +14,7 @@ with sync_playwright()as p:
     if not r.request.url.startswith(origin+'/'):return r.abort()
     if '/api/camellia/notification-settings' in r.request.url:
      calls.append(r.request.method);assert r.request.method=='GET'
-     return r.fulfill(json={'deliveryReady':False,'state':'approval_required','revision':0,'registered':False,'preferences':None})
+     return r.fulfill(json={'deliveryReady':False,'state':'approval_required','revision':4,'registered':False,'preferences':{'requested':False,'topics':[],'frequency':'monthly','updatedAt':'2026-11-30T00:00:00Z'}})
     return r.continue_()
    c.route('**/*',route);page.goto(origin);page.locator('.bottom-nav').wait_for()
    if signed:
@@ -25,11 +25,15 @@ with sync_playwright()as p:
    assert summary.evaluate("e=>e.closest('details').parentElement.closest('details').querySelector(':scope>summary').textContent")=='その他'
    if signed:
     expect(page.get_by_text('通知サービスの準備を確認しています。希望だけを保存できます。受信の許可は利用できるようになってから確認します。',exact=True)).to_be_visible();assert calls
+    expect(page.get_by_label('希望する通知頻度',exact=True)).to_have_value('monthly')
+    topic=page.get_by_label('場所・体験との出会い',exact=True);topic.check()
+    with page.expect_response(lambda response:'/api/camellia/notification-settings' in response.url):page.evaluate("window.dispatchEvent(new Event('focus'))")
+    expect(topic).to_be_checked()
    else:
     expect(page.get_by_role('button',name='Camellia IDで通知を設定する（無料）',exact=True)).to_be_visible();assert not calls
    assert page.evaluate('window.notificationPermissionRequests')==0
    assert not page.evaluate('document.documentElement.scrollWidth>innerWidth');assert not errors,errors
    page.screenshot(path=str(out/f'{width}-{"account" if signed else "free"}.png'),full_page=True)
-   results.append({'width':width,'mode':'synthetic account' if signed else 'Free','notificationUnderOther':'PASS','automaticPermissionRequests':0,'writes':0,'overflow':False,'pageErrors':errors});c.close()
+   results.append({'width':width,'mode':'synthetic account' if signed else 'Free','notificationUnderOther':'PASS','stoppedPreferencesRestored':signed,'editedTopicSurvivesFocus':signed,'automaticPermissionRequests':0,'writes':0,'overflow':False,'pageErrors':errors});c.close()
  b.close()
 (out/'results.json').write_text(json.dumps({'scope':'local Chromium + actual My; Auth/API fixtures; not real Push acceptance','results':results},ensure_ascii=False,indent=2)+'\n');print(json.dumps(results,ensure_ascii=False))

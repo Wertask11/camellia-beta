@@ -21,10 +21,12 @@ export async function pushStatus(): Promise<PushStatus> {
     const response = await fetch('/api/camellia/notification-settings', { headers, signal: AbortSignal.timeout(10000) });
     if (schoolParkAuth.currentUser?.uid !== owner) return { deliveryReady:false, state:'login_required' };
     const v = (await response.json()) as Record<string, unknown>;
+    if (schoolParkAuth.currentUser?.uid !== owner) return { deliveryReady:false, state:'login_required' };
     if (!response.ok) return { deliveryReady:false, state:response.status===401?'login_required':v.error==='PROFILE_REQUIRED'?'profile_required':'error' };
+    const saved = { registered:v.registered===true, revision:Number(v.revision??0), ...(validNotificationPreferences(v.preferences)?{preferences:v.preferences}:{}) };
     if (v.deliveryReady === true && typeof v.vapidPublicKey === 'string')
-      return { deliveryReady:true, state:'ready', vapidPublicKey:v.vapidPublicKey, registered:v.registered===true, revision:Number(v.revision??0),...(validNotificationPreferences(v.preferences)?{preferences:v.preferences}:{}) };
-    return { deliveryReady:false, state:v.state==='configuration_required'?'configuration_required':v.state==='approval_required'?'approval_required':'disabled' };
+      return { ...saved, deliveryReady:true, state:'ready', vapidPublicKey:v.vapidPublicKey };
+    return { ...saved, deliveryReady:false, state:v.state==='configuration_required'?'configuration_required':v.state==='approval_required'?'approval_required':'disabled' };
   } catch {
     return { deliveryReady: false, state: 'error' };
   }

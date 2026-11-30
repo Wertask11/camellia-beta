@@ -1,0 +1,24 @@
+{
+  "codeCommit": "4a52abe924e2aab965dd2c884692cf8c342bce6e",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "unitSuites": 74,
+  "unitPassed": 74,
+  "firestoreSuites": 21,
+  "firestoreExit": 0,
+  "build": "PASS",
+  "browserCases": 12,
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    430
+  ],
+  "browserScope": "Chromium actual My with synthetic Auth/API; no OS permission or settings writes",
+  "productionChanged": false,
+  "realAuth": false,
+  "realPush": false,
+  "realPostHog": false
+}

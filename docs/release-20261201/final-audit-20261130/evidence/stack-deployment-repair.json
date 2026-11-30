@@ -1,0 +1,97 @@
+{
+  "capturedUTC": "2026-11-30T16:22:09.640441+00:00",
+  "records": [
+    {
+      "pr": 127,
+      "branch": "fix/camellia-billing-safety-20261130",
+      "before": "0171f354c1c7d02a23e14d110b26590233e040f7",
+      "after": "1413fd0576ce9630fc44555f18521fb245c940c8",
+      "treeBefore": "c8cf02e9e7de049da749a4c4ab0efcd9cd29c17a",
+      "treeAfter": "3bc57f3f9503a208f3d3eddc3483bd42b38bb5bf",
+      "sameTree": false,
+      "nativeFunctions": 12,
+      "testsRemoved": false
+    },
+    {
+      "pr": 128,
+      "branch": "fix/camellia-referral-runtime-20261130",
+      "before": "815783162dd0969ae2bde8bac8945d60dfbd52b9",
+      "after": "bc1e28c90e6912060d907f5406300a7774141ccd",
+      "treeBefore": "0db19e22a7cd38f9ff3ec7497600d86118f4440c",
+      "treeAfter": "c4bbd92c29063b87066115ab2b217dfe2bc7cc2f",
+      "sameTree": false,
+      "nativeFunctions": 12,
+      "testsRemoved": false
+    },
+    {
+      "pr": 129,
+      "branch": "fix/camellia-sharing-place-20261130",
+      "before": "b2a493516994e8a0bfd0332872ed37fd16719895",
+      "after": "74aa296b5adfeb2f308d7d1f2aedcaaf2616189c",
+      "treeBefore": "711a8bc115ed39bfd54a64937282becc9151c9b7",
+      "treeAfter": "44f47587622f4247b4680576ca559261072f4c19",
+      "sameTree": false,
+      "nativeFunctions": 12,
+      "testsRemoved": false
+    },
+    {
+      "pr": 130,
+      "branch": "fix/camellia-final-acceptance-20261130",
+      "before": "79bf5b20d76c188ea5c033ad81d2c7f59f1411c6",
+      "after": "47248dc211c69e11eaf24ebad4b750275d30bac1",
+      "treeBefore": "0be7dd3cdac7de1fb2b3287ee7cc9f028a04e315",
+      "treeAfter": "0be7dd3cdac7de1fb2b3287ee7cc9f028a04e315",
+      "sameTree": true,
+      "nativeFunctions": 12,
+      "testsRemoved": false
+    },
+    {
+      "pr": 131,
+      "branch": "fix/camellia-referral-observation-20261130",
+      "before": "1f50817ca154efb608acc7bc1b2d802949a5353c",
+      "after": "a80d355db5ea5742842584d5fc76362c8c964b93",
+      "treeBefore": "73946800eb77b5830b66b9faea5239987f2183e0",
+      "treeAfter": "73946800eb77b5830b66b9faea5239987f2183e0",
+      "sameTree": true,
+      "nativeFunctions": 12,
+      "testsRemoved": false
+    },
+    {
+      "pr": 132,
+      "branch": "fix/camellia-notification-entry-20261130",
+      "before": "593624abde9265c6adc79f9d0dd0e539710231dc",
+      "after": "e5daee816e25cfff093acc4ec74c130b96d5bbd9",
+      "treeBefore": "41068f08d71ca97ea790515e2c88e70f85617e93",
+      "treeAfter": "41068f08d71ca97ea790515e2c88e70f85617e93",
+      "sameTree": true,
+      "nativeFunctions": 12,
+      "testsRemoved": false
+    },
+    {
+      "pr": 133,
+      "branch": "fix/camellia-referral-reservations-20261130",
+      "before": "bbfa37a8acb08c3da5b3239af81c3ac5e47e5edb",
+      "after": "171be9039c63fd075180d661d0778519066e9df4",
+      "treeBefore": "f5485e3d13a1ae845abc4412ba1e5fa90778c222",
+      "treeAfter": "f5485e3d13a1ae845abc4412ba1e5fa90778c222",
+      "sameTree": true,
+      "nativeFunctions": 12,
+      "testsRemoved": false
+    },
+    {
+      "pr": 134,
+      "branch": "fix/camellia-notification-controls-20261130",
+      "before": "4a982f8bdfc836621b8610ef433155278adae4a3",
+      "after": "61f39305661721f10ac5849f7a1671f90d7f2387",
+      "treeBefore": "88f09fc33083f283233ff266de73f81e7706c0f9",
+      "treeAfter": "88f09fc33083f283233ff266de73f81e7706c0f9",
+      "sameTree": true,
+      "nativeFunctions": 12,
+      "testsRemoved": false
+    }
+  ],
+  "forcePush": false,
+  "mainChanged": false,
+  "featureFlagsChanged": false,
+  "fixedPreviewChanged": false
+}

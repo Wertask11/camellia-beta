@@ -1,0 +1,32 @@
+⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection.
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-camellia", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node tests/completion-sync-firestore.mjs
+4:30:41 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+SchoolPark管理画面への同期に失敗しました: SYNC_CONFLICT
+[2026-11-30T16:30:43.731Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x76678584 error. Code: 14 Message: 14 UNAVAILABLE: Connection dropped
+[2026-11-30T16:30:43.744Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x7667858d error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T16:30:43.744Z). Resolution note:
+[2026-11-30T16:30:45.172Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x76678590 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T16:30:44.735Z). Resolution note:
+SchoolPark管理画面への同期に失敗しました: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T16:30:48.891Z). Resolution note:
+[2026-11-30T16:30:52.512Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Listen' stream 0x76678594 error. Code: 14 Message: 14 UNAVAILABLE: No connection established. Last error: Failed to connect (2026-11-30T16:30:48.891Z). Resolution note:
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[FirebaseError: Failed to get document from server. (However, this document does exist in the local cache. Run again without setting source to "server" to retrieve the cached document.)] {
+  code: 'unavailable',
+  customData: undefined,
+  toString: [Function (anonymous)]
+}
+
+Node.js v24.19.0
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "node tests/completion-sync-firestore.mjs" exited with code 1

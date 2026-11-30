@@ -77,6 +77,7 @@ export function NotificationPreferences({
               type="checkbox"
               checked={topics.includes(id as keyof typeof NOTIFICATION_TOPICS)}
               onChange={(e) => {
+                dirty.current=true;
                 setTopics((t) =>
                   e.target.checked
                     ? [...t, id as keyof typeof NOTIFICATION_TOPICS]
