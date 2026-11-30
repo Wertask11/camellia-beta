@@ -11,5 +11,11 @@
       "path": "/api/camellia/billing-analytics",
       "schedule": "15 3 * * *"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/camellia/billing-analytics",
+      "destination": "/api/camellia/membership?camelliaRoute=billing-analytics"
+    }
   ]
 }
