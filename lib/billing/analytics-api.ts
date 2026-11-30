@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { adminConfigured, serverAdmin } from '../../lib/server/admin.js';
-import { billingAnalyticsPreferencePath, dispatchBillingAnalytics } from '../../lib/billing/analytics.js';
+import { adminConfigured, serverAdmin } from '../server/admin.js';
+import { billingAnalyticsPreferencePath, dispatchBillingAnalytics } from './analytics.js';
 type Req={method?:string;headers:Record<string,string|string[]|undefined>;body?:unknown};
 type Res={setHeader:(k:string,v:string)=>void;status:(n:number)=>{json:(v:unknown)=>void}};
 export default async function billingAnalytics(req:Req,res:Res){
