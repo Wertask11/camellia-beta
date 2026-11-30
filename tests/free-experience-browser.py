@@ -6,7 +6,7 @@ out=Path(os.environ.get('CAMELLIA_BROWSER_OUTPUT','/workspace/outputs/camellia-f
 origin='http://127.0.0.1:4173';key='camellia-free-device-v1'
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
- for width in [375,390,412,768,1280]:
+ for width in json.loads(os.environ.get('CAMELLIA_BROWSER_WIDTHS','[375,390,412,768,1280]')):
   c=b.new_context(viewport={'width':width,'height':900},timezone_id='Asia/Tokyo');c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort());page=c.new_page();page.set_default_timeout(20000);errors=[];requests=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:requests.append(r) if r.method=='POST' and r.url.endswith('/api/camellia/free-chat') else None)
   page.goto(origin);page.locator('.today').wait_for();assert not page.get_by_role('button',name='LINEで続ける',exact=True).count()
   page.evaluate("localStorage.setItem('camellia-prototype-v3','PRIVATE_ACCOUNT_ORIGINAL');localStorage.setItem('camellia-cache-owner','private-account-owner')")
