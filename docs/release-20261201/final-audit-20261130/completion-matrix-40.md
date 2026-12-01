@@ -54,3 +54,5 @@
 最新の通知保護PR134の追加検証は74 unit/21 emulator suites/build/12 browserケースPASS。元の40項目と37機能の実環境未受入は変更しない。[追加通知](notification-controls-acceptance.md)と[追加指摘](new-findings-20261130.md)を参照。
 
 PR135の依存修正は[dev-dependency-security.md](dev-dependency-security.md)。新依存でfresh npm ci/74 unit/21 emulator/build/30 browserケースを再実行。元の40項目・37機能の実受入不足をこの合格で埋めない。
+
+Plus条件readerの追加差分は[plus-runtime-policy.md](plus-runtime-policy.md)。source249da0cで75 unit/22 emulator suites/8 browserケース/build PASS。業務条件やStripeへの接続を完了したことにはしない。

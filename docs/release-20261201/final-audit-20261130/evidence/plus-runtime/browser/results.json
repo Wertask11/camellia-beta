@@ -1,0 +1,85 @@
+{
+  "scope": "local Chromium + actual components/client; synthetic Auth/provider; not real Plus/payment/OS keyboard",
+  "results": [
+    {
+      "width": 320,
+      "planErrorCopy": "PASS",
+      "dailyErrorDoesNotClaimFree30": "PASS",
+      "retryKeepsStyleAndOneUserMessage": "PASS",
+      "styleSwitchDoesNotAutoRetry": "PASS",
+      "overflow": false,
+      "shortViewport": "synthetic only",
+      "pageErrors": []
+    },
+    {
+      "width": 360,
+      "planErrorCopy": "PASS",
+      "dailyErrorDoesNotClaimFree30": "PASS",
+      "retryKeepsStyleAndOneUserMessage": "PASS",
+      "styleSwitchDoesNotAutoRetry": "PASS",
+      "overflow": false,
+      "shortViewport": "synthetic only",
+      "pageErrors": []
+    },
+    {
+      "width": 375,
+      "planErrorCopy": "PASS",
+      "dailyErrorDoesNotClaimFree30": "PASS",
+      "retryKeepsStyleAndOneUserMessage": "PASS",
+      "styleSwitchDoesNotAutoRetry": "PASS",
+      "overflow": false,
+      "shortViewport": "synthetic only",
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "planErrorCopy": "PASS",
+      "dailyErrorDoesNotClaimFree30": "PASS",
+      "retryKeepsStyleAndOneUserMessage": "PASS",
+      "styleSwitchDoesNotAutoRetry": "PASS",
+      "overflow": false,
+      "shortViewport": "synthetic only",
+      "pageErrors": []
+    },
+    {
+      "width": 412,
+      "planErrorCopy": "PASS",
+      "dailyErrorDoesNotClaimFree30": "PASS",
+      "retryKeepsStyleAndOneUserMessage": "PASS",
+      "styleSwitchDoesNotAutoRetry": "PASS",
+      "overflow": false,
+      "shortViewport": "synthetic only",
+      "pageErrors": []
+    },
+    {
+      "width": 430,
+      "planErrorCopy": "PASS",
+      "dailyErrorDoesNotClaimFree30": "PASS",
+      "retryKeepsStyleAndOneUserMessage": "PASS",
+      "styleSwitchDoesNotAutoRetry": "PASS",
+      "overflow": false,
+      "shortViewport": "synthetic only",
+      "pageErrors": []
+    },
+    {
+      "width": 768,
+      "planErrorCopy": "PASS",
+      "dailyErrorDoesNotClaimFree30": "PASS",
+      "retryKeepsStyleAndOneUserMessage": "PASS",
+      "styleSwitchDoesNotAutoRetry": "PASS",
+      "overflow": false,
+      "shortViewport": "synthetic only",
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "planErrorCopy": "PASS",
+      "dailyErrorDoesNotClaimFree30": "PASS",
+      "retryKeepsStyleAndOneUserMessage": "PASS",
+      "styleSwitchDoesNotAutoRetry": "PASS",
+      "overflow": false,
+      "shortViewport": "synthetic only",
+      "pageErrors": []
+    }
+  ]
+}

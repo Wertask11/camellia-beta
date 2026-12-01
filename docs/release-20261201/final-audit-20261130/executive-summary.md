@@ -45,3 +45,5 @@ main/Productionは930c0d8を維持。最新mainから作業し、依存・デー
 統合順も修復：中間PR127〜129を12関数化し、後段PR130〜134へ依存を伝播。後段の各treeは元headと完全一致。全更新headでCI/Vercelを再確認する。詳細は[stack-integration.md](stack-integration.md)。
 
 追加の最終依存修正はPR135、source11c8e07。fresh npm ci/lint/typecheck/74 unit/21 emulator/buildと、6幅のFree・会話・通知・compiled Worker計30ケースを再実行しPASS。全依存のCritical/Highも0へ修正、Moderateは全体21・本番用11が残る。詳細は[dev-dependency-security.md](dev-dependency-security.md)。正式公開/実通知/決済の判定は変えない。
+
+12/1追加：R-05のruntime側をsource249da0cで実装し、承認済み新契約のquota/context・旧権利・Free30をローカルで回帰。75 unit/22 emulator/build/8 browserケースPASS。Checkout/署名Webhookへsnapshotを作成・固定する側は続けて実装する。全体NO-GOと本番未反映は維持。

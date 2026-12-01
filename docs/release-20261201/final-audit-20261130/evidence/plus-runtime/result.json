@@ -1,0 +1,26 @@
+{
+  "source": "249da0cb73f6ebb0ee2442312d29da5af6892177",
+  "dateJST": "2026-12-01",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "unitSuites": 75,
+  "firestoreSuites": 22,
+  "newLocalTransactionAssertions": 109,
+  "build": "PASS",
+  "browserCases": 8,
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    430,
+    768,
+    1280
+  ],
+  "scope": "local; real emulator transaction and actual UI/client; synthetic identities/billing/provider",
+  "realPayment": false,
+  "realProvider": false,
+  "productionChanged": false,
+  "snapshotIssuance": "not yet connected; following change"
+}
