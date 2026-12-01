@@ -287,6 +287,14 @@ A	docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-m
 A	docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-place.png
 A	docs/release-20261201/final-audit-20261130/evidence/production-relay/430/results.json
 A	docs/release-20261201/final-audit-20261130/evidence/production-relay/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/purchase-mode/build.log
+A	docs/release-20261201/final-audit-20261130/evidence/purchase-mode/lint.log
+A	docs/release-20261201/final-audit-20261130/evidence/purchase-mode/place-pr138-checks.json
+A	docs/release-20261201/final-audit-20261130/evidence/purchase-mode/production-public-read.json
+A	docs/release-20261201/final-audit-20261130/evidence/purchase-mode/result.json
+A	docs/release-20261201/final-audit-20261130/evidence/purchase-mode/target.log
+A	docs/release-20261201/final-audit-20261130/evidence/purchase-mode/typecheck.log
+A	docs/release-20261201/final-audit-20261130/evidence/purchase-mode/unit.log
 A	docs/release-20261201/final-audit-20261130/evidence/referral-reservations/build.log
 A	docs/release-20261201/final-audit-20261130/evidence/referral-reservations/ci.json
 A	docs/release-20261201/final-audit-20261130/evidence/referral-reservations/firestore.log
@@ -327,6 +335,7 @@ A	docs/release-20261201/final-audit-20261130/place-verification.md
 A	docs/release-20261201/final-audit-20261130/plus-contract-binding.md
 A	docs/release-20261201/final-audit-20261130/plus-runtime-policy.md
 A	docs/release-20261201/final-audit-20261130/posthog-verification.md
+A	docs/release-20261201/final-audit-20261130/preview-purchase-mode.md
 A	docs/release-20261201/final-audit-20261130/production-verification.md
 A	docs/release-20261201/final-audit-20261130/proposed-settings.md
 A	docs/release-20261201/final-audit-20261130/referral-reservation-acceptance.md
@@ -344,6 +353,7 @@ M	lib/analytics/posthog.ts
 A	lib/billing/analytics-api.ts
 A	lib/billing/analytics.ts
 M	lib/billing/client.ts
+A	lib/billing/configuration.ts
 A	lib/billing/confirmation.ts
 A	lib/billing/conversation-contract.ts
 A	lib/billing/scope.ts
@@ -401,6 +411,7 @@ M	scripts/referral-config.mjs
 A	scripts/referral-reservations.mjs
 M	scripts/retention-policy.mjs
 M	tests/analytics-privacy.mjs
+A	tests/billing-mode-approval-firestore.mjs
 M	tests/chat-availability-cases.mjs
 M	tests/check-first-firestore.mjs
 M	tests/commerce-cases.mjs

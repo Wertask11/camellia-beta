@@ -23,3 +23,6 @@ v3/v4の大規模一括書換えはしない。長会話だけconversation-chunk
 ## 新規Plus条件のrollback floor（2026-12-01）
 
 新規policy付き有料契約を1件でも発行した後は、少なくともPR136のreader・JST quota・context制限を保持したrollbackが必要。PR135以前のreaderへ戻すと新しいsnapshotを無視して無制限の旧Plusと扱い得る。writerを止めても、読み取り/既存Webhook/Portalと不変snapshotは残す。先に新規受付を止め、mode別の契約/receipt/元のStripe sessionを突合する。snapshotを消して旧プラン扱いへ戻すことは禁止。archive chunkのreader floorは従来どおり別に維持する。実環境rollback受入はまだ未実施。
+
+
+mode別承認を使った後は、billingConfiguration readerを保持した互換rollbackが必要。旧billing docを消さず、test/live設定は明示操作のみで追加する。新規受付を止めても支払済み台帳は削除しない。Productionのlive権利参照と誤sandbox Portal拒否も残す。詳しくはbilling-mode-approval.md。実環境rollbackは未受入。

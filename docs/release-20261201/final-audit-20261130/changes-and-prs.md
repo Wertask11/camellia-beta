@@ -44,3 +44,6 @@
 
 
 2026-12-01：PR138はCI/Vercel SUCCESS。後続fix/camellia-preview-purchase-mode-20261201（source 39101d8c66514145154fc94e3af604cfb4e7fb20）で新規決済のhosted mode一致を追加。固定Previewの配信/本人受入・本番は別判定。
+
+
+2026-12-01：PR139はCI/Vercel SUCCESS。続くfix/camellia-billing-mode-approval-20261201（source 75cbd7be51b0d1180988c21bec4c42bfcd4b223f）で承認設定をmode別化し、本番の既得権/Portal参照を保護。77 unit/25 emulator/build/8幅UIをローカル検証。新headのCIと固定Preview発行は別確認。
