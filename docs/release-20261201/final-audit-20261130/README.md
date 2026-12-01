@@ -1,3 +1,5 @@
+> **2026-12-01最新**：[release-checkpoint-20261201.md](release-checkpoint-20261201.md)。source 75cbd7b / 固定Preview 43d6cb3 Ready / main 930c0d8 未変更。77 unit・25 emulator・build成功。正式リリースNO-GO。以下の初版/追記のSHAと実受入範囲は区別する。
+
 # Camellia 2026-11-30 最終監査
 
 [総合報告](executive-summary.md)から参照。判定はNO-GO。37機能、40採用項目、75旧指摘を省略せず追跡。

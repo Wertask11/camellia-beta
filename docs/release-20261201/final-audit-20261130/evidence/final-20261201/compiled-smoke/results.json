@@ -1,0 +1,65 @@
+{
+  "scope": "actual compiled Worker/React bootstrap; Check persists locally; My notification entry; external network blocked; not live Auth/API/OS delivery",
+  "results": [
+    {
+      "width": 320,
+      "root": 200,
+      "checkLocalSave": "PASS",
+      "notificationUnderOther": "PASS",
+      "overflow": false,
+      "pageErrors": [],
+      "serverPosts": 0,
+      "externalNetwork": "blocked"
+    },
+    {
+      "width": 360,
+      "root": 200,
+      "checkLocalSave": "PASS",
+      "notificationUnderOther": "PASS",
+      "overflow": false,
+      "pageErrors": [],
+      "serverPosts": 0,
+      "externalNetwork": "blocked"
+    },
+    {
+      "width": 375,
+      "root": 200,
+      "checkLocalSave": "PASS",
+      "notificationUnderOther": "PASS",
+      "overflow": false,
+      "pageErrors": [],
+      "serverPosts": 0,
+      "externalNetwork": "blocked"
+    },
+    {
+      "width": 390,
+      "root": 200,
+      "checkLocalSave": "PASS",
+      "notificationUnderOther": "PASS",
+      "overflow": false,
+      "pageErrors": [],
+      "serverPosts": 0,
+      "externalNetwork": "blocked"
+    },
+    {
+      "width": 412,
+      "root": 200,
+      "checkLocalSave": "PASS",
+      "notificationUnderOther": "PASS",
+      "overflow": false,
+      "pageErrors": [],
+      "serverPosts": 0,
+      "externalNetwork": "blocked"
+    },
+    {
+      "width": 430,
+      "root": 200,
+      "checkLocalSave": "PASS",
+      "notificationUnderOther": "PASS",
+      "overflow": false,
+      "pageErrors": [],
+      "serverPosts": 0,
+      "externalNetwork": "blocked"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "applicationSource": "75cbd7be51b0d1180988c21bec4c42bfcd4b223f",
+  "validatedCandidateHead": "c1ea6898d53b4b5f378321021d77943a50d5bfbf",
+  "previousFixedPreview": "c32465be9abb64ba7c51ea1e1bf93bcffaa345b5",
+  "publication": "43d6cb36446a0114f9ed9f49f11a31a86ab9e37b",
+  "localRef": "refs/heads/preview/camellia-mode-approval-20261201",
+  "treeMatchesApplicationSource": true,
+  "previousHistoryPreserved": true,
+  "pushed": true,
+  "codeValidation": {
+    "headRefOid": "c1ea6898d53b4b5f378321021d77943a50d5bfbf",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T01:13:27Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46550951144/job/142313868095",
+        "name": "quality",
+        "startedAt": "2026-12-01T01:08:43Z",
+        "status": "COMPLETED",
+        "workflowName": "Release quality"
+      },
+      {
+        "__typename": "StatusContext",
+        "context": "Vercel",
+        "startedAt": "2026-12-01T01:09:59Z",
+        "state": "SUCCESS",
+        "targetUrl": "https://vercel.com/school-park/camellia-beta/37rAn89XC2JsYvTBxr8shJq8smzB"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T01:10:00Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://vercel.com/github",
+        "name": "Vercel Preview Comments",
+        "startedAt": "2026-12-01T01:10:00Z",
+        "status": "COMPLETED",
+        "workflowName": ""
+      }
+    ],
+    "url": "https://github.com/Wertask11/camellia-beta/pull/140"
+  }
+}
