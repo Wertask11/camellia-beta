@@ -1,17 +1,30 @@
-/** Operator-only. Validation and dry-run never mutate Firebase. New intake remains OFF after approval. */
+/** Operator-only; never executed by builds. Validation is local; writes require an explicit Stripe mode. */
 import { readFileSync } from 'node:fs';
 import { createServer } from 'vite';
-const args = process.argv.slice(2),
-  [operation, file] = args;
-const usage =
-  'Usage: node scripts/billing-config.mjs --validate <approved.json> | --approve <approved.json> | --show | --stop | --enable';
+const raw = process.argv.slice(2),
+  index = raw.indexOf('--mode');
+let mode;
+if (index >= 0) {
+  if (
+    index !== raw.length - 2 ||
+    !['test', 'live', 'legacy'].includes(raw[index + 1])
+  )
+    throw new Error('INVALID_BILLING_MODE');
+  mode = raw[index + 1];
+  raw.splice(index, 2);
+}
+const [operation, file] = raw,
+  usage =
+    'Usage: node scripts/billing-config.mjs --validate <approved.json> | --approve <approved.json> --mode test|live | --show --mode test|live|legacy | --stop --mode test|live | --enable --mode test|live';
 if (
   !['--validate', '--approve', '--show', '--stop', '--enable'].includes(
     operation,
   ) ||
   (['--validate', '--approve'].includes(operation)
-    ? args.length !== 2
-    : args.length !== 1)
+    ? raw.length !== 2
+    : raw.length !== 1) ||
+  (operation !== '--validate' &&
+    (!mode || (mode === 'legacy' && operation !== '--show')))
 )
   throw new Error(usage);
 const loader = await createServer({
@@ -26,6 +39,8 @@ try {
   const { approvedConversationOffer } = await loader.ssrLoadModule(
     '/lib/billing/conversation-contract.ts',
   );
+  const { billingConfigurationPath, readBillingConfiguration } =
+    await loader.ssrLoadModule('/lib/billing/configuration.ts');
   const { stripeConfig, stripeLive, billingApproved } =
     await loader.ssrLoadModule('/lib/billing/stripe.ts');
   let proposed;
@@ -42,6 +57,7 @@ try {
       'approvedBy',
       'approvedAt',
       'conversationPolicy',
+      'livemode',
     ];
     if (
       !proposed ||
@@ -58,16 +74,23 @@ try {
       !proposed.approvedBy.trim() ||
       !Number.isFinite(Date.parse(proposed.approvedAt)) ||
       Date.parse(proposed.approvedAt) > Date.now() ||
-      !approvedConversationPolicy(proposed.conversationPolicy)
+      !approvedConversationPolicy(proposed.conversationPolicy) ||
+      (proposed.livemode !== undefined &&
+        (typeof proposed.livemode !== 'boolean' ||
+          (mode &&
+            mode !== 'legacy' &&
+            proposed.livemode !== (mode === 'live'))))
     )
       throw new Error('INVALID_APPROVED_BILLING_POLICY');
-    proposed = { ...proposed, enabled: false };
-    if (operation === '--validate') {
+    proposed = {
+      ...proposed,
+      enabled: false,
+      ...(mode && mode !== 'legacy' ? { livemode: mode === 'live' } : {}),
+    };
+    if (operation === '--validate')
       console.log(
         'VALID: approved conditions. No Firebase connection or write; approval keeps new intake OFF.',
       );
-      process.exitCode = 0;
-    }
   }
   if (operation !== '--validate') {
     const { cert, initializeApp } = await import('firebase-admin/app'),
@@ -77,34 +100,46 @@ try {
     );
     if (account?.project_id !== 'emusch-2a111')
       throw new Error('Expected Camellia project');
-    const db = getFirestore(initializeApp({ credential: cert(account) })),
-      ref = db.doc('camellia_admin/release_phase1/config/billing');
+    const live = mode === 'legacy' ? undefined : mode === 'live',
+      db = getFirestore(initializeApp({ credential: cert(account) })),
+      ref = db.doc(billingConfigurationPath(live));
     if (operation === '--show')
-      console.log((await ref.get()).data() ?? 'not configured');
+      console.log({
+        requestedMode: mode,
+        configuration: (await readBillingConfiguration(db, live)) ?? null,
+      });
     if (operation === '--stop') {
-      await ref.set(
-        { enabled: false, stoppedAt: new Date().toISOString() },
-        { merge: true },
-      );
+      // Additive migration only: freezing an inherited approved config keeps existing webhooks working.
+      await db.runTransaction(async (tx) => {
+        const existing = await readBillingConfiguration(db, live, tx);
+        tx.set(ref, {
+          ...existing,
+          livemode: live,
+          enabled: false,
+          stoppedAt: new Date().toISOString(),
+        });
+      });
       console.log(
-        'New purchases stopped. Existing signed webhooks, paid rights and customer management remain available.',
+        mode,
+        'new purchases stopped. Existing signed webhooks, paid rights and management remain available. Legacy/other mode untouched.',
       );
     }
     if (operation === '--approve') {
       await ref.set(proposed);
       console.log(
-        'Approved conditions saved with intake OFF. Enable only after Preview acceptance and operator approval.',
+        mode,
+        'approved conditions saved with intake OFF. Legacy/other mode untouched.',
       );
     }
     if (operation === '--enable') {
       const config = stripeConfig(process.env, true);
-      if (!config) throw new Error('STRIPE_CONFIGURATION_REQUIRED');
+      if (!config || stripeLive(config) !== live)
+        throw new Error('MATCHING_STRIPE_MODE_CONFIGURATION_REQUIRED');
       await db.runTransaction(async (tx) => {
-        const [billing, ai] = await Promise.all([
-          tx.get(ref),
+        const [v, ai] = await Promise.all([
+          readBillingConfiguration(db, live, tx),
           tx.get(db.doc('camellia_admin/release_phase1/config/ai_observation')),
         ]);
-        const v = billing.data();
         if (
           !billingApproved(
             { ...v, enabled: true },
@@ -118,10 +153,11 @@ try {
           )
         )
           throw new Error('APPROVED_POLICY_AND_CURRENT_PRICING_REQUIRED');
-        tx.update(ref, { enabled: true });
+        tx.set(ref, { ...v, livemode: live, enabled: true });
       });
       console.log(
-        'Operator enabled new intake. Runtime environment flag is also required.',
+        mode,
+        'operator enabled new intake. Runtime environment flag and hosted mode match are also required.',
       );
     }
     await db.terminate();

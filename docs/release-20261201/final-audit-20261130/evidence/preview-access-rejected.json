@@ -1,0 +1,12 @@
+{
+  "dateJST": "2026-12-01",
+  "target": "camellia-beta-git-codex-camellia-alpha-relea-161533-school-park.vercel.app",
+  "curlExit": 56,
+  "observed": "CONNECT tunnel failed, response 403",
+  "requestChangesErrorCode": "INVALID_ARGUMENT",
+  "requestChangesMessage": "The published configuration does not allow this network access.",
+  "pendingApproval": false,
+  "policyBypassAttempted": false,
+  "realUserLoginAttempted": false,
+  "consequence": "Fixed Preview user acceptance remains unverified; local browsers and GitHub/Vercel status are separate."
+}

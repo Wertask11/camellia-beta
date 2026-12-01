@@ -21,3 +21,12 @@
 ## BIL-15（P1）：Previewがliveキーで新規購入を開始できる経路
 
 元75項目と別の追加8件目。実際の誤課金/設定漏洩は未確認。Preview/test・Production/liveのmode一致を新規受付に追加し、単体のmode行列と77 suitesを実行。既存Webhook/Portal/権利を止めない。preview-purchase-mode.mdと新headのCIを参照。
+
+
+## BIL-16（P1）：test/liveの購入承認設定が共通
+
+追加9件目。台帳分離後もconfig/billingがPrice1件しか持てず、Previewのテスト設定と本番設定が衝突し得る。mode別reader/CLIを追加し、旧承認はread-only fallback。通常ユーザーの設定操作を拒否、同時distinct Priceと片側停止/両Webhookをemulatorで検証。実設定は未変更。
+
+## BIL-17（P1）：Productionのtestキーで本番権利が隠れ、誤ったPortalを開ける
+
+追加10件目。確認済みlive権利/contextを読み続け、Productionではsandbox管理へ誘導しない。test表示も画面へ明示。実際の誤課金・解約や権利消失が起きたとは確認していない。billing-mode-approval.mdの21追加assertionsと新head CIを参照。

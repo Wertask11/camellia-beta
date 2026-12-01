@@ -1,0 +1,77 @@
+{
+  "scope": "local Chromium + actual component/client, synthetic Auth/Stripe response; not real Stripe test-mode or OS acceptance",
+  "results": [
+    {
+      "width": 320,
+      "explicitConsent": "PASS",
+      "frozenConfirmation": "PASS",
+      "staleQuoteRecovery": "PASS",
+      "noPaymentOnViewOrEscape": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 360,
+      "explicitConsent": "PASS",
+      "frozenConfirmation": "PASS",
+      "staleQuoteRecovery": "PASS",
+      "noPaymentOnViewOrEscape": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 375,
+      "explicitConsent": "PASS",
+      "frozenConfirmation": "PASS",
+      "staleQuoteRecovery": "PASS",
+      "noPaymentOnViewOrEscape": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "explicitConsent": "PASS",
+      "frozenConfirmation": "PASS",
+      "staleQuoteRecovery": "PASS",
+      "noPaymentOnViewOrEscape": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 412,
+      "explicitConsent": "PASS",
+      "frozenConfirmation": "PASS",
+      "staleQuoteRecovery": "PASS",
+      "noPaymentOnViewOrEscape": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 430,
+      "explicitConsent": "PASS",
+      "frozenConfirmation": "PASS",
+      "staleQuoteRecovery": "PASS",
+      "noPaymentOnViewOrEscape": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 768,
+      "explicitConsent": "PASS",
+      "frozenConfirmation": "PASS",
+      "staleQuoteRecovery": "PASS",
+      "noPaymentOnViewOrEscape": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "explicitConsent": "PASS",
+      "frozenConfirmation": "PASS",
+      "staleQuoteRecovery": "PASS",
+      "noPaymentOnViewOrEscape": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    }
+  ]
+}

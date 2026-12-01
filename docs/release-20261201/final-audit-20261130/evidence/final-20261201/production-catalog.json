@@ -1,0 +1,16 @@
+{
+  "capturedUTC": "2026-12-01T01:16:21.517634+00:00",
+  "scope": "current Production public catalog HTTP only; no login, publication or operator config changes",
+  "pages": 2,
+  "complete": true,
+  "publishedCountRead": 21,
+  "independentIntroductions": 21,
+  "partners": 0,
+  "withImages": 0,
+  "structuredFactsPresent": {
+    "budget": 0,
+    "durationMinutes": 0,
+    "weeklyHours": 0,
+    "bookingUrl": 0
+  }
+}

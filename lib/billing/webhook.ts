@@ -1,3 +1,4 @@
+import {readBillingConfiguration} from './configuration.js';
 import { contractPath, validConversationContract } from './conversation-contract.js';
 import {validConversationContractId} from '../membership/conversation-policy.js';
 import {analyticsEventDeployment} from '../analytics/deployment.js';
@@ -6,7 +7,6 @@ import { billingCollection, billingAdminPath } from './scope.js';
 import { createHash, randomUUID } from 'node:crypto';
 import type { Firestore } from 'firebase-admin/firestore';
 import type { Auth } from 'firebase-admin/auth';
-import { SERVER_ROOT } from '../server/admin.js';
 import { PLUS_PRICE_YEN } from '../membership/model.js';
 export type BillingEvent = {
   id: string;
@@ -172,7 +172,7 @@ export function createBillingWebhook(options: {
       const result = await db.runTransaction(async (tx) => {
         const [cfg, oldEvent, invoice, subscription, legacy, currentBinding, analyticsPreference, profile, contractSnapshot] =
             await Promise.all([
-              tx.get(db.doc(`${SERVER_ROOT}/config/billing`)),
+              readBillingConfiguration(db,event.livemode,tx),
               tx.get(eventRef),
               tx.get(invoiceRef),
               tx.get(subRef),
@@ -182,7 +182,7 @@ export function createBillingWebhook(options: {
               tx.get(db.doc(`camellia_users/${binding.uid}`)),
               contractRef?tx.get(contractRef):undefined,
             ]),
-          config = cfg.data(),
+          config = cfg,
           receipt = invoice.data(),
           sub = subscription.data();
         if (
@@ -193,7 +193,7 @@ export function createBillingWebhook(options: {
           config.interval !== 'month' ||
           typeof config.approvedBy !== 'string' ||
           !config.approvedBy ||
-          !Number.isFinite(Date.parse(config.approvedAt)) ||
+          typeof config.approvedAt!=='string' || !Number.isFinite(Date.parse(config.approvedAt)) ||
           typeof config.monthlyPriceId !== 'string' ||
           config.monthlyPriceId !== event.priceId
         )

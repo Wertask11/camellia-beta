@@ -1,3 +1,4 @@
+import {readBillingConfiguration} from './configuration.js';
 import { approvedConversationOffer, contractPath, validConversationContract, validOfferDigest } from './conversation-contract.js';
 import { randomUUID } from 'node:crypto';
 import { billingAdminPath } from './scope.js';
@@ -39,7 +40,7 @@ export function stripeConfig(env: Env = process.env, allowPaused = false): Strip
 /** Existing payment management needs neither a working webhook secret nor an approved new-purchase price. */
 export function stripeManagementConfig(env:Env=process.env):StripeConfig|undefined{
  const secretKey=env.STRIPE_SECRET_KEY??'';
- if(!/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/.test(secretKey))return;
+ if(!/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/.test(secretKey)||env.VERCEL_ENV==='production'&&!/^(sk|rk)_live_/.test(secretKey))return;
  try{const url=new URL(env.CAMELLIA_APP_URL??'');if(url.protocol!=='https:'&&url.hostname!=='localhost')return;
  return {secretKey,appUrl:url.origin,webhookSecret:env.STRIPE_WEBHOOK_SECRET??'',priceId:env.STRIPE_PLUS_PRICE_ID??'',checkoutEnabled:false};}catch{return;}
 }
@@ -297,9 +298,9 @@ function hasPaidPeriod(invoices: Obj, priceId: string, now: number) {
  * gets ALREADY_PLUS, and an unfinished Checkout page is reused instead of creating another.
  */
 export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'getUser'>; offerDigest?:string }, uid: string, config: StripeConfig, fetcher: typeof fetch = fetch, now = Date.now()) {
-  const [billingCfg,observation]=await Promise.all([deps.db.doc(`${SERVER_ROOT}/config/billing`).get(),deps.db.doc(`${SERVER_ROOT}/config/ai_observation`).get()]);
-  if(!billingApproved(billingCfg.data(),config))throw new CheckoutError(503,'BILLING_NOT_READY');
-  const approved=approvedConversationOffer(billingCfg.data(),config.priceId,stripeLive(config),observation.data(),now);
+  const [billingCfg,observation]=await Promise.all([readBillingConfiguration(deps.db,stripeLive(config)),deps.db.doc(`${SERVER_ROOT}/config/ai_observation`).get()]);
+  if(!billingApproved(billingCfg,config))throw new CheckoutError(503,'BILLING_NOT_READY');
+  const approved=approvedConversationOffer(billingCfg,config.priceId,stripeLive(config),observation.data(),now);
   if(!approved)throw new CheckoutError(503,'PLUS_POLICY_NOT_READY');
   if(!validOfferDigest(deps.offerDigest)||deps.offerDigest!==approved.offer.digest)throw new CheckoutError(409,'CONFIRMATION_REQUIRED');
   const price=await stripeCall(config,`/prices/${encodeURIComponent(config.priceId)}`,undefined,fetcher);

@@ -1,0 +1,755 @@
+{
+  "capturedUTC": "2026-12-01T01:20:59.255257+00:00",
+  "candidateHead": "c1ea6898d53b4b5f378321021d77943a50d5bfbf",
+  "applicationSource": "75cbd7be51b0d1180988c21bec4c42bfcd4b223f",
+  "all17Passed": true,
+  "rows": [
+    {
+      "baseRefName": "main",
+      "headRefName": "fix/camellia-dependencies-20261130",
+      "headRefOid": "ba420824830b4ccd458ef898fc9c51bb8f3b05a5",
+      "isDraft": true,
+      "number": 124,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T06:12:49Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46364273421/job/141666213534",
+          "name": "quality",
+          "startedAt": "2026-11-30T06:08:41Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T06:09:52Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/1T1iu859K7Wxfr13DKgCaUQSWvov"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T06:09:53Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T06:09:53Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(security): 高リスク依存を修正し検証用ポートを分離",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/124",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-dependencies-20261130",
+      "headRefName": "fix/camellia-data-protection-20261130",
+      "headRefOid": "efb62bf0b6e32a8b6bde92fdfecfb9d27946d7fd",
+      "isDraft": true,
+      "number": 125,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T06:11:51Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46364279879/job/141666234563",
+          "name": "quality",
+          "startedAt": "2026-11-30T06:08:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T06:11:04Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/3cbndrwUhJ9uzrapMrRKqwq3pc2S"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T06:11:05Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T06:11:05Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(data): 保存済みFortuneと長い会話の同期原本を保護",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/125",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-data-protection-20261130",
+      "headRefName": "fix/camellia-notifications-20261130",
+      "headRefOid": "7ca7fd66dcaa15e1d0a871b3a1d07415f8f1efe2",
+      "isDraft": true,
+      "number": 126,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T06:12:32Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46364285952/job/141666253925",
+          "name": "quality",
+          "startedAt": "2026-11-30T06:08:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T06:12:21Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/D2orxkBJqb3yscm4jMbZxJdSqCZn"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T06:12:22Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T06:12:22Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(notifications): 準備状態の誤表示と複数端末の上書きを修正",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/126",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-notifications-20261130",
+      "headRefName": "fix/camellia-billing-safety-20261130",
+      "headRefOid": "1413fd0576ce9630fc44555f18521fb245c940c8",
+      "isDraft": true,
+      "number": 127,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:25:50Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461103931/job/141997239304",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:22Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T16:27:24Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/4hQwNAu4MrFejUDXpYtUBCiMF45W"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:27:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T16:27:26Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(billing): Stripeモード分離と既存契約管理を保護",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/127",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-billing-safety-20261130",
+      "headRefName": "fix/camellia-referral-runtime-20261130",
+      "headRefOid": "bc1e28c90e6912060d907f5406300a7774141ccd",
+      "isDraft": true,
+      "number": 128,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:26:17Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461102597/job/141997234938",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:20Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T16:28:54Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/Fcj3HHmzaZAah9Dn6HGYnFAtPpc9"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:28:55Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T16:28:55Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(referral): メールID・追加AI枠・永久装飾履歴を接続",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/128",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-referral-runtime-20261130",
+      "headRefName": "fix/camellia-sharing-place-20261130",
+      "headRefOid": "74aa296b5adfeb2f308d7d1f2aedcaaf2616189c",
+      "isDraft": true,
+      "number": 129,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:22:19Z",
+          "conclusion": "CANCELLED",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461102598/job/141997236142",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:25:58Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461104885/job/141997248073",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:22Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T16:24:48Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/84Cm2dEqALA1Dr7bMGA9cvJW7ij9"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:24:49Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T16:24:49Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(experience): 共有の継続管理と未登録のPlace保存を修正",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/129",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-sharing-place-20261130",
+      "headRefName": "fix/camellia-final-acceptance-20261130",
+      "headRefOid": "47248dc211c69e11eaf24ebad4b750275d30bac1",
+      "isDraft": true,
+      "number": 130,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:22:19Z",
+          "conclusion": "CANCELLED",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461103800/job/141997238389",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:25:31Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461104827/job/141997248404",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:22Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T16:31:09Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/szBbRwzUgdvpaLSTBhXkQapoxvXB"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:31:10Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T16:31:10Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(release): Hobby上限内のAPI配置と最終受入・監査証拠",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/130",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-final-acceptance-20261130",
+      "headRefName": "fix/camellia-referral-observation-20261130",
+      "headRefOid": "a80d355db5ea5742842584d5fc76362c8c964b93",
+      "isDraft": true,
+      "number": 131,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:22:18Z",
+          "conclusion": "CANCELLED",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461102580/job/141997235218",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:25:41Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461103797/job/141997247034",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:23Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T16:23:22Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/MCf3AtN3qe8qwLvNQ6sryRKXPjwQ"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:23:23Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T16:23:23Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(analytics): 紹介成立の重複排除と装飾操作の計測を接続",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/131",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-referral-observation-20261130",
+      "headRefName": "fix/camellia-notification-entry-20261130",
+      "headRefOid": "e5daee816e25cfff093acc4ec74c130b96d5bbd9",
+      "isDraft": true,
+      "number": 132,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:22:18Z",
+          "conclusion": "CANCELLED",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461101487/job/141997230900",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:26:24Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461101499/job/141997243378",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:22Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T16:32:19Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/9mNf1PZAuaQHWB8dAQQGbVKhJ3vz"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:32:20Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T16:32:20Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(notifications): Myのその他に通知入口をそろえる",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/132",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-notification-entry-20261130",
+      "headRefName": "fix/camellia-referral-reservations-20261130",
+      "headRefOid": "171be9039c63fd075180d661d0778519066e9df4",
+      "isDraft": true,
+      "number": 133,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:22:19Z",
+          "conclusion": "CANCELLED",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461101673/job/141997233845",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:25:57Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46461105443/job/141997251585",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:22:23Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T16:30:03Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/7Dij1csd66Tmkrkr4nzFVJdGc2tg"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:30:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T16:30:04Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(referral): review and release expired unused generation reserves",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/133",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-referral-reservations-20261130",
+      "headRefName": "fix/camellia-notification-controls-20261130",
+      "headRefOid": "8e211727ed92759ff84249550885ee8cefe27f30",
+      "isDraft": true,
+      "number": 134,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:36:41Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46463109545/job/142004389104",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:32:43Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T16:33:50Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/CR48qqozatRgBWRDPo2MtqoQ4u8B"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:33:50Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T16:33:50Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(notifications): preserve preferences and block Preview bulk dispatch",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/134",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-notification-controls-20261130",
+      "headRefName": "fix/camellia-dev-dependencies-20261130",
+      "headRefOid": "35ac7a8f16d3a3d7306a82e7999b6b8c3f36bf55",
+      "isDraft": true,
+      "number": 135,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:48:41Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46465496229/job/142013044037",
+          "name": "quality",
+          "startedAt": "2026-11-30T16:45:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-30T16:47:16Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/EV9rgFwua3XDqSShb9HvVWTQQZ2L"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T16:47:18Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-30T16:47:18Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(security): patch build and browser-test dependency advisories",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/135",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-dev-dependencies-20261130",
+      "headRefName": "fix/camellia-plus-runtime-policy-20261201",
+      "headRefOid": "cc8404580dd84c3d65f0f89dac1271199ad20756",
+      "isDraft": true,
+      "number": 136,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-01T00:15:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46543160249/job/142286845915",
+          "name": "quality",
+          "startedAt": "2026-12-01T00:11:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-12-01T00:09:41Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/D3hmkUNgDsZYkYeTocYDPf7SDqUc"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-01T00:11:49Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-12-01T00:11:49Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(membership): enforce approved paid conversation policy at runtime",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/136",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-plus-runtime-policy-20261201",
+      "headRefName": "fix/camellia-plus-contract-binding-20261201",
+      "headRefOid": "6e9de697725fdb6392f95295d5915d2ee1d56693",
+      "isDraft": true,
+      "number": 137,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-01T00:32:20Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46545316643/job/142294382558",
+          "name": "quality",
+          "startedAt": "2026-12-01T00:27:16Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-12-01T00:28:00Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/698k47RxGUeKLn2Mu5THTajE9QZb"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-01T00:28:01Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-12-01T00:28:01Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(billing): bind confirmed Plus conditions to verified Stripe payments",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/137",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-plus-contract-binding-20261201",
+      "headRefName": "fix/camellia-place-catalog-filter-20261201",
+      "headRefOid": "8ad866a2c344a58fc4351e16bb99994a880672f3",
+      "isDraft": true,
+      "number": 138,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-01T00:45:39Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46547289625/job/142301274867",
+          "name": "quality",
+          "startedAt": "2026-12-01T00:41:43Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-12-01T00:43:49Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/BxepV2SxFGThtAhNJY7XizTF942q"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-01T00:43:50Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-12-01T00:43:50Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(place): search bounded catalog pages and ignore stale filter results",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/138",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-place-catalog-filter-20261201",
+      "headRefName": "fix/camellia-preview-purchase-mode-20261201",
+      "headRefOid": "b741b4877c55266831b62cb1855bc176923b4366",
+      "isDraft": true,
+      "number": 139,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-01T00:53:20Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46548268237/job/142304646276",
+          "name": "quality",
+          "startedAt": "2026-12-01T00:48:54Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-12-01T00:50:48Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/CDEDFxhz6dvCke3LB3Fj5t54cdVr"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-01T00:50:49Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-12-01T00:50:49Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(billing): prevent live purchases from Vercel Preview",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/139",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    },
+    {
+      "baseRefName": "fix/camellia-preview-purchase-mode-20261201",
+      "headRefName": "fix/camellia-billing-mode-approval-20261201",
+      "headRefOid": "c1ea6898d53b4b5f378321021d77943a50d5bfbf",
+      "isDraft": true,
+      "number": 140,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-01T01:13:27Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Wertask11/camellia-beta/actions/runs/46550951144/job/142313868095",
+          "name": "quality",
+          "startedAt": "2026-12-01T01:08:43Z",
+          "status": "COMPLETED",
+          "workflowName": "Release quality"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-12-01T01:09:59Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/school-park/camellia-beta/37rAn89XC2JsYvTBxr8shJq8smzB"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-01T01:10:00Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-12-01T01:10:00Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(billing): isolate approvals and preserve verified live membership",
+      "url": "https://github.com/Wertask11/camellia-beta/pull/140",
+      "latestQuality": "SUCCESS",
+      "vercel": "SUCCESS",
+      "ancestorOfCandidate": true
+    }
+  ]
+}

@@ -46,3 +46,6 @@ Project594848を開き、データを削除せず、候補操作のapplication/d
 ### Preview通知の注意
 
 PR134以降、Vercel Previewの全体Cronは認証後もskipする。共通の受信者全員へ配信するテストに使わない。共通Firebaseであるため、購読/希望の検証は専用テストIDのみ使用する。一般配信の承認や実端末の受信を今回の合成試験で代替しない。
+
+
+購入承認の最新手順はbilling-mode-approval.md。書込CLIは必ず--mode test/liveを指定し、旧root承認を直接書き換えない。実数値の決定・実Stripe test-mode受入後にだけ、対象modeの新規受付を運営が承認する。本作業で実行していない。

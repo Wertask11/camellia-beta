@@ -1,3 +1,5 @@
+> **2026-12-01最新**：[release-checkpoint-20261201.md](release-checkpoint-20261201.md)。source 75cbd7b / 固定Preview 43d6cb3 Ready / main 930c0d8 未変更。77 unit・25 emulator・build成功。正式リリースNO-GO。以下の初版/追記のSHAと実受入範囲は区別する。
+
 # F. 変更・PR・配信
 
 監査日：2026-11-30（JST）。候補コード `1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3`（初版検証9705413からのデプロイ修正を含む）。本番基準 `930c0d8a84dd331c977f8fb31e72bde5558f5297`。
@@ -44,3 +46,6 @@
 
 
 2026-12-01：PR138はCI/Vercel SUCCESS。後続fix/camellia-preview-purchase-mode-20261201（source 39101d8c66514145154fc94e3af604cfb4e7fb20）で新規決済のhosted mode一致を追加。固定Previewの配信/本人受入・本番は別判定。
+
+
+2026-12-01：PR139はCI/Vercel SUCCESS。続くfix/camellia-billing-mode-approval-20261201（source 75cbd7be51b0d1180988c21bec4c42bfcd4b223f）で承認設定をmode別化し、本番の既得権/Portal参照を保護。77 unit/25 emulator/build/8幅UIをローカル検証。新headのCIと固定Preview発行は別確認。
