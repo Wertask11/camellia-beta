@@ -134,8 +134,13 @@ export function createBillingWebhook(options: {
       }
       const provider = options.adapter.id;
       if (!/^[a-z0-9-]{1,60}$/.test(provider)) throw new BillingError(503);
-      const { db, auth } = options.dependencies(),
-        customer = await db
+      const { db, auth } = options.dependencies();
+      const receiptPath=`${billingCollection('receipts',event.livemode)}/${hash(`${provider}:${event.paymentReceipt}`)}`;
+      const finalized=(v:Record<string,unknown>|undefined)=>v?.kind==='financial_record'&&v.state==='finalized'&&v.targetHash===hash(receiptPath)&&v.livemode===event.livemode;
+      const erased=(await db.doc(`camellia_admin/release_phase1/retention_tombstones/${hash(receiptPath)}`).get()).data();
+      const historical=(v:Record<string,unknown>|undefined)=>{if(!finalized(v))return false;if(typeof v?.closedAt!=='string'||!Number.isFinite(Date.parse(v.closedAt))||Date.parse(event.occurredAt)>Date.parse(v.closedAt))throw new BillingError(409);return true;};
+      if(historical(erased))return{status:200,body:{accepted:true,ignored:true,reason:'retention_finalized'}};
+      const customer = await db
           .doc(billingCustomerPath(provider, event.customerId, event.livemode))
           .get(),
         binding = customer.data() ?? (await db.doc(billingCustomerPath(provider,event.customerId)).get()).data();
@@ -170,7 +175,7 @@ export function createBillingWebhook(options: {
         digest = hash(JSON.stringify(event)),
         now = options.now?.() ?? Date.now();
       const result = await db.runTransaction(async (tx) => {
-        const [cfg, oldEvent, invoice, subscription, legacy, currentBinding, analyticsPreference, profile, contractSnapshot] =
+        const [cfg, oldEvent, invoice, subscription, legacy, currentBinding, analyticsPreference, profile, contractSnapshot, retentionMarker] =
             await Promise.all([
               readBillingConfiguration(db,event.livemode,tx),
               tx.get(eventRef),
@@ -181,10 +186,12 @@ export function createBillingWebhook(options: {
               tx.get(db.doc(billingAnalyticsPreferencePath(binding.uid,event.livemode))),
               tx.get(db.doc(`camellia_users/${binding.uid}`)),
               contractRef?tx.get(contractRef):undefined,
+              tx.get(db.doc(`camellia_admin/release_phase1/retention_tombstones/${hash(receiptPath)}`)),
             ]),
           config = cfg,
           receipt = invoice.data(),
           sub = subscription.data();
+        if(historical(retentionMarker.data()))return{accepted:true,ignored:true,reason:'retention_finalized'};
         if (
           config?.approved !== true ||
           config.provider !== provider ||

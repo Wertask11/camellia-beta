@@ -419,3 +419,100 @@ export async function openBillingPortal(db: Firestore, uid: string, config: Stri
   if (!url.startsWith('https://billing.stripe.com/')) throw new CheckoutError(503, 'BILLING_UNAVAILABLE');
   return url;
 }
+
+/** Read-only prerequisite for reviewed financial-record retention. Unknown/paginated results hold. */
+export async function inspectBillingRetention(
+  config: StripeConfig,
+  customerId: string,
+  fetcher: typeof fetch = fetch,
+) {
+  if (!/^cus_[A-Za-z0-9]+$/.test(customerId))
+    throw new Error('INVALID_CUSTOMER');
+  const live = stripeLive(config),
+    customer = await stripeCall(
+      config,
+      `/customers/${encodeURIComponent(customerId)}`,
+      undefined,
+      fetcher,
+    );
+  if (
+    customer.livemode !== live ||
+    str(customer) !== customerId ||
+    customer.deleted === true
+  )
+    return { verified: false, hasActive: true, reason: 'customer_unverified' };
+  const lists = await Promise.all(
+    [
+      '/subscriptions?status=all',
+      '/checkout/sessions?status=open',
+      '/invoices?',
+      '/charges?',
+    ].map((path) =>
+      stripeCall(
+        config,
+        `${path}${path.endsWith('?') ? '' : '&'}customer=${encodeURIComponent(customerId)}&limit=100`,
+        undefined,
+        fetcher,
+      ),
+    ),
+  );
+  if (lists.some((x) => x.has_more !== false || !Array.isArray(x.data)))
+    return {
+      verified: false,
+      hasActive: true,
+      reason: 'provider_history_incomplete',
+    };
+  const [subs, sessions, invoices, charges] = lists.map((x) =>
+    (x.data as unknown[]).map(obj),
+  );
+  if (
+    [...subs, ...sessions, ...invoices, ...charges].some(
+      (x) => x.livemode !== live || str(x.customer) !== customerId,
+    )
+  )
+    return {
+      verified: false,
+      hasActive: true,
+      reason: 'provider_mode_unverified',
+    };
+  if (
+    Number(customer.balance??0)!==0 || invoices.some(i=>!['paid','void'].includes(text(i.status))) ||
+    sessions.length ||
+    charges.some(
+      (c) =>
+        c.disputed === true ||
+        !['succeeded', 'failed'].includes(text(c.status)),
+    )
+  )
+    return {
+      verified: false,
+      hasActive: true,
+      reason: 'open_or_unresolved_payment',
+    };
+  const hasActive = subs.some(
+    (s) => !['canceled', 'incomplete_expired'].includes(text(s.status)),
+  );
+  const activity = [
+    customer.created,
+    ...subs.flatMap((s) => [s.created, s.ended_at, s.canceled_at]),
+    ...charges.map((c) => c.created),
+    ...invoices.flatMap(i=>[i.created,...Object.values(obj(i.status_transitions))]),
+  ]
+    .filter((v) => Number.isSafeInteger(v))
+    .map(Number);
+  if (!activity.length)
+    return {
+      verified: false,
+      hasActive: true,
+      reason: 'provider_dates_unknown',
+    };
+  const normalized = {customer,lists};
+  return {
+    verified: true,
+    hasActive,
+    latestActivity: Math.max(...activity) * 1000,
+    fingerprint: createHmac('sha256', 'camellia-retention-state-v1')
+      .update(JSON.stringify(normalized))
+      .digest('hex'),
+  };
+}
