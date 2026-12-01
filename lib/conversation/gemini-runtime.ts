@@ -102,7 +102,7 @@ const handler = createGeminiChatHandler({
   claimRequest:(uid,requestId)=>claimAiRequest(serverAdmin().db,uid,requestId),
   getTodayMood:async()=>undefined,
   loadContext:uid=>loadConversationContext(uid,serverAdmin().db as unknown as Parameters<typeof loadConversationContext>[1]),
-  ...(adminConfigured() ? {limiter:{take:async(uid:string)=>{const db=serverAdmin().db;return await createSharedRateLimiter(db).take(uid)&&await takeMemberFreeDaily(db,uid);}}} : (process.env.VERCEL_ENV==='production'||process.env.CAMELLIA_SHARED_RATE_LIMIT_REQUIRED === 'true') ? {limiter:{take:async()=>{throw new Error('SHARED_LIMIT_UNAVAILABLE');}}} : {}),
+  ...(adminConfigured() ? {limiter:{take:async(uid:string)=>{const db=serverAdmin().db;if(!await createSharedRateLimiter(db).take(uid))return false;return takeMemberFreeDaily(db,uid);}}} : (process.env.VERCEL_ENV==='production'||process.env.CAMELLIA_SHARED_RATE_LIMIT_REQUIRED === 'true') ? {limiter:{take:async()=>{throw new Error('SHARED_LIMIT_UNAVAILABLE');}}} : {}),
   generate:(contents,prompt,controls)=>generate(contents,prompt,controls,false),
   generateStream:(contents,prompt,controls)=>generate(contents,prompt,controls,true),
 });

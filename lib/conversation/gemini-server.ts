@@ -7,6 +7,7 @@ import { isTransientNetworkError } from './provider-recovery.js';
 import { defaultConversationModel, isConversationModel } from './models.js';
 import {safeConversationTiming,type ConversationTiming} from './performance.js';
 import { CONVERSATION_MODEL_PROMPTS, modelAllowsAction } from './model-server.js';
+import {applyConversationHistory,limitConversationText,type ConversationRateDecision} from '../membership/conversation-policy.js';
 
 export { immediateSafetyReply } from './safety.js';
 
@@ -95,9 +96,9 @@ export function sanitizeHistory(value: unknown): SafeHistoryMessage[] {
     const role = (item as Record<string, unknown>).role;
     const text = (item as Record<string, unknown>).text;
     if ((role !== 'user' && role !== 'assistant') || typeof text !== 'string') continue;
-    const clean = redactContactDetails(text).trim().slice(0, 500);
+    const clean = limitConversationText(redactContactDetails(text).trim(), 500);
     if (!clean) continue;
-    if (messages.at(-1)?.role === role) messages[messages.length - 1] = { role, text: `${messages.at(-1)!.text}\n${clean}`.slice(0, 700) };
+    if (messages.at(-1)?.role === role) messages[messages.length - 1] = { role, text: limitConversationText(`${messages.at(-1)!.text}\n${clean}`,500) };
     else messages.push({ role, text: clean });
   }
   while (messages[0]?.role === 'assistant') messages.shift();
@@ -192,7 +193,7 @@ export function createGeminiChatHandler(deps: {
   generate:(contents:ReturnType<typeof buildGeminiContents>,prompt:string,controls?:GenerationControls)=>Promise<string>;
   generateStream?:(contents:ReturnType<typeof buildGeminiContents>,prompt:string,controls:GenerationControls)=>Promise<string>;
   claimRequest?:(uid:string,requestId:string)=>Promise<{finish:(state:'success'|'error'|'aborted')=>Promise<void>}>;
-  limiter?:{take:(uid:string)=>boolean|Promise<boolean>};now?:()=>number;
+  limiter?:{take:(uid:string)=>ConversationRateDecision|Promise<ConversationRateDecision>};now?:()=>number;
 }) {
  const limiter=deps.limiter??createInMemoryRateLimiter(),clock=deps.now??Date.now;
  return async(req:{method?:string;headers:Record<string,string|string[]|undefined>;body?:unknown},res:ChatApiResponse,receivedAt=clock())=>{
@@ -232,7 +233,14 @@ export function createGeminiChatHandler(deps: {
    const requestId=typeof body.requestId==='string'?body.requestId:randomUUID();
    try{requestLease=await deps.claimRequest?.(identity.uid,requestId);}catch(error){return res.status(error&&typeof error==='object'&&'code'in error&&error.code==='DUPLICATE_REQUEST'?409:503).json({error:'temporarily_unavailable',category:'provider_error'});}
    const limitStart=clock();let allowed;
-   try{allowed=await limiter.take(identity.uid);}catch(error){if(error&&typeof error==='object'&&'code'in error&&error.code==='FREE_DAILY_LIMIT')return res.status(429).json({error:'daily_limit_reached',category:'daily_limited'});return res.status(503).json({error:'temporarily_unavailable',category:'provider_error'});}
+   try{allowed=await limiter.take(identity.uid);}catch(error){
+    const code=error&&typeof error==='object'&&'code'in error?error.code:undefined;
+    if(code==='FREE_DAILY_LIMIT')return res.status(429).json({error:'daily_limit_reached',category:'daily_limited'});
+    // Existing clients understand the generic categories; updated clients use the precise error code.
+    if(code==='PLUS_DAILY_LIMIT')return res.status(429).json({error:'plus_daily_limit_reached',category:'rate_limited'});
+    if(code==='PLUS_POLICY_UNAVAILABLE')return res.status(503).json({error:'plan_temporarily_unavailable',category:'provider_error'});
+    return res.status(503).json({error:'temporarily_unavailable',category:'provider_error'});
+   }
    timeline.T4=clock();timing.server_rate_limit_ms=Math.max(0,timeline.T4-limitStart);
    if(!allowed)return res.status(429).json({error:'temporarily_unavailable',category:'rate_limited'});
    controller.signal.throwIfAborted();
@@ -251,7 +259,8 @@ export function createGeminiChatHandler(deps: {
    }
    started=clock();timeline.T6=started;timing.server_pre_generation_ms=Math.max(0,started-receivedAt);
    const controls:GenerationControls={identity:{uid:identity.uid,requestId,...(body.usageLane==='referral_extension'?{usageLane:'referral_extension' as const}:{})},signal:controller.signal,onText:text=>emit({type:'delta',text}),onFirstChunk:()=>{if(timing.provider_first_chunk_ms===undefined){timeline.T7=clock();timing.provider_first_chunk_ms=Math.max(0,timeline.T7-started);}}};
-   const generated=(await(streaming?deps.generateStream!:deps.generate)(buildGeminiContents(history,message),prompt,controls)).trim();
+   const selectedHistory=typeof allowed==='object'?applyConversationHistory(history,allowed.historyLimits):history;
+   const generated=(await(streaming?deps.generateStream!:deps.generate)(buildGeminiContents(selectedHistory,message),prompt,controls)).trim();
    controller.signal.throwIfAborted();
    const candidate=generated?parseConversationReply(generated,message):{reply:''};
    const parsed=candidate.actionId&&!modelAllowsAction(modelId,message)?{reply:candidate.reply}:candidate;
