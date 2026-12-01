@@ -1,0 +1,77 @@
+{
+  "capturedUTC": "2026-12-01T00:43:06.008358+00:00",
+  "scope": "read-only public HTTP, no login/POST/payment/push; not candidate acceptance",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/privacy.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/terms.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200,
+      "contentType": "application/manifest+json; charset=utf-8"
+    },
+    {
+      "path": "/api/camellia/chat",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "publicStatus": {
+        "enabled": true,
+        "dataPolicy": "unknown",
+        "serverAuthConfiguration": "present",
+        "rateLimitMode": "firestore"
+      }
+    },
+    {
+      "path": "/api/camellia/notifications",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/api/camellia/membership",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/api/camellia/place",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "firstPageCount": 20,
+      "hasNextPage": true,
+      "structuredFactsPresent": {
+        "budget": 0,
+        "durationMinutes": 0,
+        "weeklyHours": 0,
+        "bookingUrl": 0
+      }
+    },
+    {
+      "path": "/api/camellia/notification-settings",
+      "status": 401,
+      "safeFields": {
+        "error": "LOGIN_REQUIRED"
+      }
+    },
+    {
+      "path": "/api/camellia/membership",
+      "status": 200,
+      "safeFields": {
+        "plan": "free",
+        "checkoutReady": false,
+        "priceYen": 500
+      }
+    }
+  ],
+  "notes": "The plural /notifications 404 was a read of an unregistered path, not proof that the real /notification-settings route failed. Membership without login returns Free 200 by design."
+}

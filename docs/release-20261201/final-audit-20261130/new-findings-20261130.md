@@ -16,3 +16,8 @@
 |---|---|---|---|
 |TST-01|P2 試験の再現性|CI46461284281で通信復帰直後の同期試験がFAIL。実SDKサーバー応答を待ち、再試行後のクラウド保存まで検証。8e21172のCI再実行はsuccess|実OSの通信切替ではない|
 |DEV-01|Critical/High advisory（開発依存）|全依存2 Critical/5 Highが残っていた。PR135で更新し、全依存・本番用とも0 Critical/High。fresh全試験と30 browserケースPASS|Moderate全体21、本番用11が残存。実Auth/決済/Pushは別|
+
+
+## BIL-15（P1）：Previewがliveキーで新規購入を開始できる経路
+
+元75項目と別の追加8件目。実際の誤課金/設定漏洩は未確認。Preview/test・Production/liveのmode一致を新規受付に追加し、単体のmode行列と77 suitesを実行。既存Webhook/Portal/権利を止めない。preview-purchase-mode.mdと新headのCIを参照。

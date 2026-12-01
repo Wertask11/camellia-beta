@@ -28,3 +28,6 @@ npm audit --omit=dev --json：変更前Critical0/High8/Moderate17/Low5（計30�
 ## 開発用依存まで含めた最新監査
 
 PR135/source11c8e07では開発用も対象にし、全体の2 Critical/5 Highを修正。現在0 Critical/0 High/21 Moderate/0 Low。本番実行用は0 Critical/0 High/11 Moderate/0 Low。元のprod限定値を全依存の合格と読まない。JSON・互換性試験はdev-dependency-security.mdとevidence/dev-dependencies。
+
+
+2026-12-01追記：[Previewの新規決済mode境界](preview-purchase-mode.md)を追加。Preview→test / Production→liveをreadinessとservice内部で適用。77 unit/buildを再実行。既存Webhook/Portalは新規受付ガードから分離し、実決済・環境config変更は未実施。

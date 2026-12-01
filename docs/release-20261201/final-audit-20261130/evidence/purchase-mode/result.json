@@ -1,0 +1,11 @@
+{
+  "sourceCode": "39101d8c66514145154fc94e3af604cfb4e7fb20",
+  "dateJST": "2026-12-01",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "unitSuites": 77,
+  "build": "PASS",
+  "modeMatrix": "Preview test only; Production live only; sk/rk supported; missing/invalid hosted keys denied",
+  "scope": "synthetic keys only, no Stripe network/charge/settings change",
+  "emulator": "24 suites passed on preceding ca74/PR138; current head CI must rerun, do not reuse as current pass"
+}

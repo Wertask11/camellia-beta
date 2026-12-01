@@ -1,0 +1,11 @@
+# Hosted環境の新規決済mode境界
+
+2026-12-01。実装source `39101d8c66514145154fc94e3af604cfb4e7fb20`。既存の「本番でtestキーなら新規購入を開かない」だけでは、Previewにliveキーが設定されている場合に本番購入を開けるコード経路が残っていた。実際に誤課金が起きたと確認したものではなく、ここでliveキーや本番設定を読み取ったものでもない。
+
+新規購入のreadiness/service内のoperator承認判定へ環境とStripe modeの一致を追加した。Vercel Previewはtestのみ、Productionはliveのみ。sk/rk双方を検証し、hosted環境の欠落/不正キーは拒否する。既存のWebhook処理/Portal/mode別支払い台帳/付与済み権利の判定へこの新規受付ガードを混ぜない。ローカルの署名付き合成試験は両modeをテスト可能。
+
+lint/typecheck/77 unit/build PASS。unitで8通りのhosted key/modeと欠落・不正キーを比較し、Preview liveをサービス内部で拒否してStripe呼び出し0回を確認した。既存77 suitesも再実行した。24 emulatorは前段PR138の証拠なので、この新headではCIを別に確認する。実Stripe test-mode/live購入、本人操作、Production設定の合格ではない。
+
+本番とPreviewのFirebase分離・IAM・運用configの受入は別の残課題で、このガードだけで全環境が分離されたとは言わない。公開フラグ・キー・root設定・main/Productionは変更していない。
+
+ログは[evidence/purchase-mode](evidence/purchase-mode)。新規発見BIL-15として、元75項目とは別に追記する。
