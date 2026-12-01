@@ -265,10 +265,17 @@ export class CheckoutError extends Error {
     super(code);
   }
 }
+/** Hosted Preview must never create a live purchase; management and signed existing events are separate. */
+export function purchaseModeAllowed(config:unknown,env:Env=process.env){
+  if(env.VERCEL_ENV!=='preview'&&env.VERCEL_ENV!=='production')return true;
+  const key=config&&typeof config==='object'&&'secretKey' in config?config.secretKey:undefined;
+  if(typeof key!=='string'||!/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/.test(key))return false;
+  return env.VERCEL_ENV==='preview'?/^(sk|rk)_test_/.test(key):/^(sk|rk)_live_/.test(key);
+}
 /** The operator approval in config/billing (scripts/billing-config.mjs) for exactly this price. */
 export function billingApproved(cfg: Record<string, unknown> | undefined, config: Pick<StripeConfig, 'priceId'|'checkoutEnabled'> | undefined) {
   return Boolean(
-    config && !(process.env.VERCEL_ENV==='production' && 'secretKey' in config && !stripeLive(config as StripeConfig)) && config.checkoutEnabled!==false && cfg?.approved === true && cfg.enabled === true && cfg.provider === STRIPE_PROVIDER &&
+    config && purchaseModeAllowed(config) && config.checkoutEnabled!==false && cfg?.approved === true && cfg.enabled === true && cfg.provider === STRIPE_PROVIDER &&
       typeof cfg.approvedBy==='string' && cfg.approvedBy.length>0 && Number.isFinite(Date.parse(String(cfg.approvedAt))) && cfg.priceYen === PLUS_PRICE_YEN && cfg.currency === 'JPY' && cfg.interval === 'month' && cfg.monthlyPriceId === config.priceId,
   );
 }

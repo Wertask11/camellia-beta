@@ -41,3 +41,6 @@
 
 
 2026-12-01：PR137（head6e9de697725fdb6392f95295d5915d2ee1d56693）はCI/Vercel SUCCESS。続くfix/camellia-place-catalog-filter-20261201（app source ca74dacf9685a41bc67ad3c3e30955b53e74f9b4）で全公開候補の条件検索を接続。77 unit/24 emulator/build/8幅をローカル検証。main/Productionは930c0d8、固定Previewの発行/Ready/実受入は別判定。
+
+
+2026-12-01：PR138はCI/Vercel SUCCESS。後続fix/camellia-preview-purchase-mode-20261201（source 39101d8c66514145154fc94e3af604cfb4e7fb20）で新規決済のhosted mode一致を追加。固定Previewの配信/本人受入・本番は別判定。

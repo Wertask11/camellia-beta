@@ -1,0 +1,2 @@
+12:45:37 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS Stripe: off unless fully configured, signature/tolerance/altered-body checks, invoice paid/failed (old and new API shapes), cancel/expire/refund mapping, unrelated events ignored. No real Stripe call.
