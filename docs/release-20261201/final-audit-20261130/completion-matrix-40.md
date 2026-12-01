@@ -1,3 +1,5 @@
+> **後続の12月1日更新**：[残存障害の対応表](../closeout/release-completion-report.md)。通知受信・Stripe test4操作は本人確認済み、提示済み数値も承認済み。以下は過去時点の記録で、未確認の欄を現在の判定へ流用しない。
+
 > **2026-12-01最新**：[release-checkpoint-20261201.md](release-checkpoint-20261201.md)。source 75cbd7b / 固定Preview 43d6cb3 Ready / main 930c0d8 未変更。77 unit・25 emulator・build成功。正式リリースNO-GO。以下の初版/追記のSHAと実受入範囲は区別する。
 
 # D. 既存40項目を省略しない対応表

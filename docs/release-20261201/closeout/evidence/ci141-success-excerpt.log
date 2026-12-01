@@ -1,0 +1,16 @@
+2026-12-01T06:51:57.2923398Z ##[group]Run npm ci
+2026-12-01T06:52:21.6530600Z ##[group]Run npm run lint
+2026-12-01T06:52:23.9041559Z Found 0 warnings and 0 errors.
+2026-12-01T06:52:23.9351542Z ##[group]Run npm run typecheck
+2026-12-01T06:52:31.3039684Z ##[group]Run npm test
+2026-12-01T06:53:34.4037409Z 78/78 suites passed
+2026-12-01T06:53:34.4165783Z ##[group]Run npm run test:firestore
+2026-12-01T06:55:41.4618788Z PASS 21 mode approval assertions: simultaneous distinct prices, independent stop, scoped paid webhooks, immutable rights, legacy fallback, wrong-mode holds and Production live-right preservation. Emulator/injected adapter only; no real payment.
+2026-12-01T06:55:42.9815469Z PASS 32 financial retention emulator assertions: review/policy, dry-run/digest, legal and active-contract guards, references, concurrency, minimal replay markers, safe rerun and owner/mode isolation. No real payment or cloud deletion.
+2026-12-01T06:55:43.0363335Z [32m[1m✔ [22m[39m Script exited successfully (code 0)
+2026-12-01T06:55:43.9716819Z ##[group]Run npm run build
+2026-12-01T06:55:46.3410650Z [32m✓ built in 741ms[39m
+2026-12-01T06:55:47.9199382Z [32m✓ built in 1.57s[39m
+2026-12-01T06:55:48.3622435Z [32m✓ built in 440ms[39m
+2026-12-01T06:55:50.0867416Z [32m✓ built in 1.72s[39m
+2026-12-01T06:55:51.1211798Z [32m✓ built in 1.03s[39m

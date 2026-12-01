@@ -1,0 +1,22 @@
+⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection.
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-camellia", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node tests/financial-retention-firestore.mjs && node tests/billing-mode-approval-firestore.mjs
+(node:34793) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+camellia_billing_webhook_unavailable { status: 400, stage: 'verification_or_storage' }
+camellia_billing_webhook_unavailable { status: 409, stage: 'verification_or_storage' }
+PASS 32 financial retention emulator assertions: review/policy, dry-run/digest, legal and active-contract guards, references, concurrency, minimal replay markers, safe rerun and owner/mode isolation. No real payment or cloud deletion.
+(node:34826) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-01T06:47:28.433Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x7ec6a4b3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS 21 mode approval assertions: simultaneous distinct prices, independent stop, scoped paid webhooks, immutable rights, legacy fallback, wrong-mode holds and Production live-right preservation. Emulator/injected adapter only; no real payment.
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

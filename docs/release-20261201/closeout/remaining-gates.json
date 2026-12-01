@@ -1,0 +1,114 @@
+{
+  "dateJST": "2026-12-01",
+  "scope": "known remaining release gates, not a new product-wide audit",
+  "confirmedOpenP0": 0,
+  "unverifiedIsNotZeroRisk": true,
+  "openP1Gates": 11,
+  "knownDeveloperFixTasksRemaining": 0,
+  "operatorPrimaryGates": 8,
+  "externalPrimaryGates": 3,
+  "gates": [
+    {
+      "id": "B01",
+      "primaryOwner": "operator",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "承認済みPlus60/8/500のmode別実配置・新規quote確認",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B01"
+    },
+    {
+      "id": "B02",
+      "primaryOwner": "operator",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "紹介の最終装飾/開始基準の残承認、実登録・永久選択権の受入",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B02"
+    },
+    {
+      "id": "B03",
+      "primaryOwner": "external",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "財務/契約/法務hold等の法的保持区分・起算点の確認",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B03"
+    },
+    {
+      "id": "B04",
+      "primaryOwner": "operator",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "承認済み保持設定の実適用・専用データdry-run/apply/監査と定期運用",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B04"
+    },
+    {
+      "id": "B05",
+      "primaryOwner": "operator",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "固定Previewの未実施AC受入：共有・紹介・認証同期・削除・権限等",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B05"
+    },
+    {
+      "id": "B06",
+      "primaryOwner": "operator",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "公開Place21件の構造化公式情報と正規店舗担当の受入",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B06"
+    },
+    {
+      "id": "B07",
+      "primaryOwner": "operator",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "実配置Rules/IAM/既存Moderator・店舗scopeの確認",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B07"
+    },
+    {
+      "id": "B08",
+      "primaryOwner": "operator",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "新しい配信SHAのPostHog実着信・test/live帰属の確認",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B08"
+    },
+    {
+      "id": "B09",
+      "primaryOwner": "external",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "実Gemini契約/モデル単価/AI原価承認と請求照合",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B09"
+    },
+    {
+      "id": "B10",
+      "primaryOwner": "operator",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "main/Production/Rules/公開の個別承認と本番smoke",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B10"
+    },
+    {
+      "id": "B11",
+      "primaryOwner": "external",
+      "priority": "P1_RELEASE_GATE",
+      "condition": "Stripe live利用可能状態・配置・別承認後の実決済と解約受入",
+      "state": "OPEN",
+      "procedure": "operator-runbook.md#B11"
+    }
+  ],
+  "closedByOwner": [
+    "notification reception",
+    "Stripe test purchase",
+    "test Plus activation",
+    "test cancellation",
+    "test refund"
+  ],
+  "notClaimed": [
+    "all product CODE COMPLETE",
+    "PREVIEW ACCEPTED",
+    "PRODUCTION READY",
+    "real paid charge success",
+    "all legal retention requirements resolved"
+  ]
+}

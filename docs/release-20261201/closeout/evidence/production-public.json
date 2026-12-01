@@ -1,0 +1,46 @@
+[
+  {
+    "path": "/",
+    "status": 200
+  },
+  {
+    "path": "/privacy.html",
+    "status": 200
+  },
+  {
+    "path": "/terms.html",
+    "status": 200
+  },
+  {
+    "path": "/tokushoho.html",
+    "status": 200
+  },
+  {
+    "path": "/api/camellia/chat",
+    "status": 200,
+    "publicResponse": {
+      "enabled": true,
+      "dataPolicy": "unknown",
+      "serverAuthConfiguration": "present",
+      "rateLimitMode": "firestore"
+    }
+  },
+  {
+    "path": "/api/camellia/membership",
+    "status": 200,
+    "publicResponse": {
+      "plan": "free",
+      "trial": false,
+      "paid": false,
+      "checkoutReady": false,
+      "priceYen": 500
+    }
+  },
+  {
+    "path": "/api/camellia/notification-settings",
+    "status": 401,
+    "publicResponse": {
+      "error": "LOGIN_REQUIRED"
+    }
+  }
+]
