@@ -3,13 +3,25 @@ import { createHmac } from 'node:crypto';
 import { createServer } from 'vite';
 const server = await createServer({ configFile: false, root: process.cwd(), resolve: { alias: { '@': process.cwd() } }, server: { middlewareMode: true, hmr: false } });
 try {
-  const { stripeConfig, verifyStripeSignature, normalizeStripeEvent, createStripeAdapter } = await server.ssrLoadModule('/lib/billing/stripe.ts');
+  const { stripeConfig, verifyStripeSignature, normalizeStripeEvent, createStripeAdapter, purchaseModeAllowed, billingApproved, startCheckout } = await server.ssrLoadModule('/lib/billing/stripe.ts');
   const env = { CAMELLIA_BILLING_ENABLED: 'true', STRIPE_SECRET_KEY: 'sk_test_LOCAL', STRIPE_WEBHOOK_SECRET: 'whsec_LOCAL', STRIPE_PLUS_PRICE_ID: 'price_LOCAL', CAMELLIA_APP_URL: 'https://camellia.example' };
   assert.equal(stripeConfig({}), undefined, 'off by default');
   assert.equal(stripeConfig({ ...env, CAMELLIA_BILLING_ENABLED: 'false' }), undefined);
   for (const key of ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'STRIPE_PLUS_PRICE_ID', 'CAMELLIA_APP_URL']) assert.equal(stripeConfig({ ...env, [key]: 'x' }), undefined, key);
   assert.equal(stripeConfig({ ...env, CAMELLIA_APP_URL: 'http://camellia.example' }), undefined);
   assert.equal(stripeConfig(env).appUrl, 'https://camellia.example');
+
+  const testConfig=stripeConfig(env),liveConfig={...testConfig,secretKey:'rk_live_LOCAL'};
+  for(const [deployment,key,allowed] of [['preview','sk_test_LOCAL',true],['preview','rk_test_LOCAL',true],['preview','sk_live_LOCAL',false],['preview','rk_live_LOCAL',false],['production','sk_test_LOCAL',false],['production','rk_test_LOCAL',false],['production','sk_live_LOCAL',true],['production','rk_live_LOCAL',true]])assert.equal(purchaseModeAllowed({...testConfig,secretKey:key},{VERCEL_ENV:deployment}),allowed);
+  for(const deployment of ['preview','production'])for(const key of [undefined,'invalid','sk_live_'])assert.equal(purchaseModeAllowed({secretKey:key},{VERCEL_ENV:deployment}),false);
+  assert.ok(purchaseModeAllowed(liveConfig,{}),'explicit local synthetic tests may exercise both modes');
+  const approval={approved:true,enabled:true,provider:'stripe',priceYen:500,currency:'JPY',interval:'month',monthlyPriceId:'price_LOCAL',approvedBy:'LOCAL',approvedAt:'2026-11-01T00:00:00Z'},previousDeployment=process.env.VERCEL_ENV;
+  try{
+   process.env.VERCEL_ENV='preview';assert.equal(billingApproved(approval,liveConfig),false);assert.equal(billingApproved(approval,testConfig),true);
+   let networkCalls=0;const fakeDb={doc:()=>({get:async()=>({data:()=>approval})})};
+   await assert.rejects(startCheckout({db:fakeDb,auth:{}},'LOCAL',liveConfig,async()=>{networkCalls++;throw new Error('MUST_NOT_CALL');}),{code:'BILLING_NOT_READY'});assert.equal(networkCalls,0,'Preview live intake refused before any Stripe operation');
+   process.env.VERCEL_ENV='production';assert.equal(billingApproved(approval,testConfig),false);assert.equal(billingApproved(approval,liveConfig),true);
+  }finally{if(previousDeployment===undefined)delete process.env.VERCEL_ENV;else process.env.VERCEL_ENV=previousDeployment;}
 
   const raw = new TextEncoder().encode('{"id":"evt_1"}'), t = 1_800_000_000;
   const sign = (secret, ts, body = raw) => `t=${ts},v1=${createHmac('sha256', secret).update(`${ts}.`).update(body).digest('hex')}`;
