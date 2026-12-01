@@ -1,0 +1,1 @@
+PASS financial policy validation, prohibited paths, no-credential CLI, read-only Stripe mode/history/open-payment/active-subscription guards. Synthetic provider only.

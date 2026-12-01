@@ -1,0 +1,122 @@
+[
+  {
+    "width": 375,
+    "page": "tokushoho",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 375,
+    "page": "terms",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 375,
+    "page": "privacy",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 390,
+    "page": "tokushoho",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 390,
+    "page": "terms",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 390,
+    "page": "privacy",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 412,
+    "page": "tokushoho",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 412,
+    "page": "terms",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 412,
+    "page": "privacy",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 768,
+    "page": "tokushoho",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 768,
+    "page": "terms",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 768,
+    "page": "privacy",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 1280,
+    "page": "tokushoho",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 1280,
+    "page": "terms",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  },
+  {
+    "width": 1280,
+    "page": "privacy",
+    "status": 200,
+    "overflow": false,
+    "javascriptErrors": 0,
+    "scope": "local static legal pages; no authentication or payment"
+  }
+]

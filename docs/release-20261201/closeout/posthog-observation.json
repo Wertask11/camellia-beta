@@ -1,0 +1,29 @@
+{
+  "project": 594848,
+  "scope": "read-only residual ingestion inspection, 2026-12-01 JST; no insights/settings/events modified",
+  "eventTaxonomyVerified": true,
+  "columnsVerified": [
+    "event",
+    "timestamp",
+    "properties"
+  ],
+  "checkCompletePropertySchemaMissing": [
+    "build_sha",
+    "deployment"
+  ],
+  "queryWindowUTC": [
+    "2026-11-30T15:00:00Z",
+    "2026-12-01T15:00:00Z"
+  ],
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "event_name|received_event_time"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "conclusion": "No check_complete rows returned in the specified day at inspection. This does not prove all events absent; candidate SHA ingestion remains unverified. No KPI, revenue or retention values inferred."
+}

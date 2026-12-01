@@ -1,0 +1,6 @@
+2026-12-01T06:49:33.6986580Z Error: ENOENT: no such file or directory, open 'work/release-closeout-20261201/retention-validate-fixture.json'
+2026-12-01T06:49:33.6988512Z     at file:///home/runner/work/camellia-beta/camellia-beta/tests/financial-retention-cases.mjs:16:3 {
+2026-12-01T06:49:33.6989286Z   code: 'ENOENT',
+2026-12-01T06:49:33.7148973Z FAIL financial-retention-cases 1
+2026-12-01T06:50:46.8037331Z 77/78 suites passed
+2026-12-01T06:50:46.8168404Z ##[error]Process completed with exit code 1.

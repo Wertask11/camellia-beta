@@ -1,0 +1,54 @@
+{
+  "source": "2026-12-01 owner replies: Stripe 全部OK / proposals それでいい",
+  "changesAppliedToServices": false,
+  "plus": {
+    "monthlyPriceYen": 500,
+    "dailyLimit": 60,
+    "historyMessages": 8,
+    "historyChars": 500
+  },
+  "referral": {
+    "trialDays": 7,
+    "autoCharge": false,
+    "inviterRewardsPerJstMonth": 3,
+    "permanentOwnedDecorations": true,
+    "invitationCountLimit": null,
+    "startsAt": "2026-12-01T00:00:00+09:00",
+    "endsAt": "2027-01-01T00:00:00+09:00",
+    "monthlyBudgetYen": 5000,
+    "reservePerTrialYen": 100,
+    "trialAiRequests": 30,
+    "newcomerAfterCap": "grant",
+    "overlapPolicy": "reject_any_prior",
+    "approvedArtwork": {
+      "label": "椿の花",
+      "assetPath": "/decorations/camellia-blossom.svg",
+      "decision": "2026-12-01 owner selected existing artwork; preserve existing catalog IDs"
+    },
+    "startThresholds": "UNSET: owner reply 未設定"
+  },
+  "retention": {
+    "expiredSharesDays": 30,
+    "expiredOperationalRecordsDays": 90,
+    "financialDurationAndLegalBasis": "NOT_CONFIRMED",
+    "serviceClosurePurgeMonths": 6,
+    "accountingReview": "Owner reports accounting confirmation completed; exact classes/durations/anchors not supplied. Owner requested proceeding without further questions; automated deletion remains held."
+  },
+  "seller": "Owner accepted the worksheet; existing public facts retained, no new contact facts invented",
+  "ownerVerified": [
+    "notification reception",
+    "Stripe test purchase",
+    "Plus activation after test purchase",
+    "Stripe test cancellation",
+    "Stripe test refund"
+  ],
+  "notImplied": [
+    "live payment success",
+    "main merge/deploy permission",
+    "notification campaign start",
+    "referral acceptance start",
+    "tax/legal classification",
+    "unprovided threshold approval",
+    "unprovided legal retention values"
+  ]
+}
