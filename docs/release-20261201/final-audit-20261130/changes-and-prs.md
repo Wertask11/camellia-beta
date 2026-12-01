@@ -35,3 +35,6 @@
 |#135|fix/camellia-dev-dependencies-20261130|11c8e07df9f57b120df2ed43f2c38b294a6f96cd|#134|
 
 #124〜#134は依存修復後の全headでCI/Vercel successを確認（evidence/pre-dev-pr-checks.json、同名qualityは最新runを確認）。#135は別に再実行する。固定Previewは新sourceと同一treeのc32465be9abb64ba7c51ea1e1bf93bcffaa345b5へ発行し、Ready/受入は別判定。
+
+
+2026-12-01：PR136 runtime reader/quota/context（cc8404580dd84c3d65f0f89dac1271199ad20756）はCI / Vercel SUCCESS。後続branch fix/camellia-plus-contract-binding-20261201（app source dc1c0c0690ecc18bb88cedb8cb22694284d4ab84）で確認quote/不変snapshot/Stripe結合と23 emulator/76 unitを追加。両者ともmain未merge、固定Preview更新は別に確認する。

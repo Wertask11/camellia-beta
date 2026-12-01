@@ -1,0 +1,21 @@
+{
+  "sourceCode": "dc1c0c0690ecc18bb88cedb8cb22694284d4ab84",
+  "dateJST": "2026-12-01",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "unitSuites": 76,
+  "emulatorSuites": 23,
+  "newContractAssertions": 66,
+  "browserWidths": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    430,
+    768,
+    1280
+  ],
+  "scope": "local unit + real emulator transactions and Rules; actual UI/client with synthetic Stripe/Auth. No real Stripe test-mode, notifications, user login or production changes.",
+  "build": "PASS (committed source dc1c0c0)"
+}

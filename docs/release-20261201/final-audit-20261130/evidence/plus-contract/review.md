@@ -1,0 +1,12 @@
+Review notes (local, 2026-12-01):
+- No chosen business thresholds. 32/2/12 exist only under tests; no config/app default writes.
+- Separate new purchase approval from existing webhook and portal. Mandatory quote digest blocks old clients; no hidden subscription activation.
+- Offer digest binds server price, mode, terms and public policy; private snapshot includes verified Auth creation, customer and approver.
+- One intent per mode/account; uncertain timeout never rotates into a second charge. Old unconfirmed open Checkout holds for review.
+- Signed canonical invoice, canonical subscription and original complete hosted session must agree. Missing pointer after new intake cannot fall through to unlimited legacy entitlement.
+- One immutable snapshot + subscription binding; current operator offer cannot change a paid policy on renewal.
+- Legacy grants and existing trial rights remain protected; no mass record rewrite.
+- Shared account/JST counter retains Free base; no model/thread/refund/reset quota reset.
+- Billing history survives personal profile deletion (emulator simulation), and portal remains available. Full real deletion/paid management acceptance remains untested.
+- New contracts are excluded from unapproved automatic retention. No legal period invented; source legal contradictions remain R-07.
+- Actual Stripe test-mode connection, keys, webhook delivery, cancellation/refund operations, user acceptance and OS notification remain external gates.
