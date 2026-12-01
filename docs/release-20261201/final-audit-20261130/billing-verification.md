@@ -25,3 +25,6 @@ Plusの承認済み会話条件を新契約へ固定し、上限/文脈を適用
 ## 実接続の受入条件
 
 専用テストIDとStripe sandbox/testモードの一致→実500JPY/月Price→Checkoutの最終確認→Webhook到達とPlus1件→重複再送で増えない→更新/支払い失敗/解約予約/再開/返金→個人記録削除後Portal、を同じ候補で検証する。Liveの購入や返金は別承認。Stripeキー本文は送らない。
+
+
+2026-12-01追記：新規Plusの確認quote・不変snapshot・署名Webhookをruntimeへ接続。[plus-contract-binding.md](plus-contract-binding.md)。ローカル76 unit / 23 emulator / 66追加assertions / 8幅UI。実Stripe受入・未決定値・通知配信は未合格。元37/40/75項目の過去証拠を新SHAの合格に流用しない。

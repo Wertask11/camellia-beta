@@ -12,7 +12,8 @@ try{
  const environment={CAMELLIA_NOTIFICATIONS_ENABLED:'true',VAPID_SUBJECT:'mailto:local@example.invalid',VAPID_PUBLIC_KEY:Buffer.concat([Buffer.from([4]),Buffer.from(pub.x,'base64url'),Buffer.from(pub.y,'base64url')]).toString('base64url'),VAPID_PRIVATE_KEY:b.privateKey.export({format:'jwk'}).d};
  assert.equal(vapidConfig(environment),undefined,'different valid keypairs are refused');assert.equal(vapidProblem(environment),'keypair_mismatch');
  const {validPurchaseConfirmation}=await server.ssrLoadModule('/lib/billing/confirmation.ts');
- assert.ok(validPurchaseConfirmation({agreed:true,termsVersion:'2026-11-26'}));
+ assert.ok(validPurchaseConfirmation({agreed:true,termsVersion:'2026-12-01',offerDigest:'a'.repeat(64)}));
+ assert.equal(validPurchaseConfirmation({agreed:true,termsVersion:'2026-12-01'}),false,'old clients cannot buy without confirming the current offer');
  for(const value of [{agreed:false,termsVersion:'2026-11-26'},{agreed:true,termsVersion:'old'},{agreed:true,termsVersion:'2026-11-26',price:1},null])assert.equal(validPurchaseConfirmation(value),false);
  const {billingAnalyticsPayload}=await server.ssrLoadModule('/lib/billing/analytics.ts');
  const row={event:'plus_complete',insertId:randomUUID(),distinctId:'camellia_'+randomUUID(),timestamp:'2026-11-30T00:00:00Z',properties:{currency:'JPY',amount:500},privateText:'DO NOT SEND',email:'PRIVATE@example.invalid'};

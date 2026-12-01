@@ -1,3 +1,4 @@
+import { approvedConversationOffer, contractPath, validConversationContract, validOfferDigest } from './conversation-contract.js';
 import { randomUUID } from 'node:crypto';
 import { billingAdminPath } from './scope.js';
 import { SERVER_ROOT } from '../server/admin.js';
@@ -210,6 +211,12 @@ async function customerInMode(db:Firestore,uid:string,config:StripeConfig,fetche
 export function createStripeAdapter(config: StripeConfig, fetcher: typeof fetch = fetch, now = () => Date.now()): BillingAdapter {
   return {
     id: STRIPE_PROVIDER,
+    async verifyConversationContract(contract,event){
+      const pointer=event.conversationContract;
+      if(!pointer||typeof contract.sessionId!=='string'||!/^cs_[A-Za-z0-9_]+$/.test(contract.sessionId))return false;
+      const session=await stripeCall(config,`/checkout/sessions/${encodeURIComponent(contract.sessionId)}`,undefined,fetcher);
+      return session.livemode===stripeLive(config)&&session.status==='complete'&&session.mode==='subscription'&&str(session.customer)===event.customerId&&str(session.subscription)===pointer.subscriptionId&&text(obj(session.metadata).camellia_contract)===pointer.id;
+    },
     async verify(raw, signature) {
       if (!verifyStripeSignature(raw, signature, config.webhookSecret, Math.floor(now() / 1000))) throw new Error('INVALID_SIGNATURE');
       const event = obj(JSON.parse(Buffer.from(raw).toString('utf8')));
@@ -232,6 +239,18 @@ export function createStripeAdapter(config: StripeConfig, fetcher: typeof fetch 
         event.data={...obj(event.data),object:canonical};
       }
       const normalized = await normalizeStripeEvent(event,canonicalInvoice);
+      if(!('ignored' in normalized)&&normalized.kind==='paid'){
+        const invoice=obj(obj(event.data).object),details=obj(invoice.subscription_details),parent=obj(obj(invoice.parent).subscription_details);
+        const subscriptionId=str(invoice.subscription)||str(parent.subscription);
+        const invoiceContract=text(obj(details.metadata).camellia_contract)||text(obj(parent.metadata).camellia_contract);
+        if(subscriptionId){
+          const sub=await stripeCall(config,`/subscriptions/${encodeURIComponent(subscriptionId)}`,undefined,fetcher);
+          if(sub.livemode!==stripeLive(config)||str(sub.customer)!==normalized.customerId||str(sub)!==subscriptionId)throw new Error('INVALID_STRIPE_EVENT');
+          const contractId=text(obj(sub.metadata).camellia_contract)||invoiceContract;
+          if(invoiceContract&&contractId!==invoiceContract)throw new Error('INVALID_STRIPE_EVENT');
+          if(contractId)normalized.conversationContract={id:contractId,subscriptionId};
+        }else if(invoiceContract)throw new Error('INVALID_STRIPE_EVENT');
+      }
       // The Stripe account may also sell other products. Acknowledge their events without touching Camellia,
       // so Stripe never sees errors and never disables the endpoint.
       if (!('ignored' in normalized) && normalized.priceId !== config.priceId) return { ignored: true, type: text(event.type) };
@@ -270,8 +289,12 @@ function hasPaidPeriod(invoices: Obj, priceId: string, now: number) {
  * Never opens a second subscription: someone who already pays (even before the webhook arrives)
  * gets ALREADY_PLUS, and an unfinished Checkout page is reused instead of creating another.
  */
-export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'getUser'> }, uid: string, config: StripeConfig, fetcher: typeof fetch = fetch, now = Date.now()) {
-  if(!billingApproved((await deps.db.doc(`${SERVER_ROOT}/config/billing`).get()).data(),config))throw new CheckoutError(503,'BILLING_NOT_READY');
+export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'getUser'>; offerDigest?:string }, uid: string, config: StripeConfig, fetcher: typeof fetch = fetch, now = Date.now()) {
+  const [billingCfg,observation]=await Promise.all([deps.db.doc(`${SERVER_ROOT}/config/billing`).get(),deps.db.doc(`${SERVER_ROOT}/config/ai_observation`).get()]);
+  if(!billingApproved(billingCfg.data(),config))throw new CheckoutError(503,'BILLING_NOT_READY');
+  const approved=approvedConversationOffer(billingCfg.data(),config.priceId,stripeLive(config),observation.data(),now);
+  if(!approved)throw new CheckoutError(503,'PLUS_POLICY_NOT_READY');
+  if(!validOfferDigest(deps.offerDigest)||deps.offerDigest!==approved.offer.digest)throw new CheckoutError(409,'CONFIRMATION_REQUIRED');
   const price=await stripeCall(config,`/prices/${encodeURIComponent(config.priceId)}`,undefined,fetcher);
   if(price.id!==config.priceId || price.active!==true || price.livemode!==stripeLive(config) || price.currency!=='jpy' || price.unit_amount!==PLUS_PRICE_YEN || obj(price.recurring).interval!=='month' || obj(price.recurring).interval_count!==1 || obj(price.recurring).usage_type==='metered' || price.billing_scheme!=='per_unit')throw new CheckoutError(503,'BILLING_PRICE_INVALID');
   const account = await deps.auth.getUser(uid),
@@ -288,7 +311,14 @@ export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'get
     if(((subscriptions.data as unknown[]|undefined)??[]).some(value=>{const sub=obj(value);return !['canceled','incomplete_expired'].includes(text(sub.status)) && ((obj(sub.items).data as unknown[]|undefined)??[]).some(item=>str(obj(item).price)===config.priceId);}))throw new CheckoutError(409,'ALREADY_PLUS');
     if (hasPaidPeriod(paid, config.priceId, now)) throw new CheckoutError(409, 'ALREADY_PLUS');
     const reusable = ((open.data as unknown[] | undefined) ?? []).map(obj).find((s) => s.mode === 'subscription' && obj(s.metadata).camellia === 'plus' && text(s.url).startsWith('https://checkout.stripe.com/'));
-    if (reusable) return text(reusable.url);
+    if (reusable) {
+      const id=text(obj(reusable.metadata).camellia_contract);
+      if(!id)throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
+      let contract:Record<string,unknown>|undefined;
+      try{contract=(await deps.db.doc(contractPath(id,live)).get()).data();}catch{throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');}
+      if(!validConversationContract(contract,{id,uid,identityCreatedAt:account.metadata.creationTime,customerId,priceId:config.priceId,live},now)||contract?.sessionId!==str(reusable)||contract.offerDigest!==deps.offerDigest||reusable.livemode!==live||str(reusable.customer)!==customerId)throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
+      return text(reusable.url);
+    }
   }
   if (!customerId) {
     const customer = await stripeCall(config, '/customers', { 'metadata[camellia]': 'plus' }, fetcher, `camellia-customer-${live ? 'live' : 'test'}-${uid}`);
@@ -318,14 +348,33 @@ export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'get
     const previousSession=await stripeCall(config,`/checkout/sessions/${encodeURIComponent(text(previousIntent.sessionId))}`,undefined,fetcher);
     if(previousSession.livemode!==live || str(previousSession.customer)!==customerId)throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
     if(previousSession.status==='complete')throw new CheckoutError(409,'ALREADY_PLUS');
-    if(previousSession.status==='open' && text(previousSession.url).startsWith('https://checkout.stripe.com/'))return text(previousSession.url);
+    if(previousSession.status==='open' && text(previousSession.url).startsWith('https://checkout.stripe.com/')){
+      const id=text(previousIntent.id);
+      let contract:Record<string,unknown>|undefined;
+      try{contract=(await deps.db.doc(contractPath(id,live)).get()).data();}catch{throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');}
+      if(!validConversationContract(contract,{id,uid,identityCreatedAt:account.metadata.creationTime,customerId,priceId:config.priceId,live},now)||contract?.sessionId!==str(previousSession)||contract.offerDigest!==deps.offerDigest||text(obj(previousSession.metadata).camellia_contract)!==id)throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
+      return text(previousSession.url);
+    }
     if(previousSession.status!=='expired')throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
     expiredIntent=text(previousIntent.id);
   }
   const intent=await deps.db.runTransaction(async tx=>{
     const old=(await tx.get(intentRef)).data();
-    if(old && old.id!==expiredIntent && old.priceId===config.priceId && old.customerId===customerId && Number(old.expiresAt)>now)return old;
-    const value={id:randomUUID(),priceId:config.priceId,customerId,expiresAt:now+24*3600000};tx.set(intentRef,value);return value;
+    const bindingRef=deps.db.doc(billingCustomerPath(STRIPE_PROVIDER,customerId,live));
+    const binding=(await tx.get(bindingRef)).data();
+    if(!binding||binding.uid!==uid||binding.identityCreatedAt!==account.metadata.creationTime)throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
+    if(old && old.id!==expiredIntent && old.priceId===config.priceId && old.customerId===customerId && Number(old.expiresAt)>now){
+      if(!validOfferDigest(old.offerDigest)||old.offerDigest!==deps.offerDigest)throw new CheckoutError(409,'CONFIRMATION_REQUIRED');
+      const saved=(await tx.get(deps.db.doc(contractPath(text(old.id),live)))).data();
+      if(!validConversationContract(saved,{id:text(old.id),uid,identityCreatedAt:account.metadata.creationTime,customerId,priceId:config.priceId,live},now))throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
+      return old;
+    }
+    // A failed response is ambiguous. Never rotate a not-yet-confirmed session after a local timeout.
+    if(old && old.id!==expiredIntent)throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
+    const id=randomUUID(),value={id,priceId:config.priceId,customerId,offerDigest:approved.offer.digest,expiresAt:now+24*3600000};
+    tx.create(deps.db.doc(contractPath(id,live)),{id,uid,identityCreatedAt:account.metadata.creationTime,customerId,priceId:config.priceId,livemode:live,termsVersion:approved.offer.termsVersion,offerDigest:approved.offer.digest,policy:approved.policy,createdAt:new Date(now).toISOString()});
+    tx.set(bindingRef,{conversationPolicyRequiredFrom:binding.conversationPolicyRequiredFrom??new Date(Math.floor(now/1000)*1000).toISOString()},{merge:true});
+    tx.set(intentRef,value);return value;
   });
   const session = await stripeCall(config, '/checkout/sessions', {
     mode: 'subscription',
@@ -335,14 +384,22 @@ export async function startCheckout(deps: { db: Firestore; auth: Pick<Auth, 'get
     'payment_method_types[0]':'card',
     'consent_collection[terms_of_service]':'required',
     'metadata[camellia]': 'plus',
+    'metadata[camellia_contract]': text(intent.id),
     'subscription_data[metadata][camellia]': 'plus',
+    'subscription_data[metadata][camellia_contract]': text(intent.id),
     locale: 'ja',
     success_url: `${config.appUrl}/?plus=success`,
     cancel_url: `${config.appUrl}/?plus=cancel`,
   }, fetcher, `camellia-checkout-${live?'live':'test'}-${uid}-${intent.id}`);
   const url = text(session.url);
-  if (!url.startsWith('https://checkout.stripe.com/')) throw new CheckoutError(503, 'BILLING_UNAVAILABLE');
-  if(/^cs_[A-Za-z0-9_]+$/.test(text(session.id)))await intentRef.set({sessionId:text(session.id)},{merge:true});
+  if (!url.startsWith('https://checkout.stripe.com/')||session.livemode!==live||session.mode!=='subscription'||str(session.customer)!==customerId||text(obj(session.metadata).camellia_contract)!==intent.id) throw new CheckoutError(503, 'BILLING_UNAVAILABLE');
+  if(!/^cs_[A-Za-z0-9_]+$/.test(text(session.id)))throw new CheckoutError(503,'BILLING_UNAVAILABLE');
+  await deps.db.runTransaction(async tx=>{
+    const contractRef=deps.db.doc(contractPath(text(intent.id),live));
+    const [latest,contract]=await Promise.all([tx.get(intentRef),tx.get(contractRef)]);
+    if(latest.data()?.id!==intent.id||!contract.exists||contract.data()?.sessionId&&contract.data()?.sessionId!==text(session.id))throw new CheckoutError(503,'BILLING_REVIEW_REQUIRED');
+    tx.update(contractRef,{sessionId:text(session.id)});tx.update(intentRef,{sessionId:text(session.id)});
+  });
   return url;
 }
 /** Stripe's hosted page for cancelling the subscription or changing the card. */

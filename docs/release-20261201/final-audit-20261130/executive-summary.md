@@ -47,3 +47,6 @@ main/Productionは930c0d8を維持。最新mainから作業し、依存・デー
 追加の最終依存修正はPR135、source11c8e07。fresh npm ci/lint/typecheck/74 unit/21 emulator/buildと、6幅のFree・会話・通知・compiled Worker計30ケースを再実行しPASS。全依存のCritical/Highも0へ修正、Moderateは全体21・本番用11が残る。詳細は[dev-dependency-security.md](dev-dependency-security.md)。正式公開/実通知/決済の判定は変えない。
 
 12/1追加：R-05のruntime側をsource249da0cで実装し、承認済み新契約のquota/context・旧権利・Free30をローカルで回帰。75 unit/22 emulator/build/8 browserケースPASS。Checkout/署名Webhookへsnapshotを作成・固定する側は続けて実装する。全体NO-GOと本番未反映は維持。
+
+
+2026-12-01追記：新規Plusの確認quote・不変snapshot・署名Webhookをruntimeへ接続。[plus-contract-binding.md](plus-contract-binding.md)。ローカル76 unit / 23 emulator / 66追加assertions / 8幅UI。実Stripe受入・未決定値・通知配信は未合格。元37/40/75項目の過去証拠を新SHAの合格に流用しない。

@@ -18,3 +18,8 @@ v3/v4の大規模一括書換えはしない。長会話だけconversation-chunk
 本番前に専用IDで新旧データ・2端末・offline・削除・rollback受入が必要。新segmentを書いた後に、segment非対応の930c0d8へ単純に戻す運用はしない。旧readerは復元を拒否し得るため、chunk readerとCAS/tombstone保護を残した互換rollback候補を用意し、専用IDで検証する必要がある。現在この実環境rollback受入は未実施。
 
 障害時は新規Checkout/紹介受付/配信を個別に止め、既存Webhook/Portal/永久権利・私的原本を保持する。利用者データを空snapshotで上書きしない。DB復元は責任者がsnapshotの時点/対象と最近の支払いを突合し、まず別DB/専用IDで検証する。全体復元や古いRulesのdeployを自動実行しない。
+
+
+## 新規Plus条件のrollback floor（2026-12-01）
+
+新規policy付き有料契約を1件でも発行した後は、少なくともPR136のreader・JST quota・context制限を保持したrollbackが必要。PR135以前のreaderへ戻すと新しいsnapshotを無視して無制限の旧Plusと扱い得る。writerを止めても、読み取り/既存Webhook/Portalと不変snapshotは残す。先に新規受付を止め、mode別の契約/receipt/元のStripe sessionを突合する。snapshotを消して旧プラン扱いへ戻すことは禁止。archive chunkのreader floorは従来どおり別に維持する。実環境rollback受入はまだ未実施。

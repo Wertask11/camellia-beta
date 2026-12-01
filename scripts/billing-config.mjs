@@ -1,25 +1,131 @@
-/**
- * Deliberate operator CLI; never called by builds or app routes.
- * Approves (or stops) Stripe billing for Camellia Plus at 500 JPY / month.
- *   node scripts/billing-config.mjs --show
- *   node scripts/billing-config.mjs --approve <price_ID> "<approver name>"
- *   node scripts/billing-config.mjs --stop
- * Stopping blocks new checkout and webhook processing; already paid periods stay valid.
- */
-import { cert, initializeApp } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
-const [operation, priceId, approvedBy] = process.argv.slice(2);
-if (!['--show', '--approve', '--stop'].includes(operation) || (operation === '--approve' && (!/^price_[A-Za-z0-9]+$/.test(priceId ?? '') || !approvedBy?.trim())))
-  throw new Error('Usage: node scripts/billing-config.mjs --show | --approve <price_ID> "<approver>" | --stop');
-const account = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON || 'null');
-if (account?.project_id !== 'emusch-2a111') throw new Error('Expected Camellia project');
-const db = getFirestore(initializeApp({ credential: cert(account) })),
-  ref = db.doc('camellia_admin/release_phase1/config/billing');
-if (operation === '--show') console.log((await ref.get()).data() ?? 'not configured');
-else if (operation === '--stop') {
-  await ref.set({ enabled: false, stoppedAt: new Date().toISOString() }, { merge: true });
-  console.log('Billing stopped. New checkout and webhook processing are blocked.');
-} else {
-  await ref.set({ approved: true, enabled: true, provider: 'stripe', priceYen: 500, currency: 'JPY', interval: 'month', monthlyPriceId: priceId, approvedBy: approvedBy.trim(), approvedAt: new Date().toISOString() });
-  console.log('Billing approved for', priceId, '. STRIPE_PLUS_PRICE_ID in Vercel must be the same price.');
+/** Operator-only. Validation and dry-run never mutate Firebase. New intake remains OFF after approval. */
+import { readFileSync } from 'node:fs';
+import { createServer } from 'vite';
+const args = process.argv.slice(2),
+  [operation, file] = args;
+const usage =
+  'Usage: node scripts/billing-config.mjs --validate <approved.json> | --approve <approved.json> | --show | --stop | --enable';
+if (
+  !['--validate', '--approve', '--show', '--stop', '--enable'].includes(
+    operation,
+  ) ||
+  (['--validate', '--approve'].includes(operation)
+    ? args.length !== 2
+    : args.length !== 1)
+)
+  throw new Error(usage);
+const loader = await createServer({
+  configFile: false,
+  root: process.cwd(),
+  server: { middlewareMode: true, hmr: false },
+});
+try {
+  const { approvedConversationPolicy } = await loader.ssrLoadModule(
+    '/lib/membership/conversation-policy.ts',
+  );
+  const { approvedConversationOffer } = await loader.ssrLoadModule(
+    '/lib/billing/conversation-contract.ts',
+  );
+  const { stripeConfig, stripeLive, billingApproved } =
+    await loader.ssrLoadModule('/lib/billing/stripe.ts');
+  let proposed;
+  if (operation === '--validate' || operation === '--approve') {
+    proposed = JSON.parse(readFileSync(file, 'utf8'));
+    const allowed = [
+      'approved',
+      'enabled',
+      'provider',
+      'priceYen',
+      'currency',
+      'interval',
+      'monthlyPriceId',
+      'approvedBy',
+      'approvedAt',
+      'conversationPolicy',
+    ];
+    if (
+      !proposed ||
+      typeof proposed !== 'object' ||
+      Array.isArray(proposed) ||
+      Object.keys(proposed).some((k) => !allowed.includes(k)) ||
+      proposed.approved !== true ||
+      proposed.provider !== 'stripe' ||
+      proposed.priceYen !== 500 ||
+      proposed.currency !== 'JPY' ||
+      proposed.interval !== 'month' ||
+      !/^price_[A-Za-z0-9]+$/.test(proposed.monthlyPriceId) ||
+      typeof proposed.approvedBy !== 'string' ||
+      !proposed.approvedBy.trim() ||
+      !Number.isFinite(Date.parse(proposed.approvedAt)) ||
+      Date.parse(proposed.approvedAt) > Date.now() ||
+      !approvedConversationPolicy(proposed.conversationPolicy)
+    )
+      throw new Error('INVALID_APPROVED_BILLING_POLICY');
+    proposed = { ...proposed, enabled: false };
+    if (operation === '--validate') {
+      console.log(
+        'VALID: approved conditions. No Firebase connection or write; approval keeps new intake OFF.',
+      );
+      process.exitCode = 0;
+    }
+  }
+  if (operation !== '--validate') {
+    const { cert, initializeApp } = await import('firebase-admin/app'),
+      { getFirestore } = await import('firebase-admin/firestore');
+    const account = JSON.parse(
+      process.env.FIREBASE_SERVICE_ACCOUNT_JSON || 'null',
+    );
+    if (account?.project_id !== 'emusch-2a111')
+      throw new Error('Expected Camellia project');
+    const db = getFirestore(initializeApp({ credential: cert(account) })),
+      ref = db.doc('camellia_admin/release_phase1/config/billing');
+    if (operation === '--show')
+      console.log((await ref.get()).data() ?? 'not configured');
+    if (operation === '--stop') {
+      await ref.set(
+        { enabled: false, stoppedAt: new Date().toISOString() },
+        { merge: true },
+      );
+      console.log(
+        'New purchases stopped. Existing signed webhooks, paid rights and customer management remain available.',
+      );
+    }
+    if (operation === '--approve') {
+      await ref.set(proposed);
+      console.log(
+        'Approved conditions saved with intake OFF. Enable only after Preview acceptance and operator approval.',
+      );
+    }
+    if (operation === '--enable') {
+      const config = stripeConfig(process.env, true);
+      if (!config) throw new Error('STRIPE_CONFIGURATION_REQUIRED');
+      await db.runTransaction(async (tx) => {
+        const [billing, ai] = await Promise.all([
+          tx.get(ref),
+          tx.get(db.doc('camellia_admin/release_phase1/config/ai_observation')),
+        ]);
+        const v = billing.data();
+        if (
+          !billingApproved(
+            { ...v, enabled: true },
+            { ...config, checkoutEnabled: true },
+          ) ||
+          !approvedConversationOffer(
+            v,
+            config.priceId,
+            stripeLive(config),
+            ai.data(),
+          )
+        )
+          throw new Error('APPROVED_POLICY_AND_CURRENT_PRICING_REQUIRED');
+        tx.update(ref, { enabled: true });
+      });
+      console.log(
+        'Operator enabled new intake. Runtime environment flag is also required.',
+      );
+    }
+    await db.terminate();
+  }
+} finally {
+  await loader.close();
 }

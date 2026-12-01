@@ -1,3 +1,4 @@
+import {fixtureConversationPolicy,fixtureAiObservation,fixtureOffer} from './fixtures/approved-plus-policy.mjs';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { createServer } from 'vite';
@@ -15,31 +16,37 @@ try {
   const calls = [], stripeLists = { open: [], paid: [] };
   const fakeStripe = async (url, init) => {
     calls.push({ url, body: init.body ?? '', key: init.headers['Idempotency-Key'] });
-    const json = url.includes('/prices/') ? {id:'price_LOCAL',active:true,livemode:false,currency:'jpy',unit_amount:500,billing_scheme:'per_unit',recurring:{interval:'month',interval_count:1,usage_type:'licensed'}} : url.endsWith('/customers') ? { id: 'cus_LOCAL1',livemode:false } : url.endsWith('/checkout/sessions') ? { url: 'https://checkout.stripe.com/c/pay/LOCAL' } : url.endsWith('/billing_portal/sessions') ? { url: 'https://billing.stripe.com/p/session/LOCAL' }
-      : url.includes('/checkout/sessions?') ? { data: stripeLists.open } : url.includes('/invoices?') ? { data: stripeLists.paid } : url.includes('/subscriptions?') ? {data:[]} : url.endsWith('/invoices/in_LOCAL1') ? invoice : {};
+    const json = url.includes('/prices/') ? {id:'price_LOCAL',active:true,livemode:false,currency:'jpy',unit_amount:500,billing_scheme:'per_unit',recurring:{interval:'month',interval_count:1,usage_type:'licensed'}} : url.endsWith('/customers') ? { id: 'cus_LOCAL1',livemode:false } : url.endsWith('/checkout/sessions') ? {id:'cs_LOCAL',livemode:false,mode:'subscription',customer:'cus_LOCAL1',metadata:{camellia_contract:new URLSearchParams(init.body).get('metadata[camellia_contract]')}, url: 'https://checkout.stripe.com/c/pay/LOCAL' } : url.endsWith('/billing_portal/sessions') ? { url: 'https://billing.stripe.com/p/session/LOCAL' }
+      : url.endsWith('/checkout/sessions/cs_LOCAL')?{id:'cs_LOCAL',customer:'cus_LOCAL1',livemode:false,status:'open',mode:'subscription',metadata:{camellia_contract:contractId},url:'https://checkout.stripe.com/c/pay/LOCAL'} : url.includes('/checkout/sessions?') ? { data: stripeLists.open } : url.includes('/invoices?') ? { data: stripeLists.paid } : url.includes('/subscriptions?') ? {data:[]} : url.endsWith('/invoices/in_LOCAL1') ? invoice : {};
     return { ok: true, status: 200, json: async () => json };
   };
   assert.equal((await memberStatus(db, uid)).checkoutReady, false, 'keys alone do not open checkout without operator approval');
-  await db.doc('camellia_admin/release_phase1/config/billing').set({ approved: true, enabled: true, provider: 'stripe', priceYen: 500, currency: 'JPY', interval: 'month', monthlyPriceId: 'price_LOCAL', approvedBy: 'LOCAL OPERATOR', approvedAt: '2026-11-25T00:00:00Z' });
+  await db.doc('camellia_admin/release_phase1/config/billing').set({ approved: true, enabled: true, provider: 'stripe', priceYen: 500, currency: 'JPY', interval: 'month', conversationPolicy:fixtureConversationPolicy,monthlyPriceId: 'price_LOCAL', approvedBy: 'LOCAL OPERATOR', approvedAt: '2026-11-25T00:00:00Z' });
+  await db.doc('camellia_admin/release_phase1/config/ai_observation').set(fixtureAiObservation());
+  const offerDigest=await fixtureOffer(server,db,config.priceId,false),liveOfferDigest=await fixtureOffer(server,db,config.priceId,true);
   assert.equal((await memberStatus(db, uid)).checkoutReady, true);
   await assert.rejects(openBillingPortal(db, uid, config, fakeStripe), { code: 'NO_SUBSCRIPTION' });
 
-  assert.equal(await startCheckout({ db, auth }, uid, config, fakeStripe), 'https://checkout.stripe.com/c/pay/LOCAL');
+  assert.equal(await startCheckout({ db, auth,offerDigest }, uid, config, fakeStripe), 'https://checkout.stripe.com/c/pay/LOCAL');
   const session = new URLSearchParams(calls.find((c) => c.url.endsWith('/checkout/sessions')).body);
   assert.equal(session.get('customer'), 'cus_LOCAL1'); assert.equal(session.get('line_items[0][price]'), 'price_LOCAL'); assert.equal(session.get('mode'), 'subscription');
   assert.equal(session.get('metadata[camellia]'), 'plus');
   assert.match(calls.find((c) => c.url.endsWith('/checkout/sessions')).key, /^camellia-checkout-test-stripe-local-owner-[a-f0-9-]+$/, 'a double tap within a minute reuses the same Checkout session');
-  await startCheckout({ db, auth }, uid, config, fakeStripe);
+  const contractId=session.get('metadata[camellia_contract]');
+  assert.ok(contractId,'new checkout carries its immutable contract pointer');
+  await startCheckout({ db, auth,offerDigest }, uid, config, fakeStripe);
   assert.equal(calls.filter((c) => c.url.endsWith('/customers')).length, 1, 'customer is reused');
   assert.ok(calls.some((c) => c.url.includes('/invoices?status=paid') && c.url.includes('customer=cus_LOCAL1')), 'paid invoices are checked before a new Checkout');
   stripeLists.open = [{ mode: 'subscription', metadata: { camellia: 'plus' }, url: 'https://checkout.stripe.com/c/pay/OPEN' }, { mode: 'payment', metadata: {}, url: 'https://checkout.stripe.com/c/pay/OTHER' }];
-  assert.equal(await startCheckout({ db, auth }, uid, config, fakeStripe), 'https://checkout.stripe.com/c/pay/OPEN', 'an unfinished Camellia Checkout is reused, not duplicated');
+  await assert.rejects(startCheckout({db,auth,offerDigest},uid,config,fakeStripe),{code:'BILLING_REVIEW_REQUIRED'},'legacy open session without confirmed policy cannot silently become a new contract');
+  stripeLists.open[0]={...stripeLists.open[0],id:'cs_LOCAL',customer:'cus_LOCAL1',livemode:false,metadata:{camellia:'plus',camellia_contract:contractId}};
+  assert.equal(await startCheckout({ db, auth,offerDigest }, uid, config, fakeStripe), 'https://checkout.stripe.com/c/pay/OPEN', 'an unfinished Camellia Checkout is reused, not duplicated');
   stripeLists.open = [];
   const nowSec = Math.floor(Date.now() / 1000);
   stripeLists.paid = [{ id: 'in_OTHER', lines: { data: [{ price: { id: 'price_OTHER_PRODUCT' }, period: { start: nowSec, end: nowSec + 86400 } }] } }];
-  assert.ok((await startCheckout({ db, auth }, uid, config, fakeStripe)).startsWith('https://checkout.stripe.com/'), 'other products on the account do not block Plus');
+  assert.ok((await startCheckout({ db, auth,offerDigest }, uid, config, fakeStripe)).startsWith('https://checkout.stripe.com/'), 'other products on the account do not block Plus');
   stripeLists.paid = [{ id: 'in_EARLY', lines: { data: [{ price: { id: 'price_LOCAL' }, period: { start: nowSec, end: nowSec + 86400 } }] } }];
-  await assert.rejects(startCheckout({ db, auth }, uid, config, fakeStripe), { code: 'ALREADY_PLUS' }, 'paid in Stripe but webhook not yet arrived: no second subscription');
+  await assert.rejects(startCheckout({ db, auth,offerDigest }, uid, config, fakeStripe), { code: 'ALREADY_PLUS' }, 'paid in Stripe but webhook not yet arrived: no second subscription');
   stripeLists.paid = [];
   assert.equal((await db.doc(billingAccountPath(uid,false)).get()).data().customerId, 'cus_LOCAL1');
 
@@ -55,7 +62,7 @@ try {
   assert.equal(status.plan, 'plus'); assert.equal(status.paid, true);
   assert.equal((await send({ id: 'evt_paid', type: 'invoice.paid', created: t, data: { object: invoice } })).body.duplicate, true);
   assert.equal(await openBillingPortal(db, uid, config, fakeStripe), 'https://billing.stripe.com/p/session/LOCAL');
-  await assert.rejects(startCheckout({ db, auth }, uid, config, fakeStripe, now + 1000), { code: 'ALREADY_PLUS' }, 'a paying member cannot start a second subscription');
+  await assert.rejects(startCheckout({ db, auth,offerDigest }, uid, config, fakeStripe, now + 1000), { code: 'ALREADY_PLUS' }, 'a paying member cannot start a second subscription');
   assert.equal(status.cancelAtPeriodEnd, false, 'renews by default');
   assert.equal(status.sharingReady, true, 'partner sharing opens with payments for Plus');
   const { PartnerShareService } = await server.ssrLoadModule('/lib/partner/service.ts');
@@ -77,7 +84,7 @@ try {
   const liveStripe = async (url, init) => {
     liveCalls.push({ url, body: init.body ?? '' });
     if (/\/(customers|invoices)\/(cus|in)_LOCAL1$/.test(url)) return { ok: false, status: 404, json: async () => ({ error: { code: 'resource_missing' } }) };
-    const json = url.includes('/prices/') ? {id:'price_LOCAL',active:true,livemode:true,currency:'jpy',unit_amount:500,billing_scheme:'per_unit',recurring:{interval:'month',interval_count:1,usage_type:'licensed'}} : url.endsWith('/customers') ? { id: 'cus_LIVE1', livemode: true } : url.endsWith('/checkout/sessions') ? { url: 'https://checkout.stripe.com/c/pay/LIVE' } : url.endsWith('/billing_portal/sessions') ? { url: 'https://billing.stripe.com/p/session/LIVE' } : url.includes('?') ? { data: [] } : url.endsWith('/invoices/in_LIVE1') ? liveInvoice : { livemode: true };
+    const json = url.includes('/prices/') ? {id:'price_LOCAL',active:true,livemode:true,currency:'jpy',unit_amount:500,billing_scheme:'per_unit',recurring:{interval:'month',interval_count:1,usage_type:'licensed'}} : url.endsWith('/customers') ? { id: 'cus_LIVE1', livemode: true } : url.endsWith('/checkout/sessions') ? {id:'cs_LIVE',livemode:true,mode:'subscription',customer:'cus_LIVE1',metadata:{camellia_contract:new URLSearchParams(init.body).get('metadata[camellia_contract]')}, url: 'https://checkout.stripe.com/c/pay/LIVE' } : url.endsWith('/billing_portal/sessions') ? { url: 'https://billing.stripe.com/p/session/LIVE' } : url.includes('?') ? { data: [] } : url.endsWith('/invoices/in_LIVE1') ? liveInvoice : { livemode: true };
     return { ok: true, status: 200, json: async () => json };
   };
   const { paidRecordInMode } = await server.ssrLoadModule('/lib/billing/stripe.ts');
@@ -89,7 +96,7 @@ try {
   assert.equal(await paidRecordInMode(db,legacyUid,liveConfig,liveStripe),undefined);
   assert.equal((await legacyRef.get()).data().livemode,undefined,'legacy source remains untouched after a mode mismatch');
   await assert.rejects(openBillingPortal(db, uid, liveConfig, liveStripe), { code: 'NO_SUBSCRIPTION' }, 'a sandbox customer is never sent to live Stripe');
-  assert.equal(await startCheckout({ db, auth }, uid, liveConfig, liveStripe, now + 1000), 'https://checkout.stripe.com/c/pay/LIVE', 'the sandbox purchase does not block a real one');
+  assert.equal(await startCheckout({ db, auth,offerDigest:liveOfferDigest }, uid, liveConfig, liveStripe, now + 1000), 'https://checkout.stripe.com/c/pay/LIVE', 'the sandbox purchase does not block a real one');
   assert.equal(new URLSearchParams(liveCalls.filter((c) => c.url.endsWith('/checkout/sessions')).at(-1).body).get('customer'), 'cus_LIVE1', 'a separate live customer is used; the sandbox binding is preserved');
   assert.deepEqual((({ customerId, livemode }) => ({ customerId, livemode }))((await db.doc(billingAccountPath(uid,true)).get()).data()), { customerId: 'cus_LIVE1', livemode: true });
   assert.equal((await db.doc(billingAccountPath(uid,false)).get()).data().customerId,'cus_LOCAL1','switching to live never destroys test management');
@@ -107,6 +114,6 @@ try {
   // Leave the shared emulator as found: later billing suites count these collections.
   const root = 'camellia_admin/release_phase1';
   for (const name of ['partner_shares', 'billing_analytics_outbox', 'billing_events', 'billing_receipts', 'billing_customers']) await db.recursiveDelete(db.collection(`${root}/${name}`));
-  await db.doc(`${root}/config/billing`).delete(); await db.recursiveDelete(db.doc('camellia_users/stripe-local-owner'));
+  await db.doc(`${root}/config/billing`).delete(); await db.doc(`${root}/config/ai_observation`).delete(); await db.recursiveDelete(db.doc('camellia_users/stripe-local-owner'));
   await server.close(); await db.terminate(); await deleteApp(app);
 }

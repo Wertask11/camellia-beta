@@ -1,377 +1,386 @@
-api/camellia/billing-webhook.ts
-api/camellia/checkout.ts
-api/camellia/membership.ts
-api/camellia/notification-cron.ts
-api/camellia/notification-settings.ts
-api/camellia/referral.ts
-api/camellia/share.ts
-api/camellia/tree-decoration.ts
-components/AccountSettings.tsx
-components/MemberInvite.tsx
-components/NotificationPreferences.tsx
-components/PartnerShareDialog.tsx
-components/PlanCard.tsx
-components/PlusOffer.tsx
-components/ReferralPreparation.tsx
-components/TreeDecorations.tsx
-docs/release-20261201/final-audit-20261130/README.md
-docs/release-20261201/final-audit-20261130/audit-comparison-75.md
-docs/release-20261201/final-audit-20261130/billing-verification.md
-docs/release-20261201/final-audit-20261130/changes-and-prs.md
-docs/release-20261201/final-audit-20261130/completion-matrix-40.md
-docs/release-20261201/final-audit-20261130/data-retention-inventory.md
-docs/release-20261201/final-audit-20261130/dev-dependency-security.md
-docs/release-20261201/final-audit-20261130/evidence/audit-production-fixed.json
-docs/release-20261201/final-audit-20261130/evidence/audit-production.json
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/320-library.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/320-selector.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/320-thread.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/360-library.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/360-selector.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/360-thread.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/375-library.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/375-selector.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/375-thread.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/390-library.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/390-selector.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/390-thread.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/412-library.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/412-selector.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/412-thread.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/430-library.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/430-selector.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/430-thread.png
-docs/release-20261201/final-audit-20261130/evidence/browser-conversation/results.json
-docs/release-20261201/final-audit-20261130/evidence/browser-execution.json
-docs/release-20261201/final-audit-20261130/evidence/browser-free/320.png
-docs/release-20261201/final-audit-20261130/evidence/browser-free/360.png
-docs/release-20261201/final-audit-20261130/evidence/browser-free/375.png
-docs/release-20261201/final-audit-20261130/evidence/browser-free/390.png
-docs/release-20261201/final-audit-20261130/evidence/browser-free/412.png
-docs/release-20261201/final-audit-20261130/evidence/browser-free/430.png
-docs/release-20261201/final-audit-20261130/evidence/browser-free/results.json
-docs/release-20261201/final-audit-20261130/evidence/build-hobby.log
-docs/release-20261201/final-audit-20261130/evidence/build-notification-entry.log
-docs/release-20261201/final-audit-20261130/evidence/build-release.log
-docs/release-20261201/final-audit-20261130/evidence/build-size.json
-docs/release-20261201/final-audit-20261130/evidence/candidate-deployment-status.json
-docs/release-20261201/final-audit-20261130/evidence/changed-files.txt
-docs/release-20261201/final-audit-20261130/evidence/current-ci.json
-docs/release-20261201/final-audit-20261130/evidence/current-prs.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies-publication.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/after-audit-all.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/after-audit-production.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/aligned-install.log
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/before-audit-all.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/before-audit-production.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/320-library.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/320-selector.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/320-thread.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/360-library.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/360-selector.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/360-thread.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/375-library.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/375-selector.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/375-thread.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/390-library.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/390-selector.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/390-thread.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/412-library.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/412-selector.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/412-thread.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/430-library.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/430-selector.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/430-thread.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/results.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-execution.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/320.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/360.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/375.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/390.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/412.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/430.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/results.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/build.log
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/320.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/360.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/375.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/390.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/412.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/430.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/results.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/server.log
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/firestore.log
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/first-install-peer-failure.log
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/lint.log
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/320-account.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/320-free.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/360-account.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/360-free.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/375-account.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/375-free.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/390-account.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/390-free.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/412-account.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/412-free.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/430-account.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/430-free.png
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/results.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/npm-ci.log
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/old-entry-selector-failure.log
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/result.json
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/typecheck.log
-docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/unit.log
-docs/release-20261201/final-audit-20261130/evidence/evidence-manifest.json
-docs/release-20261201/final-audit-20261130/evidence/firestore-hobby.log
-docs/release-20261201/final-audit-20261130/evidence/firestore-release.log
-docs/release-20261201/final-audit-20261130/evidence/latest-checks.json
-docs/release-20261201/final-audit-20261130/evidence/lint-hobby.log
-docs/release-20261201/final-audit-20261130/evidence/lint-notification-entry.log
-docs/release-20261201/final-audit-20261130/evidence/lint-release.log
-docs/release-20261201/final-audit-20261130/evidence/new-deployment-finding.json
-docs/release-20261201/final-audit-20261130/evidence/notification-controls-publication.json
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/320-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/320-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/360-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/360-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/375-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/375-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/390-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/390-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/412-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/412-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/430-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/430-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/results.json
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/build.log
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/firestore.log
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/lint.log
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/result.json
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/typecheck.log
-docs/release-20261201/final-audit-20261130/evidence/notification-controls/unit.log
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/320-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/320-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/360-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/360-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/375-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/375-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/390-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/390-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/412-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/412-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/430-account.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/430-free.png
-docs/release-20261201/final-audit-20261130/evidence/notification-entry/results.json
-docs/release-20261201/final-audit-20261130/evidence/notification-preview-ci.json
-docs/release-20261201/final-audit-20261130/evidence/notification-preview-publication.json
-docs/release-20261201/final-audit-20261130/evidence/owner-deployment-diagnosis.json
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/1280.png
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/320.png
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/360.png
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/375.png
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/390.png
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/412.png
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/430.png
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/768.png
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/results.json
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/server.log
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/build.log
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/firestore.log
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/lint.log
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/result.json
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/typecheck.log
-docs/release-20261201/final-audit-20261130/evidence/plus-runtime/unit.log
-docs/release-20261201/final-audit-20261130/evidence/posthog-ingestion.json
-docs/release-20261201/final-audit-20261130/evidence/pre-dev-pr-checks.json
-docs/release-20261201/final-audit-20261130/evidence/production-browser/results.json
-docs/release-20261201/final-audit-20261130/evidence/production-public.json
-docs/release-20261201/final-audit-20261130/evidence/production-relay/320/390-conversation.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/320/390-discover.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/320/390-entry.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/320/390-my.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/320/390-place.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/320/results.json
-docs/release-20261201/final-audit-20261130/evidence/production-relay/360/390-conversation.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/360/390-discover.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/360/390-entry.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/360/390-my.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/360/390-place.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/360/results.json
-docs/release-20261201/final-audit-20261130/evidence/production-relay/375/390-conversation.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/375/390-discover.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/375/390-entry.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/375/390-my.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/375/390-place.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/375/results.json
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390-conversation.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390-discover.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390-entry.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390-my.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390-place.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390/390-conversation.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390/390-discover.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390/390-entry.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390/390-my.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390/390-place.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/390/results.json
-docs/release-20261201/final-audit-20261130/evidence/production-relay/412/390-conversation.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/412/390-discover.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/412/390-entry.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/412/390-my.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/412/390-place.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/412/results.json
-docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-conversation.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-discover.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-entry.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-my.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-place.png
-docs/release-20261201/final-audit-20261130/evidence/production-relay/430/results.json
-docs/release-20261201/final-audit-20261130/evidence/production-relay/results.json
-docs/release-20261201/final-audit-20261130/evidence/referral-reservations/build.log
-docs/release-20261201/final-audit-20261130/evidence/referral-reservations/ci.json
-docs/release-20261201/final-audit-20261130/evidence/referral-reservations/firestore.log
-docs/release-20261201/final-audit-20261130/evidence/referral-reservations/lint.log
-docs/release-20261201/final-audit-20261130/evidence/referral-reservations/result.json
-docs/release-20261201/final-audit-20261130/evidence/referral-reservations/typecheck.log
-docs/release-20261201/final-audit-20261130/evidence/referral-reservations/unit.log
-docs/release-20261201/final-audit-20261130/evidence/scope.json
-docs/release-20261201/final-audit-20261130/evidence/source-commits.json
-docs/release-20261201/final-audit-20261130/evidence/source-control-baseline.json
-docs/release-20261201/final-audit-20261130/evidence/stable-preview-deployment.json
-docs/release-20261201/final-audit-20261130/evidence/stable-preview-publication.json
-docs/release-20261201/final-audit-20261130/evidence/stack-deployment-repair.json
-docs/release-20261201/final-audit-20261130/evidence/sync-recovery/audit-current-all.json
-docs/release-20261201/final-audit-20261130/evidence/sync-recovery/audit-current-production.json
-docs/release-20261201/final-audit-20261130/evidence/sync-recovery/bounded-server-probe-pass.log
-docs/release-20261201/final-audit-20261130/evidence/sync-recovery/first-server-probe-failed.log
-docs/release-20261201/final-audit-20261130/evidence/sync-recovery/lint.log
-docs/release-20261201/final-audit-20261130/evidence/typecheck-hobby.log
-docs/release-20261201/final-audit-20261130/evidence/typecheck-notification-entry.log
-docs/release-20261201/final-audit-20261130/evidence/typecheck-release.log
-docs/release-20261201/final-audit-20261130/evidence/unit-hobby.log
-docs/release-20261201/final-audit-20261130/evidence/unit-notification-entry.log
-docs/release-20261201/final-audit-20261130/evidence/unit-release.log
-docs/release-20261201/final-audit-20261130/executive-summary.md
-docs/release-20261201/final-audit-20261130/feature-acceptance-matrix.md
-docs/release-20261201/final-audit-20261130/feature-scores.md
-docs/release-20261201/final-audit-20261130/final-go-no-go.md
-docs/release-20261201/final-audit-20261130/findings-75.json
-docs/release-20261201/final-audit-20261130/legal-review.md
-docs/release-20261201/final-audit-20261130/migration-and-rollback.md
-docs/release-20261201/final-audit-20261130/new-findings-20261130.md
-docs/release-20261201/final-audit-20261130/notification-controls-acceptance.md
-docs/release-20261201/final-audit-20261130/notification-entry-acceptance.md
-docs/release-20261201/final-audit-20261130/operator-actions.md
-docs/release-20261201/final-audit-20261130/place-verification.md
-docs/release-20261201/final-audit-20261130/plus-runtime-policy.md
-docs/release-20261201/final-audit-20261130/posthog-verification.md
-docs/release-20261201/final-audit-20261130/production-verification.md
-docs/release-20261201/final-audit-20261130/proposed-settings.md
-docs/release-20261201/final-audit-20261130/referral-reservation-acceptance.md
-docs/release-20261201/final-audit-20261130/release-day-runbook.md
-docs/release-20261201/final-audit-20261130/security-review.md
-docs/release-20261201/final-audit-20261130/stack-integration.md
-docs/release-20261201/final-audit-20261130/sync-recovery-test.md
-docs/release-20261201/final-audit-20261130/test-evidence.md
-docs/release-20261201/final-audit-20261130/unresolved-blockers.md
-docs/release-setup-ja.md
-hooks/useUsageAnalytics.ts
-lib/analytics/deployment.ts
-lib/analytics/identity-completion.ts
-lib/analytics/posthog.ts
-lib/billing/analytics-api.ts
-lib/billing/analytics.ts
-lib/billing/client.ts
-lib/billing/confirmation.ts
-lib/billing/scope.ts
-lib/billing/stripe.ts
-lib/billing/terms-version.ts
-lib/billing/webhook.ts
-lib/conversation/client.ts
-lib/conversation/entries.ts
-lib/conversation/gemini-runtime.ts
-lib/conversation/gemini-server.ts
-lib/conversation/stream.ts
-lib/fortune/engine.ts
-lib/membership/ai-basic-limit.ts
-lib/membership/conversation-policy.ts
-lib/membership/model.ts
-lib/membership/paid-expansion.ts
-lib/membership/server.ts
-lib/notifications/delivery.ts
-lib/notifications/push-client.ts
-lib/notifications/registrations.ts
-lib/notifications/webpush.ts
-lib/partner/client.ts
-lib/partner/service.ts
-lib/place/service.ts
-lib/referral/ai-readiness.ts
-lib/referral/ai-runtime.ts
-lib/referral/budget-release.ts
-lib/referral/client.ts
-lib/referral/decorations.ts
-lib/referral/history.ts
-lib/referral/identity.ts
-lib/referral/membership.ts
-lib/referral/registration.ts
-lib/referral/service.ts
-lib/schoolpark/archive-chunks.ts
-lib/schoolpark/map.ts
-lib/schoolpark/restore.ts
-lib/schoolpark/sync.ts
-lib/server/retention.ts
-lib/server/shared-limit.ts
-package-lock.json
-package.json
-public/privacy.html
-screens/CamelliaScreen.tsx
-screens/FortuneScreen.tsx
-screens/MyScreen.tsx
-screens/PlaceScreen.tsx
-screens/TreeScreen.tsx
-scripts/referral-config.mjs
-scripts/referral-reservations.mjs
-scripts/retention-policy.mjs
-tests/analytics-privacy.mjs
-tests/chat-availability-cases.mjs
-tests/check-first-firestore.mjs
-tests/commerce-cases.mjs
-tests/commerce-firestore.mjs
-tests/completion-activation-firestore.mjs
-tests/completion-ai-firestore.mjs
-tests/completion-billing-firestore.mjs
-tests/completion-operations-firestore.mjs
-tests/completion-operator-firestore.mjs
-tests/completion-sync-firestore.mjs
-tests/conversation-v3-browser.py
-tests/email-id-firestore.mjs
-tests/final-release-cases.mjs
-tests/final-release-firestore.mjs
-tests/firestore-emulator.json
-tests/free-experience-browser.py
-tests/free-experience-firestore.mjs
-tests/member-free-limit-firestore.mjs
-tests/notification-controls-cases.mjs
-tests/notification-entry-browser.py
-tests/phase1-firestore.mjs
-tests/place-firestore.mjs
-tests/place-introductions-firestore.mjs
-tests/plus-conversation-policy-browser.py
-tests/plus-conversation-policy-cases.mjs
-tests/plus-conversation-policy-firestore.mjs
-tests/profile-restore.mjs
-tests/quality-circle-place-firestore.mjs
-tests/quality-operator-firestore.mjs
-tests/quality-place-firestore.mjs
-tests/quality-referral-firestore.mjs
-tests/referral-analytics-cases.mjs
-tests/referral-reservation-firestore.mjs
-tests/run-firestore.mjs
-tests/run-unit.mjs
-tests/stripe-billing-cases.mjs
-tests/stripe-billing-firestore.mjs
-tests/vercel-function-budget-cases.mjs
-tests/webpush-firestore.mjs
-types/index.ts
-vercel.json
-vite.config.ts
+M	api/camellia/billing-webhook.ts
+M	api/camellia/checkout.ts
+M	api/camellia/membership.ts
+M	api/camellia/notification-cron.ts
+M	api/camellia/notification-settings.ts
+M	api/camellia/referral.ts
+M	api/camellia/share.ts
+M	api/camellia/tree-decoration.ts
+M	components/AccountSettings.tsx
+M	components/MemberInvite.tsx
+M	components/NotificationPreferences.tsx
+M	components/PartnerShareDialog.tsx
+M	components/PlanCard.tsx
+M	components/PlusOffer.tsx
+M	components/ReferralPreparation.tsx
+M	components/TreeDecorations.tsx
+A	docs/release-20261201/final-audit-20261130/README.md
+A	docs/release-20261201/final-audit-20261130/audit-comparison-75.md
+A	docs/release-20261201/final-audit-20261130/billing-verification.md
+A	docs/release-20261201/final-audit-20261130/changes-and-prs.md
+A	docs/release-20261201/final-audit-20261130/completion-matrix-40.md
+A	docs/release-20261201/final-audit-20261130/data-retention-inventory.md
+A	docs/release-20261201/final-audit-20261130/dev-dependency-security.md
+A	docs/release-20261201/final-audit-20261130/evidence/audit-production-fixed.json
+A	docs/release-20261201/final-audit-20261130/evidence/audit-production.json
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/320-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/320-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/320-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/360-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/360-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/360-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/375-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/375-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/375-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/390-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/390-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/390-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/412-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/412-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/412-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/430-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/430-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/430-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-conversation/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/browser-execution.json
+A	docs/release-20261201/final-audit-20261130/evidence/browser-free/320.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-free/360.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-free/375.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-free/390.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-free/412.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-free/430.png
+A	docs/release-20261201/final-audit-20261130/evidence/browser-free/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/build-hobby.log
+A	docs/release-20261201/final-audit-20261130/evidence/build-notification-entry.log
+A	docs/release-20261201/final-audit-20261130/evidence/build-release.log
+A	docs/release-20261201/final-audit-20261130/evidence/build-size.json
+A	docs/release-20261201/final-audit-20261130/evidence/candidate-deployment-status.json
+A	docs/release-20261201/final-audit-20261130/evidence/changed-files.txt
+A	docs/release-20261201/final-audit-20261130/evidence/current-ci.json
+A	docs/release-20261201/final-audit-20261130/evidence/current-prs.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies-publication.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/after-audit-all.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/after-audit-production.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/aligned-install.log
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/before-audit-all.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/before-audit-production.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/320-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/320-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/320-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/360-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/360-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/360-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/375-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/375-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/375-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/390-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/390-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/390-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/412-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/412-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/412-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/430-library.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/430-selector.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/430-thread.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-conversation/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-execution.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/320.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/360.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/375.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/390.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/412.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/430.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/browser/browser-free/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/build.log
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/320.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/360.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/375.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/390.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/412.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/430.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/compiled/server.log
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/firestore.log
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/first-install-peer-failure.log
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/lint.log
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/320-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/320-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/360-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/360-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/375-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/375-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/390-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/390-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/412-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/412-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/430-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/430-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/notification/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/npm-ci.log
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/old-entry-selector-failure.log
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/result.json
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/typecheck.log
+A	docs/release-20261201/final-audit-20261130/evidence/dev-dependencies/unit.log
+A	docs/release-20261201/final-audit-20261130/evidence/evidence-manifest.json
+A	docs/release-20261201/final-audit-20261130/evidence/firestore-hobby.log
+A	docs/release-20261201/final-audit-20261130/evidence/firestore-release.log
+A	docs/release-20261201/final-audit-20261130/evidence/latest-checks.json
+A	docs/release-20261201/final-audit-20261130/evidence/lint-hobby.log
+A	docs/release-20261201/final-audit-20261130/evidence/lint-notification-entry.log
+A	docs/release-20261201/final-audit-20261130/evidence/lint-release.log
+A	docs/release-20261201/final-audit-20261130/evidence/new-deployment-finding.json
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls-publication.json
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/320-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/320-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/360-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/360-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/375-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/375-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/390-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/390-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/412-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/412-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/430-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/430-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/browser/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/build.log
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/firestore.log
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/lint.log
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/result.json
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/typecheck.log
+A	docs/release-20261201/final-audit-20261130/evidence/notification-controls/unit.log
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/320-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/320-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/360-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/360-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/375-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/375-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/390-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/390-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/412-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/412-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/430-account.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/430-free.png
+A	docs/release-20261201/final-audit-20261130/evidence/notification-entry/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/notification-preview-ci.json
+A	docs/release-20261201/final-audit-20261130/evidence/notification-preview-publication.json
+A	docs/release-20261201/final-audit-20261130/evidence/owner-deployment-diagnosis.json
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/1280.png
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/320.png
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/360.png
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/375.png
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/390.png
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/412.png
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/430.png
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/768.png
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/browser/server.log
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/build.log
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/firestore.log
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/lint.log
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/result.json
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/typecheck.log
+A	docs/release-20261201/final-audit-20261130/evidence/plus-runtime/unit.log
+A	docs/release-20261201/final-audit-20261130/evidence/posthog-ingestion.json
+A	docs/release-20261201/final-audit-20261130/evidence/pre-dev-pr-checks.json
+A	docs/release-20261201/final-audit-20261130/evidence/production-browser/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/production-public.json
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/320/390-conversation.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/320/390-discover.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/320/390-entry.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/320/390-my.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/320/390-place.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/320/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/360/390-conversation.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/360/390-discover.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/360/390-entry.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/360/390-my.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/360/390-place.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/360/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/375/390-conversation.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/375/390-discover.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/375/390-entry.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/375/390-my.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/375/390-place.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/375/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390-conversation.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390-discover.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390-entry.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390-my.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390-place.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390/390-conversation.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390/390-discover.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390/390-entry.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390/390-my.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390/390-place.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/390/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/412/390-conversation.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/412/390-discover.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/412/390-entry.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/412/390-my.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/412/390-place.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/412/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-conversation.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-discover.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-entry.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-my.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/430/390-place.png
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/430/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/production-relay/results.json
+A	docs/release-20261201/final-audit-20261130/evidence/referral-reservations/build.log
+A	docs/release-20261201/final-audit-20261130/evidence/referral-reservations/ci.json
+A	docs/release-20261201/final-audit-20261130/evidence/referral-reservations/firestore.log
+A	docs/release-20261201/final-audit-20261130/evidence/referral-reservations/lint.log
+A	docs/release-20261201/final-audit-20261130/evidence/referral-reservations/result.json
+A	docs/release-20261201/final-audit-20261130/evidence/referral-reservations/typecheck.log
+A	docs/release-20261201/final-audit-20261130/evidence/referral-reservations/unit.log
+A	docs/release-20261201/final-audit-20261130/evidence/scope.json
+A	docs/release-20261201/final-audit-20261130/evidence/source-commits.json
+A	docs/release-20261201/final-audit-20261130/evidence/source-control-baseline.json
+A	docs/release-20261201/final-audit-20261130/evidence/stable-preview-deployment.json
+A	docs/release-20261201/final-audit-20261130/evidence/stable-preview-publication.json
+A	docs/release-20261201/final-audit-20261130/evidence/stack-deployment-repair.json
+A	docs/release-20261201/final-audit-20261130/evidence/sync-recovery/audit-current-all.json
+A	docs/release-20261201/final-audit-20261130/evidence/sync-recovery/audit-current-production.json
+A	docs/release-20261201/final-audit-20261130/evidence/sync-recovery/bounded-server-probe-pass.log
+A	docs/release-20261201/final-audit-20261130/evidence/sync-recovery/first-server-probe-failed.log
+A	docs/release-20261201/final-audit-20261130/evidence/sync-recovery/lint.log
+A	docs/release-20261201/final-audit-20261130/evidence/typecheck-hobby.log
+A	docs/release-20261201/final-audit-20261130/evidence/typecheck-notification-entry.log
+A	docs/release-20261201/final-audit-20261130/evidence/typecheck-release.log
+A	docs/release-20261201/final-audit-20261130/evidence/unit-hobby.log
+A	docs/release-20261201/final-audit-20261130/evidence/unit-notification-entry.log
+A	docs/release-20261201/final-audit-20261130/evidence/unit-release.log
+A	docs/release-20261201/final-audit-20261130/executive-summary.md
+A	docs/release-20261201/final-audit-20261130/feature-acceptance-matrix.md
+A	docs/release-20261201/final-audit-20261130/feature-scores.md
+A	docs/release-20261201/final-audit-20261130/final-go-no-go.md
+A	docs/release-20261201/final-audit-20261130/findings-75.json
+A	docs/release-20261201/final-audit-20261130/legal-review.md
+A	docs/release-20261201/final-audit-20261130/migration-and-rollback.md
+A	docs/release-20261201/final-audit-20261130/new-findings-20261130.md
+A	docs/release-20261201/final-audit-20261130/notification-controls-acceptance.md
+A	docs/release-20261201/final-audit-20261130/notification-entry-acceptance.md
+A	docs/release-20261201/final-audit-20261130/operator-actions.md
+A	docs/release-20261201/final-audit-20261130/place-verification.md
+A	docs/release-20261201/final-audit-20261130/plus-runtime-policy.md
+A	docs/release-20261201/final-audit-20261130/posthog-verification.md
+A	docs/release-20261201/final-audit-20261130/production-verification.md
+A	docs/release-20261201/final-audit-20261130/proposed-settings.md
+A	docs/release-20261201/final-audit-20261130/referral-reservation-acceptance.md
+A	docs/release-20261201/final-audit-20261130/release-day-runbook.md
+A	docs/release-20261201/final-audit-20261130/security-review.md
+A	docs/release-20261201/final-audit-20261130/stack-integration.md
+A	docs/release-20261201/final-audit-20261130/sync-recovery-test.md
+A	docs/release-20261201/final-audit-20261130/test-evidence.md
+A	docs/release-20261201/final-audit-20261130/unresolved-blockers.md
+M	docs/release-setup-ja.md
+M	hooks/useUsageAnalytics.ts
+A	lib/analytics/deployment.ts
+M	lib/analytics/identity-completion.ts
+M	lib/analytics/posthog.ts
+A	lib/billing/analytics-api.ts
+A	lib/billing/analytics.ts
+M	lib/billing/client.ts
+A	lib/billing/confirmation.ts
+A	lib/billing/conversation-contract.ts
+A	lib/billing/scope.ts
+M	lib/billing/stripe.ts
+A	lib/billing/terms-version.ts
+M	lib/billing/webhook.ts
+M	lib/conversation/client.ts
+M	lib/conversation/entries.ts
+M	lib/conversation/gemini-runtime.ts
+M	lib/conversation/gemini-server.ts
+M	lib/conversation/stream.ts
+M	lib/fortune/engine.ts
+M	lib/membership/ai-basic-limit.ts
+A	lib/membership/conversation-policy.ts
+M	lib/membership/model.ts
+A	lib/membership/paid-expansion.ts
+M	lib/membership/server.ts
+M	lib/notifications/delivery.ts
+M	lib/notifications/push-client.ts
+A	lib/notifications/registrations.ts
+M	lib/notifications/webpush.ts
+M	lib/partner/client.ts
+M	lib/partner/service.ts
+M	lib/place/service.ts
+A	lib/referral/ai-readiness.ts
+M	lib/referral/ai-runtime.ts
+A	lib/referral/budget-release.ts
+M	lib/referral/client.ts
+M	lib/referral/decorations.ts
+A	lib/referral/history.ts
+M	lib/referral/identity.ts
+M	lib/referral/membership.ts
+M	lib/referral/registration.ts
+M	lib/referral/service.ts
+A	lib/schoolpark/archive-chunks.ts
+M	lib/schoolpark/map.ts
+M	lib/schoolpark/restore.ts
+M	lib/schoolpark/sync.ts
+M	lib/server/retention.ts
+M	lib/server/shared-limit.ts
+M	package-lock.json
+M	package.json
+M	public/privacy.html
+M	public/terms.html
+M	screens/CamelliaScreen.tsx
+M	screens/FortuneScreen.tsx
+M	screens/MyScreen.tsx
+M	screens/PlaceScreen.tsx
+M	screens/TreeScreen.tsx
+M	scripts/billing-config.mjs
+M	scripts/referral-config.mjs
+A	scripts/referral-reservations.mjs
+M	scripts/retention-policy.mjs
+M	tests/analytics-privacy.mjs
+M	tests/chat-availability-cases.mjs
+M	tests/check-first-firestore.mjs
+M	tests/commerce-cases.mjs
+M	tests/commerce-firestore.mjs
+M	tests/completion-activation-firestore.mjs
+M	tests/completion-ai-firestore.mjs
+M	tests/completion-billing-firestore.mjs
+M	tests/completion-operations-firestore.mjs
+M	tests/completion-operator-firestore.mjs
+M	tests/completion-sync-firestore.mjs
+M	tests/conversation-v3-browser.py
+M	tests/email-id-firestore.mjs
+A	tests/final-release-cases.mjs
+A	tests/final-release-firestore.mjs
+M	tests/firestore-emulator.json
+A	tests/fixtures/approved-plus-policy.mjs
+M	tests/free-experience-browser.py
+M	tests/free-experience-firestore.mjs
+M	tests/member-free-limit-firestore.mjs
+A	tests/notification-controls-cases.mjs
+A	tests/notification-entry-browser.py
+M	tests/phase1-firestore.mjs
+M	tests/place-firestore.mjs
+M	tests/place-introductions-firestore.mjs
+A	tests/plus-contract-browser.py
+A	tests/plus-contract-cases.mjs
+A	tests/plus-contract-firestore.mjs
+A	tests/plus-contract-layout-entry.tsx
+A	tests/plus-contract-layout.mjs
+A	tests/plus-conversation-policy-browser.py
+A	tests/plus-conversation-policy-cases.mjs
+A	tests/plus-conversation-policy-firestore.mjs
+M	tests/profile-restore.mjs
+M	tests/quality-circle-place-firestore.mjs
+M	tests/quality-operator-firestore.mjs
+M	tests/quality-place-firestore.mjs
+M	tests/quality-referral-firestore.mjs
+A	tests/referral-analytics-cases.mjs
+A	tests/referral-reservation-firestore.mjs
+M	tests/run-firestore.mjs
+M	tests/run-unit.mjs
+M	tests/stripe-billing-cases.mjs
+M	tests/stripe-billing-firestore.mjs
+A	tests/vercel-function-budget-cases.mjs
+M	tests/webpush-firestore.mjs
+M	types/index.ts
+M	vercel.json
+M	vite.config.ts

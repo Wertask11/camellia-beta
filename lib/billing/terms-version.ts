@@ -1,1 +1,1 @@
-export const BILLING_TERMS_VERSION='2026-11-26';
+export const BILLING_TERMS_VERSION = '2026-12-01';

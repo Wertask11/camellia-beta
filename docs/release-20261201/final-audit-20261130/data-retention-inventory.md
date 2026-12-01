@@ -30,3 +30,10 @@
 expiryCleanupは固定コレクションallowlist、承認actor/date/期間、expiresAt基準（明示承認時だけcreatedAt）、100件ページング、dry-run digest、updateTimeとpolicy一致、legal/retention hold、closed review、unknown/未照合保全、audit、pausedを持つ。CLIは任意期間の初期値を自動採用せず、承認JSONを入力する。本番schedule/TTLを新設・有効化していない。expiresAtがあるだけで実削除済みとはしない。
 
 未完：全サーバーデータ開示の自動export、Auth全面閉鎖、法務判断の自動代行、実環境の削除/監査受入。本人の個人記録削除と混同しない。
+
+
+## 新規Plus契約snapshot（2026-12-01追加）
+
+保存先：SERVER_ROOT/billing_test_conversation_contracts と billing_live_conversation_contracts。所有者は契約本人。内容はowner UID/Auth作成時刻/customer/price/合意したpublic policy・条件版/digest/承認証跡/session/subscription。本人は投影された自分の条件とStripe Portalのみを参照し、DB原本のread/writeは通常ユーザーへ拒否（emulator Rules実試験）。運営・serverだけが財務/提供条件の確認に使用する。会話本文やCheckは入らない。
+
+保持期間・法的義務は未確定のため自動削除対象にしない。個人記録削除では消さず、請求管理を保全する。期限付きsessionや受付停止だけで契約証拠を消さない。既存契約を一括書換えせず、新規契約へ追加する。保存期間の正式決定と、財務原本を安全に扱う削除/異議対応はR-07の運営/法務受入事項。

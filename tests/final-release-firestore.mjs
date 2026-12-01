@@ -1,3 +1,4 @@
+import {fixtureConversationPolicy,fixtureAiObservation,fixtureOffer} from './fixtures/approved-plus-policy.mjs';
 import assert from 'node:assert/strict';
 import {createHmac,randomUUID} from 'node:crypto';
 import {createServer} from 'vite';
@@ -14,30 +15,33 @@ try{
  const cfg={secretKey:'sk_live_LOCAL',webhookSecret:'whsec_LOCAL',priceId:'price_FINAL',appUrl:'https://local.example.invalid'},uid='final-billing-owner',now=Date.now(),t=Math.floor(now/1000);
  const auth={getUser:async()=>({metadata:{creationTime:'2026-11-01T00:00:00Z'}})};
  const configRef=db.doc(root+'/config/billing');
- await configRef.set({approved:true,enabled:false,provider:'stripe',priceYen:500,currency:'JPY',interval:'month',monthlyPriceId:cfg.priceId,approvedBy:'LOCAL OPERATOR',approvedAt:new Date(now).toISOString()});
+ await db.doc(root+'/config/ai_observation').set(fixtureAiObservation());
+ await configRef.set({approved:true,enabled:false,provider:'stripe',priceYen:500,currency:'JPY',interval:'month',conversationPolicy:fixtureConversationPolicy,monthlyPriceId:cfg.priceId,approvedBy:'LOCAL OPERATOR',approvedAt:new Date(now).toISOString()});
+ const offerDigest=await fixtureOffer(server,db,cfg.priceId,true),testOfferDigest=await fixtureOffer(server,db,cfg.priceId,false);
  let validPrice=true,creates=0;const sessionKeys=new Set(),customerKeys=new Map(),invoices=new Map();
  const provider=async(url,request)=>{
   let json={};const live=request.headers.Authorization.includes('_live_');
   if(url.includes('/prices/'))json={id:cfg.priceId,active:validPrice,livemode:live,currency:'jpy',unit_amount:500,billing_scheme:'per_unit',recurring:{interval:'month',interval_count:1,usage_type:'licensed'}};
   else if(url.endsWith('/customers')){
    const key=request.headers['Idempotency-Key'];if(!customerKeys.has(key))customerKeys.set(key,'cus_'+(live?'LIVE':'TEST')+'FINAL');json={id:customerKeys.get(key),livemode:live};
-  }else if(url.endsWith('/checkout/sessions')){creates++;sessionKeys.add(request.headers['Idempotency-Key']);json={url:'https://checkout.stripe.com/c/pay/LOCALFINAL'};}
+  }else if(url.endsWith('/checkout/sessions')){creates++;sessionKeys.add(request.headers['Idempotency-Key']);json={id:'cs_FINAL'+sessionKeys.size,livemode:live,mode:'subscription',customer:'cus_'+(live?'LIVE':'TEST')+'FINAL',metadata:{camellia_contract:new URLSearchParams(request.body).get('metadata[camellia_contract]')},url:'https://checkout.stripe.com/c/pay/LOCALFINAL'};}
   else if(url.includes('/checkout/sessions/cs_EXPIRED'))json={id:'cs_EXPIRED',status:'expired',customer:'cus_LIVEFINAL',livemode:true};
+  else if(url.includes('/checkout/sessions/cs_FINAL'))json={id:url.split('/').at(-1),status:'open',mode:'subscription',url:'https://checkout.stripe.com/c/pay/LOCALFINAL',metadata:{camellia_contract:(await db.doc(`camellia_users/${uid}/admin/billing_live_checkout_intent`).get()).data()?.id},customer:'cus_LIVEFINAL',livemode:true};
   else if(url.includes('/checkout/sessions?')||url.includes('/invoices?')||url.includes('/subscriptions?'))json={data:[]};
   else if(url.includes('/payment_intents/'))json={invoice:'in_FINAL',customer:'cus_LIVEFINAL',livemode:true};
   else if(url.includes('/invoices/'))json=invoices.get(url.split('/').at(-1))??{};
   else if(url.endsWith('/billing_portal/sessions'))json={url:'https://billing.stripe.com/p/session/LOCALFINAL'};
   return {ok:true,status:200,json:async()=>json};
  };
- await assert.rejects(stripe.startCheckout({db,auth},uid,cfg,provider,now),{code:'BILLING_NOT_READY'});ok(creates===0,'approval is enforced inside the service');
+ await assert.rejects(stripe.startCheckout({db,auth,offerDigest},uid,cfg,provider,now),{code:'BILLING_NOT_READY'});ok(creates===0,'approval is enforced inside the service');
  await configRef.update({enabled:true});validPrice=false;
- await assert.rejects(stripe.startCheckout({db,auth},uid,cfg,provider,now),{code:'BILLING_PRICE_INVALID'});ok(creates===0,'wrong real Price cannot create a Checkout');validPrice=true;
- await Promise.all([stripe.startCheckout({db,auth},uid,cfg,provider,now+59999),stripe.startCheckout({db,auth},uid,cfg,provider,now+60001)]);
+ await assert.rejects(stripe.startCheckout({db,auth,offerDigest},uid,cfg,provider,now),{code:'BILLING_PRICE_INVALID'});ok(creates===0,'wrong real Price cannot create a Checkout');validPrice=true;
+ await Promise.all([stripe.startCheckout({db,auth,offerDigest},uid,cfg,provider,now+59999),stripe.startCheckout({db,auth,offerDigest},uid,cfg,provider,now+60001)]);
  ok(sessionKeys.size===1,'concurrent requests across a minute boundary share one provider intent');
  const intentRef=db.doc(`camellia_users/${uid}/admin/billing_live_checkout_intent`),oldIntent=(await intentRef.get()).data();
- await intentRef.update({sessionId:'cs_EXPIRED'});await stripe.startCheckout({db,auth},uid,cfg,provider,now+60002);
+ await intentRef.update({sessionId:'cs_EXPIRED'});await stripe.startCheckout({db,auth,offerDigest},uid,cfg,provider,now+60002);
  ok((await intentRef.get()).data().id!==oldIntent.id,'a verified expired hosted session gets a new idempotent intent');
- const testCfg={...cfg,secretKey:'sk_test_LOCAL'};await stripe.startCheckout({db,auth},uid,testCfg,provider,now+61000);
+ const testCfg={...cfg,secretKey:'sk_test_LOCAL'};await stripe.startCheckout({db,auth,offerDigest:testOfferDigest},uid,testCfg,provider,now+61000);
  ok((await db.doc(stripe.billingAccountPath(uid,true)).get()).data().customerId==='cus_LIVEFINAL','live binding retained');
  ok((await db.doc(stripe.billingAccountPath(uid,false)).get()).data().customerId==='cus_TESTFINAL','test binding separate');
  ok(!(await db.doc(stripe.billingAccountPath(uid)).get()).exists,'legacy storage not overwritten');

@@ -1,0 +1,7 @@
+/** Synthetic billing UI only; no Stripe/Firebase connections. Actual PlusOffer and billing client. */
+import {createServer} from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/postcss';
+const root=process.cwd();
+const server=await createServer({configFile:false,root,cacheDir:root+'/work/.vite-plus-contract',optimizeDeps:{noDiscovery:true,include:['react','react-dom/client','react/jsx-dev-runtime']},resolve:{alias:{'@':root}},css:{postcss:{plugins:[tailwindcss()]}},plugins:[react(),{name:'contract-fixture',enforce:'pre',resolveId(id){if(id.includes('schoolpark/firebase'))return '\0contract-auth';},load(id){if(id==='\0contract-auth')return 'export const schoolParkAuth={currentUser:{uid:"LOCAL_TEST",isAnonymous:false,getIdToken:async()=>"SYNTHETIC_NOT_A_TOKEN"}};';},configureServer(server){server.middlewares.use((req,res,next)=>{if(req.url?.startsWith('/plus-contract-fixture')){void server.transformIndexHtml('/plus-contract-fixture','<!doctype html><html lang="ja"><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><script type="module" src="/tests/plus-contract-layout-entry.tsx"></script></html>').then(html=>{res.setHeader('Content-Type','text/html');res.end(html);});}else next();});}}],server:{host:'127.0.0.1',port:4324,strictPort:true}});
+await server.listen();console.log('Synthetic Plus contract fixture http://127.0.0.1:4324/plus-contract-fixture');
