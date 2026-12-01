@@ -1,5 +1,5 @@
 import type {Place} from './model';
-import {placeSector,type PlaceSector} from './details';
+import {placeSector,type PlaceSector} from './details.js';
 export type PlaceConditions={area?:string;sector?:PlaceSector;maxBudgetYen?:number;maxMinutes?:number;openAt?:Date;walkIn?:boolean;service?:string};
 export function scheduledOpen(place:Place,at:Date){
  if(!Number.isFinite(at.getTime()))return false;

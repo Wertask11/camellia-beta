@@ -1,0 +1,1 @@
+Observed in the tool transcript, not a copied process log: initial matches(base,result) assertion expected true at 2026-12-01T03:00:00Z with Tuesday hours ending 12:00 JST. Actual false was correct: closing time is exclusive. The fixture now closes at 13:00, and a separate assertion explicitly checks the original 12:00 boundary returns false.

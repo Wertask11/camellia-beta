@@ -34,7 +34,7 @@ export async function placeRequest(
     if(headers.Authorization&&schoolParkAuth.currentUser?.uid!==requestUid)throw new Error('利用者が切り替わりました。もう一度開いてください。');
     if (!response.ok)
       throw new Error(
-        data.error === 'NOT_FOUND'
+        data.error === 'SLOW_DOWN' ? '少し操作が続いているようです。時間をおいて、もう一度お試しください。' : data.error === 'NOT_FOUND'
           ? 'この場所は今は公開されていません。'
           : data.error === 'OPERATOR_REQUIRED'
             ? '運営担当者のみ利用できます。'

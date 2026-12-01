@@ -1,0 +1,15 @@
+
+> sites-project@0.1.0 lint
+> oxlint
+
+tests/place-catalog-filter-firestore.mjs:21:13: error eslint(prefer-const): `found` is never reassigned. help: Use `const` instead.
+lib/place/catalog-filter.ts:14:141: error eslint(no-control-regex): Unexpected control characters help: Avoid matching control characters in regular expressions. If intentional, consider using a Unicode escape instead.
+screens/PlaceScreen.tsx:77:5: error react(react-compiler): EffectSetState: Calling setState synchronously within an effect can trigger cascading renders help: Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect)
+screens/PlaceScreen.tsx:3:1: error eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+screens/PlaceScreen.tsx:506:100: error jsx-a11y(control-has-associated-label): A control must be associated with a text label. help: Add a text label to the control element. This can be done by adding text content, an `aria-label` attribute, or an `aria-labelledby` attribute.
+screens/PlaceScreen.tsx:509:1526: error jsx-a11y(control-has-associated-label): A control must be associated with a text label. help: Add a text label to the control element. This can be done by adding text content, an `aria-label` attribute, or an `aria-labelledby` attribute.
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

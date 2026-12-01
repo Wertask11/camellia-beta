@@ -1,3 +1,4 @@
+import {parsePlaceCatalogFilter} from '../../lib/place/catalog-filter.js';
 import {managedPlaceSlugs} from '../../lib/place/operator.js';
 import {recordPlaceMetric,placeMetricSummary,acceptFreePilot} from '../../lib/place/metrics.js';
 import {createSharedRateLimiter} from '../../lib/server/shared-limit.js';
@@ -90,8 +91,14 @@ export default async function place(req: Request, res: Response) {
     const slug =
       typeof req.query?.slug === 'string' ? req.query.slug : undefined;
     if (req.method === 'GET') {
+      let filter;try{filter=parsePlaceCatalogFilter(req.query?.filter);}catch{throw new PlaceError(400,'INVALID_PLACE');}
+      if(Object.keys(filter).length&&req.query?.operator!=='1'&&!slug){
+        const forwarded=req.headers['x-vercel-forwarded-for'];
+        const actor=identity?.uid??(typeof forwarded==='string'?forwarded.split(',')[0].trim():'public-catalog');
+        if(!await createSharedRateLimiter(db,{},Date.now,'place_rate_windows').take('catalog:'+actor))throw new PlaceError(429,'SLOW_DOWN');
+      }
       if (req.query?.saved === '1')
-        return res.status(200).json(await service.saved(identity!.uid, cursor));
+        return res.status(200).json(await service.saved(identity!.uid, cursor,filter));
       const operator = req.query?.operator === '1' ? identity : undefined;
       if (slug) {
         const place = await service.detail(slug, operator);
@@ -101,7 +108,7 @@ export default async function place(req: Request, res: Response) {
             place: (await service.withSaved([place], identity?.uid))[0],
           });
       }
-      const list = await service.list(cursor, operator);
+      const list = await service.list(cursor, operator,filter);
       return res
         .status(200)
         .json({

@@ -1,9 +1,10 @@
 /* oxlint-disable next/no-img-element -- operator-reviewed external photos use native lazy loading without an image proxy */
 'use client';
+import {serializePlaceCatalogFilter,parsePlaceCatalogFilter,matchesPlaceCatalogFilter} from '@/lib/place/catalog-filter';
 import {PlaceEditor} from '@/components/PlaceEditor';
 import {recordPublicPlaceMetric} from '@/lib/place/metric-client';
 import {PlaceComparison} from '@/components/PlaceComparison';
-import {matchesPlaceConditions,type PlaceConditions} from '@/lib/place/conditions';
+import {type PlaceConditions} from '@/lib/place/conditions';
 import {PLACE_SECTORS,availableBenefits,type PlaceSector} from '@/lib/place/details';
 import {requestMembership} from '@/lib/membership/client';
 import { useEffect, useState,useRef,type SetStateAction } from 'react';
@@ -67,16 +68,29 @@ export function PlaceScreen({
     [operatorMode, setOperatorMode] = useState(managementOnly);
   useEffect(()=>{queueMicrotask(()=>{setReview(emptyReview);setMetricCounts(undefined);setAgreesFree(false);});},[selected?.slug,selected?.updatedAt]); // oxlint-disable-line react-hooks/exhaustive-deps -- every publication requires fresh review
   useEffect(()=>{if(isDemo||operatorMode||!selected){viewReceipt.current={slug:'',id:''};return;}if(viewReceipt.current.slug!==selected.slug)viewReceipt.current={slug:selected.slug,id:crypto.randomUUID()};recordPublicPlaceMetric(selected.slug,'detail',viewReceipt.current.id);},[selected,isDemo,operatorMode]);
+  const catalogFilter=serializePlaceCatalogFilter({...conditions,category,area,intent});
+  const catalogRevision=useRef(0);
+  const publicQuery=(next?:string)=>{const params=new URLSearchParams();if(savedOnly)params.set('saved','1');if(next)params.set('cursor',next);if(catalogFilter)params.set('filter',catalogFilter);return params.size?'?'+params.toString():'';};
+  useEffect(()=>{
+    if(isDemo||managementOnly||operatorMode)return;
+    let active=true;const revision=++catalogRevision.current;
+    queueMicrotask(()=>{if(active&&catalogRevision.current===revision){setLoaded(false);setPlaces([]);setCursor(undefined);setError('');}});
+    const timer=setTimeout(()=>{void placeRequest(publicQuery()).then(data=>{if(active&&catalogRevision.current===revision){setPlaces(data.places);setCursor(data.nextCursor);setLoaded(true);}}).catch(e=>{if(active&&catalogRevision.current===revision){setError(e.message);setLoaded(true);}});},250);
+    return()=>{active=false;clearTimeout(timer);};
+  },[catalogFilter,savedOnly,isDemo,managementOnly,operatorMode]); // oxlint-disable-line react-hooks/exhaustive-deps -- query is fully represented by primitive filter/scope dependencies
   const load = async (next?: string, manage = false) => {
     if (demoPlaces) {
       setPlaces(demoPlaces);
       return;
     }
+    const revision=catalogRevision.current;
     const data = await placeRequest(
-      `${manage ? '?operator=1' : savedOnly ? '?saved=1' : '?'}${next ? `&cursor=${next}` : ''}`,
+      manage?`?operator=1${next?'&cursor='+encodeURIComponent(next):''}`:publicQuery(next),
       undefined,
       manage,
     );
+    if(!manage&&catalogRevision.current!==revision)return;
+    setLoaded(true);
     setPlaces((current) => (next ? [...current, ...data.places] : data.places));
     setCursor(data.nextCursor);
     setOperatorMode(manage);
@@ -95,7 +109,7 @@ export function PlaceScreen({
         active = false;
       };
     }
-    void placeRequest(managementOnly?'?operator=1':savedOnly ? '?saved=1' : '',undefined,managementOnly)
+    if(managementOnly)void placeRequest('?operator=1',undefined,true)
       .then((data) => {
         if (active) {
           setPlaces(data.places);
@@ -151,14 +165,8 @@ export function PlaceScreen({
     url.searchParams.set('place', place.slug);
     history.replaceState({}, '', url.pathname + url.search);
   };
-  const filtered = rankPlaces(places.filter(
-    (place) =>
-      matchesPlaceConditions(place,conditions) &&
-      (!savedOnly || place.saved === true) &&
-      (!category || place.category === category) &&
-      (!area || place.area === area) &&
-      (!intent || place.recommendedFor.includes(intent)),
-  ),[...(intent?[intent as PlaceIntent]:[]),...(personalized&&contextState?localPlaceIntents(contextState):[])]);
+  const normalizedFilter=parsePlaceCatalogFilter(catalogFilter);
+  const filtered = rankPlaces(places.filter(place=>matchesPlaceCatalogFilter(place,normalizedFilter)&&(!savedOnly||place.saved===true)),[...(intent?[intent as PlaceIntent]:[]),...(personalized&&contextState?localPlaceIntents(contextState):[])]);
   useEffect(()=>{if(managementOnly)return;onTrack('place_recommendation_view',{catalog:isDemo?'demo':'published',personalized});},[isDemo,personalized,onTrack,managementOnly]);
   const reason = (place: Place) =>
     intent && place.recommendedFor.includes(intent)
@@ -469,6 +477,7 @@ export function PlaceScreen({
             <label>
               過ごし方
               <select
+                aria-label="Placeの過ごし方"
                 value={intent}
                 onChange={(event) => {setIntent(event.target.value);setCompareIds([]);}}
               >
@@ -483,6 +492,7 @@ export function PlaceScreen({
             <label>
               カテゴリ
               <select
+                aria-label="Placeのカテゴリ"
                 value={category}
                 onChange={(event) => {setCategory(event.target.value);setCompareIds([]);}}
               >
@@ -494,18 +504,11 @@ export function PlaceScreen({
             </label>
             <label>
               エリア
-              <select
-                value={area}
-                onChange={(event) => {setArea(event.target.value);setCompareIds([]);}}
-              >
-                <option value="">すべて</option>
-                {[...new Set(places.map((p) => p.area))].sort().map((a) => (
-                  <option key={a}>{a}</option>
-                ))}
-              </select>
+              <input aria-label="Placeのエリア" list="place-area-options" value={area} maxLength={80} placeholder="指定しない" onChange={event=>{setArea(event.target.value);setCompareIds([]);}}/>
+              <datalist id="place-area-options">{[...new Set(places.map(p=>p.area))].sort().map(a=><option key={a} value={a}>{a}</option>)}</datalist>
             </label>
           </div>
-          <section className="place-conditions" aria-label="利用条件"><h2>譲れない条件から、候補を絞る</h2><div className="place-filters"><label>分野<select aria-label="Placeの分野" value={conditions.sector??''} onChange={e=>changeConditions(c=>({...c,sector:(e.target.value||undefined) as PlaceSector|undefined}))}><option value="">すべて</option>{Object.entries(PLACE_SECTORS).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label><label>表示料金の上限<select aria-label="表示料金の上限" value={conditions.maxBudgetYen??''} onChange={e=>changeConditions(c=>({...c,maxBudgetYen:e.target.value?Number(e.target.value):undefined}))}><option value="">指定しない</option>{[1000,3000,5000,10000].map(v=><option key={v} value={v}>{v.toLocaleString()}円まで</option>)}</select></label><label>所要時間<select aria-label="Placeの所要時間" value={conditions.maxMinutes??''} onChange={e=>changeConditions(c=>({...c,maxMinutes:e.target.value?Number(e.target.value):undefined}))}><option value="">指定しない</option>{[30,60,120].map(v=><option key={v} value={v}>{v}分以内</option>)}</select></label><label>サービス<select aria-label="Placeのサービス" value={conditions.service??''} onChange={e=>changeConditions(c=>({...c,service:e.target.value||undefined}))}><option value="">指定しない</option>{[...new Set(places.flatMap(p=>p.services??[]))].sort().map(v=><option key={v}>{v}</option>)}</select></label></div><label className="privacy-choice"><input type="checkbox" checked={Boolean(conditions.walkIn)} onChange={e=>changeConditions(c=>({...c,walkIn:e.target.checked}))}/>予約なしで利用できる候補</label><label className="privacy-choice"><input type="checkbox" checked={Boolean(conditions.openAt)} onChange={e=>changeConditions(c=>({...c,openAt:e.target.checked?new Date():undefined}))}/>登録された営業時間内の候補</label><p className="meta">情報が不明な候補は、指定条件に一致したとは扱いません。臨時休業・最終料金・予約条件は公式情報をご確認ください。</p></section>
+          <section className="place-conditions" aria-label="利用条件"><h2>譲れない条件から、候補を絞る</h2><div className="place-filters"><label>分野<select aria-label="Placeの分野" value={conditions.sector??''} onChange={e=>changeConditions(c=>({...c,sector:(e.target.value||undefined) as PlaceSector|undefined}))}><option value="">すべて</option>{Object.entries(PLACE_SECTORS).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label><label>表示料金の上限<select aria-label="表示料金の上限" value={conditions.maxBudgetYen??''} onChange={e=>changeConditions(c=>({...c,maxBudgetYen:e.target.value?Number(e.target.value):undefined}))}><option value="">指定しない</option>{[1000,3000,5000,10000].map(v=><option key={v} value={v}>{v.toLocaleString()}円まで</option>)}</select></label><label>所要時間<select aria-label="Placeの所要時間" value={conditions.maxMinutes??''} onChange={e=>changeConditions(c=>({...c,maxMinutes:e.target.value?Number(e.target.value):undefined}))}><option value="">指定しない</option>{[30,60,120].map(v=><option key={v} value={v}>{v}分以内</option>)}</select></label><label>サービス<input aria-label="Placeのサービス" list="place-service-options" maxLength={60} value={conditions.service??''} placeholder="指定しない" onChange={e=>changeConditions(c=>({...c,service:e.target.value||undefined}))}/><datalist id="place-service-options">{[...new Set(places.flatMap(p=>p.services??[]))].sort().map(v=><option key={v} value={v}>{v}</option>)}</datalist></label></div><label className="privacy-choice"><input type="checkbox" checked={Boolean(conditions.walkIn)} onChange={e=>changeConditions(c=>({...c,walkIn:e.target.checked}))}/>予約なしで利用できる候補</label><label className="privacy-choice"><input type="checkbox" checked={Boolean(conditions.openAt)} onChange={e=>changeConditions(c=>({...c,openAt:e.target.checked?new Date():undefined}))}/>登録された営業時間内の候補</label><p className="meta">エリア・サービスは、表示される候補の表記と同じ言葉で入力できます。情報が不明な候補は、指定条件に一致したとは扱いません。臨時休業・最終料金・予約条件は公式情報をご確認ください。</p></section>
           </details><div className="quick-inputs"><button disabled={compareIds.length<2} onClick={()=>{onTrack('place_comparison_view',{catalog:isDemo?'demo':'published',personalized:false});setEnhanced(false);setComparison(places.filter(p=>compareIds.includes(p.slug)));}}>選んだ候補を比較する（{compareIds.length}/3）</button>{onOpenPlus&&<button disabled={compareIds.length<2} onClick={()=>{if(!plus){onOpenPlus();return;}if(!personalized){setError('パーソナル比較を使うには、候補の並び替えへの利用を本人が許可してください。基本の比較はそのまま使えます。');return;}if(isDemo){setError('デモではPlusの実提案は利用できません。掲載された事実から比較できます。');return;}void run(async()=>{const result=await placeRequest('',{operation:'recommendation',compareSlugs:compareIds,intents:contextState?localPlaceIntents(contextState):[]});onTrack('place_comparison_view',{catalog:'published',personalized:true});setEnhanced(true);setComparison(result.places);});}}>Plusのパーソナル比較</button>}</div>
           </>}{filtered.filter((p) => !p.sponsored).map(card)}
           {filtered.some((p) => p.sponsored) && (
@@ -517,11 +520,12 @@ export function PlaceScreen({
           )}
           {!filtered.length && (
             <p className="empty" aria-live="polite">
-              {!loaded
+              {!loaded||busy
                 ? '場所を読み込んでいます…'
+                : error ? '場所の確認がまだ完了していません。上のボタンからもう一度お試しください。'
                 : operatorMode
                 ? '掲載候補はまだありません。'
-                : cursor?'読み込んだ候補には条件に合う場所がありません。「さらに場所を見る」で続きも確認できます。':'この条件で公開されている場所はまだありません。条件は自動では緩めません。'}
+                : cursor?'まだ条件に合う場所が見つかっていません。「さらに場所を見る」で公開候補の続きも探せます。':'この条件で公開されている場所はまだありません。条件は自動では緩めません。'}
             </p>
           )}
           {cursor && (
