@@ -322,6 +322,8 @@ export function CamelliaScreen({
 
   const errorCopy: Record<ChatError, string> = {
     daily_limited: '今日の会話は30回までです。日本時間の0時を過ぎると、また話せます。',
+    plus_daily_limited: '今日利用できる会話の回数に達しました。日本時間の0時を過ぎると、また話せます。',
+    plan_unavailable: '会話の追加枠を確認しています。今ある記録や、ほかの基本機能はそのまま使えます。',
     rate_limited: '今は少し混み合っているみたい。時間をおいて、もう一度試してみてください。',
     timeout: '返答に少し時間がかかっています。時間をおいて、もう一度試してみてください。',
     network: 'うまくつながらなかったみたい。通信を確認して、もう一度試してみてください。',

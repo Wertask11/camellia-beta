@@ -4,6 +4,7 @@ import { SERVER_ROOT } from '../server/admin.js';
 import { referralMembership } from '../referral/membership.js';
 import type { Firestore } from 'firebase-admin/firestore';
 import { membershipFromRecord } from './model.js';
+import {storedConversationPolicy,publicConversationPolicy,validConversationContractId} from './conversation-policy.js';
 export const subscriptionPath = (uid: string) =>
   `camellia_users/${uid}/admin/subscription`;
 export const shareQuotaPath = (uid: string) =>
@@ -43,8 +44,11 @@ export async function memberStatus(
       Date.parse(paid.expiresAt!) >= Date.parse(legacy.expiresAt!))
       ? paid
       : legacy;
-  const referral =
-    base.plan === 'free' ? await referralMembership(db, uid, now) : undefined;
+  // Existing operator/legacy/referral access is not reduced by purchasing a new contract.
+  const newContract=base===paid&&paid.plan==='plus'&&billingData?.conversationPolicyRequired===true&&legacy.plan==='free';
+  const referral = base.plan === 'free'||newContract ? await referralMembership(db, uid, now) : undefined;
+  const required=newContract&&referral?.plan!=='plus';
+  const policy=required&&validConversationContractId(billingData?.conversationContractId)?storedConversationPolicy(billingData?.conversationPolicy,now):undefined;
   // Existing sharing survives a paused purchase intake. A separate, explicitly approved switch
   // can stop new links; absence preserves the original approved billing launch condition.
   const sharing=sharingConfig.data();
@@ -52,5 +56,5 @@ export async function memberStatus(
     ? sharing?.enabled===true&&sharing.approved===true&&typeof sharing.approvedBy==='string'&&sharing.approvedBy.length>0&&Number.isFinite(Date.parse(String(sharing.approvedAt)))
     : billingApproved(cfg,stripe?{...stripe,checkoutEnabled:true}:undefined);
   const plusNow = (referral?.plan ?? base.plan) === 'plus';
-  return { ...base, ...referral, checkoutReady, sharingReady: sharingOpen && plusNow };
+  return { ...base, ...(base.plan==='free'?referral:{}), checkoutReady, sharingReady: sharingOpen && plusNow,...(required?{conversationPolicyRequired:true,conversationPolicy:policy?publicConversationPolicy(policy):undefined}:{}) };
 }
