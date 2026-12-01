@@ -1,9 +1,10 @@
+import {readBillingConfiguration} from '../../lib/billing/configuration.js';
 import { validPurchaseConfirmation, recordPurchaseConfirmation } from '../../lib/billing/confirmation.js';
 import { createSharedRateLimiter } from '../../lib/server/shared-limit.js';
 import { recordBillingConsent } from '../../lib/billing/analytics.js';
-import { serverAdmin, adminConfigured, SERVER_ROOT } from '../../lib/server/admin.js';
+import { serverAdmin, adminConfigured } from '../../lib/server/admin.js';
 import { requireEligibleUser, EligibilityError } from '../../lib/server/eligibility.js';
-import { billingApproved, CheckoutError, openBillingPortal, startCheckout, stripeConfig, stripeManagementConfig } from '../../lib/billing/stripe.js';
+import { billingApproved, stripeLive, CheckoutError, openBillingPortal, startCheckout, stripeConfig, stripeManagementConfig } from '../../lib/billing/stripe.js';
 type Req = { method?: string; headers: Record<string, string | string[] | undefined>; body?: unknown };
 type Res = { setHeader: (n: string, v: string) => void; status: (c: number) => { json: (v: unknown) => void } };
 /**
@@ -45,7 +46,7 @@ export default async function checkout(req: Req, res: Res) {
       if(!validPurchaseConfirmation(body.confirmation))return res.status(409).json({error:'CONFIRMATION_REQUIRED'});
       const user = await requireEligibleUser(header.slice(7), deps);
       // New sign-ups only while the operator approval for this exact price is in place (scripts/billing-config.mjs).
-      if (!billingApproved((await deps.db.doc(`${SERVER_ROOT}/config/billing`).get()).data(), config))
+      if (!billingApproved(await readBillingConfiguration(deps.db,stripeLive(config)), config))
         return res.status(503).json({ error: 'BILLING_NOT_READY' });
       if(!await createSharedRateLimiter(deps.db,{},Date.now,'billing_rate_windows').take(`checkout:${user.uid}`))return res.status(429).json({error:'SLOW_DOWN'});
       const url=await startCheckout({...deps,offerDigest:(body.confirmation as Record<string,unknown>).offerDigest as string},user.uid,config);

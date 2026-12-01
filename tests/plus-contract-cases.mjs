@@ -161,6 +161,31 @@ try {
     );
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /No Firebase connection or write/);
+    let scoped = spawnSync(
+      process.execPath,
+      ['scripts/billing-config.mjs', '--validate', file, '--mode', 'test'],
+      { encoding: 'utf8' },
+    );
+    assert.equal(scoped.status, 0, scoped.stderr);
+    writeFileSync(file, JSON.stringify({ ...cfg, livemode: true }));
+    scoped = spawnSync(
+      process.execPath,
+      ['scripts/billing-config.mjs', '--validate', file, '--mode', 'test'],
+      { encoding: 'utf8' },
+    );
+    assert.notEqual(scoped.status, 0);
+    assert.match(scoped.stderr, /INVALID_APPROVED_BILLING_POLICY/);
+    scoped = spawnSync(
+      process.execPath,
+      ['scripts/billing-config.mjs', '--approve', file],
+      { encoding: 'utf8' },
+    );
+    assert.notEqual(scoped.status, 0);
+    assert.match(
+      scoped.stderr,
+      /Usage:/,
+      'mutations without explicit mode fail before any Firebase connection',
+    );
     writeFileSync(
       file,
       JSON.stringify({ ...cfg, conversationPolicy: undefined }),

@@ -23,7 +23,7 @@ export async function takeMemberFreeDaily(db: Firestore, uid: string, now = Date
     return await db.runTransaction(async (tx) => {
       let policy:ReturnType<typeof storedConversationPolicy>,paidActive=false,expansion=true;
       if(plan.conversationPolicyRequired){
-        const config=stripeConfig(process.env,true)??stripeManagementConfig(),mode=config?stripeLive(config):process.env.VERCEL_ENV==='production'?true:undefined;
+        const config=stripeConfig(process.env,true)??stripeManagementConfig(),mode=process.env.VERCEL_ENV==='production'?true:config?stripeLive(config):undefined;
         const record=(await tx.get(db.doc(billingSubscriptionPath(uid,mode)))).data();
         paidActive=membershipFromRecord(record,now).paid&&typeof record?.periodStart==='string'&&Date.parse(record.periodStart)<=now;
         policy=paidActive&&record?.conversationPolicyRequired===true&&validConversationContractId(record.conversationContractId)?storedConversationPolicy(record.conversationPolicy,now):undefined;

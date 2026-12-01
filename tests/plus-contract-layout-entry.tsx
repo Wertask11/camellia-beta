@@ -14,6 +14,7 @@ window.fetch = async (input, init) => {
   return nativeFetch(input, init);
 };
 const free: Membership = {
+  billingMode: 'test',
   plan: 'free',
   paid: false,
   trial: false,
