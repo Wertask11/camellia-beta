@@ -1,3 +1,4 @@
+import {matchesPlaceCatalogFilter,type PlaceCatalogFilter} from './catalog-filter.js';
 import { FieldPath, type Firestore } from 'firebase-admin/firestore';
 import { SERVER_ROOT } from '../server/admin.js';
 import { validatePlace, validSlug, type Place } from './model.js';
@@ -33,7 +34,7 @@ export class PlaceService {
         : {}),
     };
   }
-  async list(cursor?: string, operator?: PlaceOperator) {
+  async list(cursor?: string, operator?: PlaceOperator, filter?:PlaceCatalogFilter) {
     if (operator) permit(operator);
     if (cursor && !validSlug(cursor))
       throw new PlaceError(400, 'INVALID_PLACE');
@@ -43,6 +44,12 @@ export class PlaceService {
       // Document id == slug. Ordering by id needs no composite index (production has no places(status,slug) index).
       : this.places().where('status', '==', 'published').orderBy(FieldPath.documentId());
     if (cursor) query = query.startAfter(cursor);
+    if(!operator&&filter&&Object.keys(filter).length){
+      // At most 101 public documents per page; resume from the last inspected document, not only matches.
+      const records=await query.limit(101).get(),places:Place[]=[];let inspected=0,last:string|undefined;
+      for(const record of records.docs.slice(0,100)){inspected++;last=record.id;const place=this.project(record.id,record.data());if(matchesPlaceCatalogFilter(place,filter))places.push(place);if(places.length===20)break;}
+      return {places,nextCursor:inspected<records.size?last:undefined};
+    }
     const records = await query.limit(21).get();
     return {
       places: records.docs
@@ -72,19 +79,24 @@ export class PlaceService {
       saved: marks[index].data()?.saved === true,
     }));
   }
-  async saved(uid: string, cursor?: string) {
+  async saved(uid: string, cursor?: string,filter?:PlaceCatalogFilter) {
     if (cursor && !validSlug(cursor))
       throw new PlaceError(400, 'INVALID_PLACE');
     let query = this.saves(uid)
       .where('saved', '==', true)
       .orderBy(FieldPath.documentId())
-      .limit(21);
+      .limit(filter&&Object.keys(filter).length?101:21);
     if (cursor) query = query.startAfter(cursor);
     const records = await query.get();
-    const docs = records.docs.slice(0, 20);
+    const docs = records.docs.slice(0, filter&&Object.keys(filter).length?100:20);
     const places = docs.length
       ? await this.db.getAll(...docs.map((d) => this.places().doc(d.id)))
       : [];
+    if(filter&&Object.keys(filter).length){
+      const found:Place[]=[];let inspected=0,last:string|undefined;
+      for(let index=0;index<docs.length;index++){inspected++;last=docs[index].id;const data=places[index];if(data?.exists&&data.data()?.status==='published'){const place={...this.project(data.id,data.data()!),saved:true};if(matchesPlaceCatalogFilter(place,filter))found.push(place);}if(found.length===20)break;}
+      return {places:found,nextCursor:inspected<records.size?last:undefined};
+    }
     return {
       places: places
         .filter((d) => d.exists && d.data()?.status === 'published')

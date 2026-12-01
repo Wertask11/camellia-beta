@@ -20,7 +20,8 @@ async function compile(relative){
 }
 try{
  await compile('lib/place/recommendation.ts');
+ await compile('lib/place/catalog-filter.ts');
  assert.ok(!seen.has('lib/fortune/engine.ts'),'Place server must not initialize Fortune/client catalog');
- const script=`const assert=require('node:assert/strict');const {rankPlaces,localPlaceIntents}=require(${JSON.stringify(join(dir,'lib/place/recommendation.js'))});assert.equal(typeof rankPlaces,'function');assert.deepEqual(rankPlaces([],[]),[]);assert.deepEqual(localPlaceIntents({checkins:[{createdAt:'2026-11-17T15:00:00Z',mood:1}],actions:[]},new Date('2026-11-18T00:00:00Z')),['rest','quiet']);console.log('PASS standalone Place CommonJS load, no alias/client data, preserved JST recommendation behavior');`;
+ const script=`const assert=require('node:assert/strict');const {rankPlaces,localPlaceIntents}=require(${JSON.stringify(join(dir,'lib/place/recommendation.js'))});assert.equal(typeof rankPlaces,'function');assert.deepEqual(rankPlaces([],[]),[]);assert.deepEqual(localPlaceIntents({checkins:[{createdAt:'2026-11-17T15:00:00Z',mood:1}],actions:[]},new Date('2026-11-18T00:00:00Z')),['rest','quiet']);const {parsePlaceCatalogFilter}=require(${JSON.stringify(join(dir,'lib/place/catalog-filter.js'))});assert.deepEqual(parsePlaceCatalogFilter('{}'),{});console.log('PASS standalone Place CommonJS load, no alias/client data, preserved JST recommendation behavior');`;
  const result=spawnSync(process.execPath,['--no-experimental-require-module','-e',script],{encoding:'utf8',timeout:15000});assert.equal(result.status,0,result.stderr);console.log(result.stdout.trim());
 }finally{await rm(dir,{recursive:true,force:true});}
