@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'vite';
 import { spawnSync } from 'node:child_process';
-import { writeFileSync, rmSync } from 'node:fs';
+import { writeFileSync, rmSync, mkdtempSync } from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 const loader=await createServer({configFile:false,server:{middlewareMode:true,hmr:false}});
 try{
  const {reviewedRetentionPolicies:validate}=await loader.ssrLoadModule('/lib/server/retention-policy.ts');
@@ -11,12 +13,12 @@ try{
  assert.equal(validate(approved,'test').financial_test.approved,true);
  for(const v of [{}, {...approved,financial_test:{...approved.financial_test,legalApproved:false}}, {...approved,financial_test:{...approved.financial_test,legalBasis:''}}, {...approved,financial_test:{...approved.financial_test,anchor:'createdAt'}}, {arbitrary:{retentionMs:10,anchor:'createdAt'}}])assert.throws(()=>validate(v,'test'));
  assert.equal(validate({partner_shares:{retentionMs:1000,anchor:'expiresAt'}},'test').partner_shares.anchor,'expiresAt');
- const file='work/release-closeout-20261201/retention-validate-fixture.json';
+ const fixtureDir=mkdtempSync(join(tmpdir(),'camellia-financial-retention-')),file=join(fixtureDir,'reviewed-policy.json');
  try{
   writeFileSync(file,JSON.stringify(approved));
   const r=spawnSync(process.execPath,['scripts/retention-policy.mjs','--validate',file,'LOCAL'],{encoding:'utf8',env:{...process.env,FIREBASE_SERVICE_ACCOUNT_JSON:''}});
   assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/No Firebase connection or write/);
- }finally{rmSync(file,{force:true});}
+ }finally{rmSync(fixtureDir,{force:true,recursive:true});}
  const row={path:'camellia_admin/release_phase1/billing_test_receipts/local',ownerUid:'local',customerId:'cus_LOCAL',closedAt:'2020-01-01T00:00:00Z',financialReconciled:true,legalCaseClosed:true};
  for(const path of ['camellia_users/local','camellia_users/another/admin/billing_test_account','camellia_admin/release_phase1/billing_receipts/local','camellia_users/local/admin/decorations','camellia_admin/release_phase1/billing_test_receipts/../x'])assert.throws(()=>parseFinancialReview([{...row,path}]));
  assert.throws(()=>parseFinancialReview([row,row]));
