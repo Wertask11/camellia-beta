@@ -1,3 +1,4 @@
+import {approvedConversationOffer} from '../billing/conversation-contract.js';
 import { billingSubscriptionPath } from '../billing/webhook.js';
 import { billingApproved, paidRecordInMode, stripeConfig, stripeLive, stripeManagementConfig } from '../billing/stripe.js';
 import { SERVER_ROOT } from '../server/admin.js';
@@ -17,16 +18,18 @@ export async function memberStatus(
 ) {
   const stripe = stripeConfig(process.env,true)??stripeManagementConfig();
   const production=process.env.VERCEL_ENV==='production';
-  const [sub, billingData, billingConfig, sharingConfig] = await Promise.all([
+  const [sub, billingData, billingConfig, sharingConfig, observation] = await Promise.all([
     db.doc(subscriptionPath(uid)).get(),
     // With Stripe configured, a paid period from the other mode (a sandbox test) is not Plus.
     stripe ? production&&!stripeLive(stripe)?undefined:paidRecordInMode(db,uid,stripe,fetcher) : production?db.doc(billingSubscriptionPath(uid,true)).get().then(s=>s.data()):db.doc(billingSubscriptionPath(uid)).get().then(s=>s.data()),
     stripe ? db.doc(`${SERVER_ROOT}/config/billing`).get() : undefined,
     db.doc(`${SERVER_ROOT}/config/partner_sharing`).get(),
+    db.doc(`${SERVER_ROOT}/config/ai_observation`).get(),
   ]);
   // Checkout opens only when Stripe keys are set AND the operator approved the same price for the webhook.
   const cfg = billingConfig?.data();
-  const checkoutReady = billingApproved(cfg, stripe);
+  const approvedOffer=stripe?approvedConversationOffer(cfg,stripe.priceId,stripeLive(stripe),observation.data(),now):undefined;
+  const checkoutReady = billingApproved(cfg, stripe)&&Boolean(approvedOffer);
   // Owner decision: previews only until real billing is configured. Never infer readiness from a URL or client state.
   const legacy = membershipFromRecord(production&&sub.data()?.source==='verified_payment'&&sub.data()?.livemode!==true?undefined:sub.data(), now),
     paid = membershipFromRecord(
@@ -56,5 +59,5 @@ export async function memberStatus(
     ? sharing?.enabled===true&&sharing.approved===true&&typeof sharing.approvedBy==='string'&&sharing.approvedBy.length>0&&Number.isFinite(Date.parse(String(sharing.approvedAt)))
     : billingApproved(cfg,stripe?{...stripe,checkoutEnabled:true}:undefined);
   const plusNow = (referral?.plan ?? base.plan) === 'plus';
-  return { ...base, ...(base.plan==='free'?referral:{}), checkoutReady, sharingReady: sharingOpen && plusNow,...(required?{conversationPolicyRequired:true,conversationPolicy:policy?publicConversationPolicy(policy):undefined}:{}) };
+  return { ...base, ...(base.plan==='free'?referral:{}), checkoutReady,...(checkoutReady?{conversationOffer:approvedOffer!.offer}:{}), sharingReady: sharingOpen && plusNow,...(required?{conversationPolicyRequired:true,conversationPolicy:policy?publicConversationPolicy(policy):undefined}:{}) };
 }

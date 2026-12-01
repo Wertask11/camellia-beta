@@ -48,8 +48,8 @@ export default async function checkout(req: Req, res: Res) {
       if (!billingApproved((await deps.db.doc(`${SERVER_ROOT}/config/billing`).get()).data(), config))
         return res.status(503).json({ error: 'BILLING_NOT_READY' });
       if(!await createSharedRateLimiter(deps.db,{},Date.now,'billing_rate_windows').take(`checkout:${user.uid}`))return res.status(429).json({error:'SLOW_DOWN'});
-      const url=await startCheckout(deps,user.uid,config);
-      await recordPurchaseConfirmation(deps.db,user.uid,config,url);
+      const url=await startCheckout({...deps,offerDigest:(body.confirmation as Record<string,unknown>).offerDigest as string},user.uid,config);
+      await recordPurchaseConfirmation(deps.db,user.uid,config,url,(body.confirmation as Record<string,unknown>).offerDigest as string);
       await recordBillingConsent(deps.db,user.uid,config,body.analyticsConsent===true);
       return res.status(200).json({url});
     }

@@ -1,3 +1,5 @@
+import { contractPath, validConversationContract } from './conversation-contract.js';
+import {validConversationContractId} from '../membership/conversation-policy.js';
 import {analyticsEventDeployment} from '../analytics/deployment.js';
 import { billingAnalyticsPreferencePath } from './analytics.js';
 import { billingCollection, billingAdminPath } from './scope.js';
@@ -20,10 +22,12 @@ export type BillingEvent = {
   refundedYen?: number;
   /** Stripe's livemode: records from sandbox tests are never used with live keys. */
   livemode?: boolean;
+  conversationContract?:{id:string;subscriptionId:string};
 };
 /** Selected processor must verify the raw signed payload and normalize canonical invoice/subscription state. */
 export type BillingAdapter = {
   id: string;
+  verifyConversationContract?:(contract:Record<string,unknown>,event:BillingEvent)=>Promise<boolean>;
   verify: (raw: Uint8Array, signature: string) => Promise<unknown>;
 };
 const hash = (v: string) => createHash('sha256').update(v).digest('hex');
@@ -52,6 +56,7 @@ function normalize(value: unknown): BillingEvent {
     'occurredAt',
     'refundedYen',
     'livemode',
+    'conversationContract',
   ];
   if (
     Object.keys(v).some((k) => !allowed.includes(k)) ||
@@ -85,7 +90,12 @@ function normalize(value: unknown): BillingEvent {
     throw new BillingError(400);
   if (v.livemode !== undefined && typeof v.livemode !== 'boolean')
     throw new BillingError(400);
+  if(v.conversationContract!==undefined){
+    const c=v.conversationContract as Record<string,unknown>;
+    if(!c||typeof c!=='object'||Array.isArray(c)||Object.keys(c).some(k=>!['id','subscriptionId'].includes(k))||!validConversationContractId(c.id)||typeof c.subscriptionId!=='string'||!/^sub_[A-Za-z0-9]+$/.test(c.subscriptionId)||v.kind!=='paid'||typeof v.livemode!=='boolean')throw new BillingError(400);
+  }
   return {
+    ...(v.conversationContract?{conversationContract:v.conversationContract as BillingEvent['conversationContract']}:{}),
     id: String(v.id),
     kind: v.kind as BillingEvent['kind'],
     customerId: String(v.customerId),
@@ -144,6 +154,10 @@ export function createBillingWebhook(options: {
           Date.parse(binding.identityCreatedAt)
       )
         throw new BillingError(409);
+      const pointer=event.conversationContract;
+      const contractRef=pointer&&typeof event.livemode==='boolean'?db.doc(contractPath(pointer.id,event.livemode)):undefined;
+      const initialContract=(await contractRef?.get())?.data();
+      if(pointer&&(!initialContract||!await options.adapter.verifyConversationContract?.(initialContract,event)))throw new BillingError(503);
       const owner = hash(binding.uid),
         eventRef = db.doc(
           `${billingCollection('events',event.livemode)}/${hash(`${provider}:${event.id}`)}`,
@@ -156,7 +170,7 @@ export function createBillingWebhook(options: {
         digest = hash(JSON.stringify(event)),
         now = options.now?.() ?? Date.now();
       const result = await db.runTransaction(async (tx) => {
-        const [cfg, oldEvent, invoice, subscription, legacy, currentBinding, analyticsPreference, profile] =
+        const [cfg, oldEvent, invoice, subscription, legacy, currentBinding, analyticsPreference, profile, contractSnapshot] =
             await Promise.all([
               tx.get(db.doc(`${SERVER_ROOT}/config/billing`)),
               tx.get(eventRef),
@@ -166,6 +180,7 @@ export function createBillingWebhook(options: {
               tx.get(db.doc(billingCustomerPath(provider,event.customerId,event.livemode))),
               tx.get(db.doc(billingAnalyticsPreferencePath(binding.uid,event.livemode))),
               tx.get(db.doc(`camellia_users/${binding.uid}`)),
+              contractRef?tx.get(contractRef):undefined,
             ]),
           config = cfg.data(),
           receipt = invoice.data(),
@@ -191,6 +206,19 @@ export function createBillingWebhook(options: {
         const attribution=currentBinding.data();
         const analyticsAllowed=event.livemode===true&&analyticsPreference.data()?.disabled===false&&attribution?.analyticsEnabled===true&&profile.exists&&profile.data()?.personalDeleteInProgress!==true&&profile.createTime?.toMillis()===attribution.analyticsProfileEpoch;
         const deploymentTags=analyticsEventDeployment({build_sha:process.env.VERCEL_GIT_COMMIT_SHA,deployment:process.env.VERCEL_ENV,release_version:process.env.VITE_RELEASE_VERSION??'beta'});
+        let contractPolicy;
+        const contract=contractSnapshot?.data();
+        if(pointer){
+          if(currentBinding.data()?.uid!==binding.uid||currentBinding.data()?.identityCreatedAt!==binding.identityCreatedAt)throw new BillingError(409);
+          contractPolicy=validConversationContract(contract,{id:pointer.id,uid:binding.uid,identityCreatedAt:binding.identityCreatedAt,customerId:event.customerId,priceId:event.priceId,live:event.livemode!},now);
+          if(!contractPolicy||contract?.sessionId!==initialContract?.sessionId||contract?.subscriptionId&&contract.subscriptionId!==pointer.subscriptionId)throw new BillingError(409);
+          if(sub?.conversationPolicyRequired===true&&sub.conversationContractId!==pointer.id&&Date.parse(sub.expiresAt)>Date.parse(event.periodStart))throw new BillingError(409);
+        }
+        if(event.kind==='paid'&&!pointer){
+          // After issuing a new policy-bound Checkout, a missing Stripe pointer cannot grant unlimited legacy Plus.
+          const guard=currentBinding.data()?.conversationPolicyRequiredFrom??binding.conversationPolicyRequiredFrom;
+          if(sub?.conversationPolicyRequired===true||typeof guard==='string'&&(Date.parse(event.periodStart)>=Date.parse(guard)||Date.parse(event.occurredAt)>=Date.parse(guard)))throw new BillingError(409);
+        }
         let effect = 'recorded';
         if (event.kind === 'paid') {
           if (
@@ -239,7 +267,9 @@ export function createBillingWebhook(options: {
                   createdAt: new Date(now),
                 },
               );
+            if(contractRef&&pointer)tx.update(contractRef,{subscriptionId:pointer.subscriptionId});
             tx.set(subRef, {
+              ...(pointer&&contractPolicy?{conversationPolicyRequired:true,conversationContractId:pointer.id,conversationPolicy:contractPolicy}:{}),
               plan: 'plus',
               source: 'verified_payment',
               status: 'active',
