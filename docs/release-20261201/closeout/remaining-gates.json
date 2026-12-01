@@ -5,8 +5,8 @@
   "unverifiedIsNotZeroRisk": true,
   "openP1Gates": 11,
   "knownDeveloperFixTasksRemaining": 0,
-  "operatorPrimaryGates": 8,
-  "externalPrimaryGates": 3,
+  "operatorPrimaryGates": 9,
+  "externalPrimaryGates": 2,
   "gates": [
     {
       "id": "B01",
@@ -20,15 +20,15 @@
       "id": "B02",
       "primaryOwner": "operator",
       "priority": "P1_RELEASE_GATE",
-      "condition": "紹介の最終装飾/開始基準の残承認、実登録・永久選択権の受入",
+      "condition": "紹介開始基準の数値/単位・承認設定・実登録/永久装飾受入（椿の花は承認済み）",
       "state": "OPEN",
       "procedure": "operator-runbook.md#B02"
     },
     {
       "id": "B03",
-      "primaryOwner": "external",
+      "primaryOwner": "operator",
       "priority": "P1_RELEASE_GATE",
-      "condition": "財務/契約/法務hold等の法的保持区分・起算点の確認",
+      "condition": "会計確認済みの保存区分・年数・起算点の実値を受領し設定/文書へ一致",
       "state": "OPEN",
       "procedure": "operator-runbook.md#B03"
     },

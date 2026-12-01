@@ -8,10 +8,12 @@
 |候補の依存統合|INTEGRATION COMPLETE（候補の範囲）|PR124〜140を継承し141を追加。mainは未変更。最終head/祖先/tree証拠を照合|
 |固定Preview|配信のReadyと実受入を分離|最終発行のSHA/Readyは成果物JSON。未実施ACは本人結果待ち|
 |PREVIEW ACCEPTED|未合格|本人が未確認の共有/紹介/権限/削除後管理等を合格にしない|
-|EXTERNAL BLOCKED|YES|法的保持区分、実Gemini契約/単価、Stripe live配置・別承認後の実決済|
+|EXTERNAL BLOCKED|YES|実Gemini契約/単価、Stripe live配置・別承認後の実決済。会計確認済みの保持値は運営からの実値待ち|
 |Production技術・受入|未完|main基準930c0d8、今回merge/deploy無し。公開readは正常でも全機能受入ではない|
 |PRODUCTION READY|NOT READY|全11のP1ゲートが残る。機能を削除してGOにしない|
 
-既知の開発修正残0、運営主担当8、外部主担当3、未解決P1公開ゲート11。確認したP0実害0。未検証をP0/P1安全性0の保証にしない。定義と一件ずつの根拠はremaining-gates.json / operator-runbook.md、全40項目はrelease-completion-report.md。
+既知の開発修正残0、運営主担当9、外部主担当2、未解決P1公開ゲート11。確認したP0実害0。未検証をP0/P1安全性0の保証にしない。定義と一件ずつの根拠はremaining-gates.json / operator-runbook.md、全40項目はrelease-completion-report.md。
 
 次の再開地点：固定Preview受入表の未実施ACと、承認済み数値の実配置を確認する。設定や実操作が失敗した場合は該当コード/認可だけを修正し、関連試験を実行する。既にPASSした機能を理由なく作り直さない。
+
+12月1日追記：既存の椿の花は本人が正式採用。紹介開始基準は「未設定」。会計確認済みとの回答は受領し、具体的な区分/年数/起算点は未提供。追加の質問は止め、未提供の記録を保全して実装/配信準備を進める。実値が無い状態で保持設定や削除は開始しない。

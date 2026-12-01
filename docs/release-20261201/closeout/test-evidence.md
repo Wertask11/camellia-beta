@@ -22,3 +22,5 @@
 UI/承認文書の別PRの最終head/CIと固定Preview発行の正確なSHAは、最終成果物のfinal-checks.json / preview-publication.jsonへ保存する。文書自身のcommit SHAを自己参照で捏造しない。Previewの配信Readyを実受入PASSにしない。
 
 再開時に全体を監査し直す必要はない。PR141の修正済み項目とこの証拠を維持し、残る運営/外部/実受入の結果を照合する。ソース変更・新たな失敗があった場合だけ関連テストを追加実行する。
+
+PR142のアプリ変更commit14360123abd1926643818d74dc652e87cb1a994cもCI/Vercel SUCCESS（quality job142461422067）。後続の本人決定追記は文書だけで、アプリ/テスト/設定コードの同一性を照合する。最新headのCIは最終成果物のJSONで別途確認する。
