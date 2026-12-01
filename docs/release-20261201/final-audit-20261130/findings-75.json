@@ -245,15 +245,23 @@
       "priority": "P2",
       "previousTitle": "購入前確認の版・同意をサーバーに保存しない",
       "previousEvidence": "PR117実コード",
-      "currentStatus": "候補コード修正・本番受入待ち",
-      "currentFinding": "該当する候補コードと自動試験で修正を確認。関連する実Stripe・実端末・実認証の受入はまだ行っていない。",
+      "currentStatus": "追加コード修正・実Stripe受入待ち",
+      "currentFinding": "条件quote/digestと明示同意を新規購入へ要求し、mode/owner/priceに結び付く不変snapshotをcanonical invoice/subscription/完了sessionから照合。元の条件を更新にも維持。PR137でCI/Vercel SUCCESS、実Stripe test-modeは未実施。",
       "files": [
         "components/PlusOffer.tsx",
         "lib/billing/client.ts",
         "api/camellia/checkout.ts"
       ],
       "previousCause": "PR117の確認画面は追加済み。ただしPOSTはoperationだけで、確認した料金/規約版や申込intentを照合・保存しない。法的適否の断定ではなく、契約の監査証跡の不足。",
-      "requiredAcceptance": "提示条件のversion/同意時刻を本人に結び付け、再送と設定変更も保護"
+      "requiredAcceptance": "提示条件のversion/同意時刻を本人に結び付け、再送と設定変更も保護",
+      "priorEvaluations": [
+        {
+          "candidate": "1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3",
+          "status": "候補コード修正・本番受入待ち",
+          "finding": "該当する候補コードと自動試験で修正を確認。関連する実Stripe・実端末・実認証の受入はまだ行っていない。"
+        }
+      ],
+      "followUpSource": "dc1c0c0690ecc18bb88cedb8cb22694284d4ab84"
     },
     {
       "id": "NOT-01",
@@ -666,14 +674,22 @@
       "priority": "P2",
       "previousTitle": "絞り込みは読込済みカタログだけ",
       "previousEvidence": "paginationとfilterの順番",
-      "currentStatus": "残存/範囲制限",
-      "currentFinding": "一覧は20件/ページ。既存UIも読込済みだけと明示するが全カタログの条件検索ではない。続き確認が必要。",
+      "currentStatus": "追加コード修正・本番未反映",
+      "currentFinding": "公開全候補の条件scanを上限付きpaginationへ接続。通常一覧と本人saved、未知情報除外、古い応答/通信失敗を77 unit/24 emulator/8幅でローカル検証。運営の実カタログ受入は別。",
       "files": [
         "lib/place/service.ts",
         "screens/PlaceScreen.tsx"
       ],
       "previousCause": "一覧20件ごとのローカルfilter。20件以降に合う場所があっても読込前は候補に出ない。現在の14件では未発現。",
-      "requiredAcceptance": "部分検索と明示するか、全対象検索/条件付きページングへ"
+      "requiredAcceptance": "部分検索と明示するか、全対象検索/条件付きページングへ",
+      "priorEvaluations": [
+        {
+          "candidate": "1bbbcce9aacc5135ea7eebe688fb75b8f7c96eb3",
+          "status": "残存/範囲制限",
+          "finding": "一覧は20件/ページ。既存UIも読込済みだけと明示するが全カタログの条件検索ではない。続き確認が必要。"
+        }
+      ],
+      "followUpSource": "ca74dacf9685a41bc67ad3c3e30955b53e74f9b4"
     },
     {
       "id": "PLC-06",
@@ -1053,5 +1069,7 @@
     }
   ],
   "latestCode": "4a52abe924e2aab965dd2c884692cf8c342bce6e",
-  "supplement": "notification-controls-acceptance.md; referral-reservation-acceptance.md"
+  "supplement": "notification-controls-acceptance.md; referral-reservation-acceptance.md",
+  "followUpCandidate": "ca74dacf9685a41bc67ad3c3e30955b53e74f9b4",
+  "followUpDateJST": "2026-12-01"
 }

@@ -38,3 +38,6 @@
 
 
 2026-12-01：PR136 runtime reader/quota/context（cc8404580dd84c3d65f0f89dac1271199ad20756）はCI / Vercel SUCCESS。後続branch fix/camellia-plus-contract-binding-20261201（app source dc1c0c0690ecc18bb88cedb8cb22694284d4ab84）で確認quote/不変snapshot/Stripe結合と23 emulator/76 unitを追加。両者ともmain未merge、固定Preview更新は別に確認する。
+
+
+2026-12-01：PR137（head6e9de697725fdb6392f95295d5915d2ee1d56693）はCI/Vercel SUCCESS。続くfix/camellia-place-catalog-filter-20261201（app source ca74dacf9685a41bc67ad3c3e30955b53e74f9b4）で全公開候補の条件検索を接続。77 unit/24 emulator/build/8幅をローカル検証。main/Productionは930c0d8、固定Previewの発行/Ready/実受入は別判定。

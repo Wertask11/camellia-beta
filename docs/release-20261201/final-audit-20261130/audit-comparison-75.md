@@ -686,3 +686,8 @@
 対象：`scripts/referral-config.mjs`, `scripts/retention-policy.mjs`, `public/tokushoho.html`
 
 元の75件のIDは全件保持。追加の通知問題は[new-findings-20261130.md](new-findings-20261130.md)に別記し、過去の件数へ混ぜない。
+
+
+## 2026-12-01追加修正（75件のIDは維持）
+
+PLC-05は上限付き全公開候補scanへ修正しローカル検証。BIL-14は確認quoteと不変契約のStripe結合を追加しPR137 CI/Vercel SUCCESS。初回の原因/評価はfindings-75.jsonのpriorEvaluationsへ保存。最新差分はplace-catalog-filter.md / plus-contract-binding.md、実Production/実Stripe受入は未合格。

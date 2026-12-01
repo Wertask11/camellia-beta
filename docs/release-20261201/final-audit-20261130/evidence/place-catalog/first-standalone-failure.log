@@ -1,0 +1,18 @@
+node:internal/fs/promises:697
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open 'lib/place/details'
+    at async open (node:internal/fs/promises:697:25)
+    at async readFile (node:internal/fs/promises:1348:14)
+    at async compile (file:///workspace/camellia-final-acceptance-20261130/tests/place-runtime-cases.mjs:13:31)
+    at async compile (file:///workspace/camellia-final-acceptance-20261130/tests/place-runtime-cases.mjs:18:27)
+    at async compile (file:///workspace/camellia-final-acceptance-20261130/tests/place-runtime-cases.mjs:18:27)
+    at async file:///workspace/camellia-final-acceptance-20261130/tests/place-runtime-cases.mjs:23:2 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'lib/place/details'
+}
+
+Node.js v24.19.0

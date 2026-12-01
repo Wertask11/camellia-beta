@@ -1,0 +1,22 @@
+{
+  "sourceCode": "ca74dacf9685a41bc67ad3c3e30955b53e74f9b4",
+  "dateJST": "2026-12-01",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "unitSuites": 77,
+  "emulatorSuites": 24,
+  "newCatalogTransactionAssertions": 16,
+  "browserWidths": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    430,
+    768,
+    1280
+  ],
+  "build": "PASS",
+  "scope": "local actual UI/client and real emulator; synthetic listings. No real store, user login, OS, Production or cloud config change.",
+  "firstFailures": "Closing-time fixture fixed with extra boundary assertion; accessible labels and standalone extension corrected, original failure logs retained."
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "local Chromium actual screen/client, synthetic public catalog/auth; not real stores, visits, devices or production",
+  "results": [
+    {
+      "width": 320,
+      "crossPageFilter": "PASS",
+      "emptyPageContinuation": "PASS",
+      "all34WithoutDuplicates": "PASS",
+      "staleResponseIgnored": "PASS",
+      "unseenAreaServiceInput": "PASS",
+      "networkFailureNotReportedAsZero": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 360,
+      "crossPageFilter": "PASS",
+      "emptyPageContinuation": "PASS",
+      "all34WithoutDuplicates": "PASS",
+      "staleResponseIgnored": "PASS",
+      "unseenAreaServiceInput": "PASS",
+      "networkFailureNotReportedAsZero": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 375,
+      "crossPageFilter": "PASS",
+      "emptyPageContinuation": "PASS",
+      "all34WithoutDuplicates": "PASS",
+      "staleResponseIgnored": "PASS",
+      "unseenAreaServiceInput": "PASS",
+      "networkFailureNotReportedAsZero": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "crossPageFilter": "PASS",
+      "emptyPageContinuation": "PASS",
+      "all34WithoutDuplicates": "PASS",
+      "staleResponseIgnored": "PASS",
+      "unseenAreaServiceInput": "PASS",
+      "networkFailureNotReportedAsZero": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 412,
+      "crossPageFilter": "PASS",
+      "emptyPageContinuation": "PASS",
+      "all34WithoutDuplicates": "PASS",
+      "staleResponseIgnored": "PASS",
+      "unseenAreaServiceInput": "PASS",
+      "networkFailureNotReportedAsZero": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 430,
+      "crossPageFilter": "PASS",
+      "emptyPageContinuation": "PASS",
+      "all34WithoutDuplicates": "PASS",
+      "staleResponseIgnored": "PASS",
+      "unseenAreaServiceInput": "PASS",
+      "networkFailureNotReportedAsZero": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 768,
+      "crossPageFilter": "PASS",
+      "emptyPageContinuation": "PASS",
+      "all34WithoutDuplicates": "PASS",
+      "staleResponseIgnored": "PASS",
+      "unseenAreaServiceInput": "PASS",
+      "networkFailureNotReportedAsZero": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "crossPageFilter": "PASS",
+      "emptyPageContinuation": "PASS",
+      "all34WithoutDuplicates": "PASS",
+      "staleResponseIgnored": "PASS",
+      "unseenAreaServiceInput": "PASS",
+      "networkFailureNotReportedAsZero": "PASS",
+      "overflow": false,
+      "pageErrors": []
+    }
+  ]
+}
