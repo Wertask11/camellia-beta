@@ -1,7 +1,7 @@
 {
   "candidateCode": "ca74dacf9685a41bc67ad3c3e30955b53e74f9b4",
   "lastReadyFixedPreview": "c32465be9abb64ba7c51ea1e1bf93bcffaa345b5",
-  "capturedUTC": "2026-12-01T00:40:47.205169+00:00",
+  "capturedUTC": "2026-12-01T00:41:09.579658+00:00",
   "files": [
     {
       "path": "README.md",
@@ -847,11 +847,6 @@
       "path": "evidence/place-catalog/compiled-smoke/430.png",
       "sha256": "1341ec7a2eb567ecc82c930240ac6e4b850a4cf0721c7b69c8a68ba2aa942a8a",
       "bytes": 366966
-    },
-    {
-      "path": "evidence/place-catalog/compiled-smoke/config/.wrangler/metrics.json",
-      "sha256": "911f9ed7c25d2eb41306fbe9aea317ee4e3bf288af4856090d5c26849c1efcfc",
-      "bytes": 55
     },
     {
       "path": "evidence/place-catalog/compiled-smoke/results.json",
