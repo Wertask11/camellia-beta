@@ -1,4 +1,4 @@
-import { FieldPath, type Firestore } from 'firebase-admin/firestore';
+import { FieldPath, type Firestore, type Transaction } from 'firebase-admin/firestore';
 import { SERVER_ROOT } from '../server/admin.js';
 import { validatePlace, validSlug, type Place } from './model.js';
 export class PlaceError extends Error {
@@ -112,6 +112,7 @@ export class PlaceService {
     identity: PlaceOperator,
     operation: unknown,
     body: Record<string, unknown>,
+    beforeCreate?: (tx: Transaction) => Promise<void>,
   ) {
     permit(identity);
     const input =
@@ -134,6 +135,7 @@ export class PlaceService {
         } catch {
           throw new PlaceError(400, 'INVALID_PLACE');
         }
+        if (!previous.exists && beforeCreate) await beforeCreate(tx);
         tx.set(ref, {
           ...safe,
           status: 'draft',

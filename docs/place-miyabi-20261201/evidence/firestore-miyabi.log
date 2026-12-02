@@ -1,0 +1,17 @@
+⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection.
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-camellia", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node tests/place-miyabi-firestore.mjs
+(node:40373) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40373) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(node:40373) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+PASS 28 Miyabi draft emulator assertions. Existing 26 inputs protected, duplicate/concurrency/auth/audit/private visibility/unknown-photo gates verified. No real Firebase writes or public Miyabi listing.
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

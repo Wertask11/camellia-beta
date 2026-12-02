@@ -1,0 +1,116 @@
+{
+  "publicCount": 21,
+  "introductionCount": 21,
+  "listingCount": 0,
+  "complete": true,
+  "records": [
+    {
+      "slug": "aburayama-citizens-forest",
+      "updatedAt": "2026-11-26T06:38:29.885Z",
+      "contentSha256": "de70ec94f49f7d2f41d09f0b9cd462883caf5a58cae6c6cd302f056602377cf7"
+    },
+    {
+      "slug": "bookskubrick-hakozaki",
+      "updatedAt": "2026-11-26T06:38:29.885Z",
+      "contentSha256": "8a06301564c059b3258cf5b62bd27d7cdadfba2914a9d679a58221890cee989c"
+    },
+    {
+      "slug": "coffee-bimi",
+      "updatedAt": "2026-11-26T06:38:29.885Z",
+      "contentSha256": "b408e26675b61f38d579bd46bdb59f9f3b9b1a7de29c1463a90b41963dc3b121"
+    },
+    {
+      "slug": "dazaifu-tenmangu",
+      "updatedAt": "2026-11-26T06:38:29.885Z",
+      "contentSha256": "db0b69b6a2d19f122cc23066681b4fdb29a0210e3f85bb28544084d0eb9fcfc8"
+    },
+    {
+      "slug": "fukuoka-art-museum",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "c4b7e3fe8836b63150612b8ad51817f1ab3c6bc588c2c97f7754209ed9f119f9"
+    },
+    {
+      "slug": "fukuoka-asian-art-museum",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "30b59f6a5a0f20162be5363dc5d0e01d2bd3304f28da5e6be7f540e9105a4c76"
+    },
+    {
+      "slug": "fukuoka-city-botanical-garden",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "d2ace4957f3096d32017d3efff7b9f9fa13e4ecc90e2dd6b4be34af334640794"
+    },
+    {
+      "slug": "fukuoka-city-museum",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "6630636540efb4dda4ae6b39e9bf8b7c70937fa4ba49059c1859608d74f113a2"
+    },
+    {
+      "slug": "fukuoka-city-public-library",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "6e1f6b14cfec748601aa0c9901fa2b7d7e082105662d4cff3f2ec85653c2c042"
+    },
+    {
+      "slug": "fukuoka-prefectural-museum-of-art",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "9b369b964d4cd97d469acb751b207f40f51fc5dfe45133e579edcb1dbfb7e9c4"
+    },
+    {
+      "slug": "hakata-machiya-folk-museum",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "e31c66e67e6a13a46d40aa54915550fba9f0e621272f45f90c0f5246055429c4"
+    },
+    {
+      "slug": "kushida-shrine",
+      "updatedAt": "2026-11-26T06:38:29.885Z",
+      "contentSha256": "d2a38194471d67750fb590b56660656cd21d3117d282ba291749c1c86c465915"
+    },
+    {
+      "slug": "kyushu-national-museum",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "24f0c5ebae62fbee5223f771d38e6d67f208a504fdddaa16af544c9ce1faaf16"
+    },
+    {
+      "slug": "maizuru-park",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "c7da9787864427be2da0f7f7aa08f7e80a8b0ac26b5dac38a47cfb124ae54bb0"
+    },
+    {
+      "slug": "manu-coffee",
+      "updatedAt": "2026-11-26T06:38:29.885Z",
+      "contentSha256": "a444796a5019e13532ca5bc5c931ee2e1276614b3c0e27f65fadaf0f09aae59d"
+    },
+    {
+      "slug": "nishi-park-fukuoka",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "4590ee8c040ec66117bbeae7c7a6cc8ea57f1486b548dd64fdc5030a8c450005"
+    },
+    {
+      "slug": "nokonoshima-island-park",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "2489fefdb61d1664c55a380921afdee6e8ec302bbfb6680fe2d1a9d20fe626d4"
+    },
+    {
+      "slug": "ohori-park",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "ed158d80ac3c7e782340f4578c6c464d046068d3b3e51bb5fd0f39b79db66736"
+    },
+    {
+      "slug": "ohori-park-japanese-garden",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "93024c0200d003de448040f52b9396464060491ea2cd2348bd3571c827b07e02"
+    },
+    {
+      "slug": "rec-coffee",
+      "updatedAt": "2026-11-26T06:38:29.885Z",
+      "contentSha256": "f195510021a77dd2ce89efe831bcc0077e8159977645f61fa9b781986473a93e"
+    },
+    {
+      "slug": "uminonakamichi-seaside-park",
+      "updatedAt": "2026-11-25T10:40:00.716Z",
+      "contentSha256": "d98701c7983f9b54744c9081c65fea1e9a59d25631ffa99a54f161487fd12918"
+    }
+  ],
+  "privateAuditRead": "NOT_AUTHORIZED",
+  "miyabiPublicLookup": "404",
+  "serverCredentialAvailable": false
+}

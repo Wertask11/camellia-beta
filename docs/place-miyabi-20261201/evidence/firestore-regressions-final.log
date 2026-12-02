@@ -1,0 +1,33 @@
+⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection.
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-camellia", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node tests/.miyabi-port-place-firestore.mjs && node tests/.miyabi-port-quality-place-firestore.mjs && node tests/.miyabi-port-place-introductions-firestore.mjs && node tests/.miyabi-port-quality-circle-place-firestore.mjs
+PASS non-operator cannot create or preview draft
+(node:43556) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS unreviewed data never appears publicly; operator can preview
+PASS publish requires review and explicit verification
+PASS bookmarks are account-scoped, durable and do not mutate profile archive
+PASS suspension hides details and saved-place metadata; unsave still works
+PASS published edits return to draft and partner publication requires separate confirmation
+[2026-12-01T14:19:37.021Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x11ccef67 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L1545, false for 'create' @ L1551, false for 'update' @ L1545, false for 'update' @ L1551
+PASS client writes to public catalog denied; personal saves allow only the owner
+Place emulator: 7 checks PASS; fictional local fixture only.
+(node:43587) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS local publication: operator authorization, draft/private preview, separate real/permission/photo/details proof, public redaction, revision audit, re-review after edit, suspension, introduction listing (public-info source, no photos/partnership). No real place was registered.
+(node:43604) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+place introductions firestore: ok
+(node:43622) MetadataLookupWarning: received unexpected error = Request failed with status code 403 code = UNKNOWN
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS manual public-only links, suspension visibility, no private proof/UID, protected merchant scope, fake-role/other-store/ad-comment denial, genuine event separation, explicit unlink, deletion scrub, integration OFF.
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

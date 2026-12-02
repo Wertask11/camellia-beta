@@ -1,0 +1,44 @@
+{
+  "dateJST": "2026-12-01",
+  "sourceUrl": "https://cafestudio-miyabi.amebaownd.com/",
+  "realConfirmed": {
+    "confirmed": true,
+    "basis": "公式トップの店名・住所・営業時間・電話・店舗案内を照合"
+  },
+  "listingPermission": {
+    "confirmed": true,
+    "basis": "本タスクで運営者が店舗オーナーから掲載と店頭資料設置の了承を得たと報告",
+    "evidenceState": "operator_report",
+    "privateEvidenceReference": null
+  },
+  "detailsConfirmed": {
+    "confirmed": false,
+    "pending": [
+      "掲載名・住所・紹介文の店舗による最終確認",
+      "価格帯"
+    ]
+  },
+  "photoPermission": {
+    "confirmed": false,
+    "pending": [
+      "実写真の提供",
+      "写真権利者",
+      "掲載先・使用範囲の了承",
+      "非公開の証跡参照"
+    ]
+  },
+  "partnerRepresentationPermission": {
+    "confirmed": false
+  },
+  "campaignOrOffer": {
+    "agreed": false
+  },
+  "draftStatus": "draft",
+  "reviewSubmitted": false,
+  "publishApproved": false,
+  "notes": [
+    "掲載了承と写真許可・提携表記・広告・特典は別。",
+    "公開情報の確認を店舗による紹介文承認と取り違えない。",
+    "営業時間には祝日休業があるため、例外を表せない曜日だけの構造化営業時間は作らない。"
+  ]
+}

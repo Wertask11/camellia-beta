@@ -1,0 +1,62 @@
+[
+  {
+    "width": 375,
+    "privateDraftAndEditor": "PASS",
+    "photos": 0,
+    "operations": [
+      "save"
+    ],
+    "realApiRequests": 0,
+    "analyticsEvents": 0,
+    "overflow": false,
+    "scope": "local actual components with synthetic operator/API; not real auth, DB registration or public listing"
+  },
+  {
+    "width": 390,
+    "privateDraftAndEditor": "PASS",
+    "photos": 0,
+    "operations": [
+      "save"
+    ],
+    "realApiRequests": 0,
+    "analyticsEvents": 0,
+    "overflow": false,
+    "scope": "local actual components with synthetic operator/API; not real auth, DB registration or public listing"
+  },
+  {
+    "width": 412,
+    "privateDraftAndEditor": "PASS",
+    "photos": 0,
+    "operations": [
+      "save"
+    ],
+    "realApiRequests": 0,
+    "analyticsEvents": 0,
+    "overflow": false,
+    "scope": "local actual components with synthetic operator/API; not real auth, DB registration or public listing"
+  },
+  {
+    "width": 768,
+    "privateDraftAndEditor": "PASS",
+    "photos": 0,
+    "operations": [
+      "save"
+    ],
+    "realApiRequests": 0,
+    "analyticsEvents": 0,
+    "overflow": false,
+    "scope": "local actual components with synthetic operator/API; not real auth, DB registration or public listing"
+  },
+  {
+    "width": 1280,
+    "privateDraftAndEditor": "PASS",
+    "photos": 0,
+    "operations": [
+      "save"
+    ],
+    "realApiRequests": 0,
+    "analyticsEvents": 0,
+    "overflow": false,
+    "scope": "local actual components with synthetic operator/API; not real auth, DB registration or public listing"
+  }
+]

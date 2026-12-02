@@ -1,0 +1,13 @@
+{
+  "project": 594848,
+  "scope": "Existing Place ingestion read only; not evidence Miyabi is published or has visitors",
+  "queryWindow": "last 7 days at inspection on 2026-12-01 UTC",
+  "selectedFields": [
+    "event",
+    "timestamp",
+    "place_id",
+    "catalog"
+  ],
+  "eventsCreated": false,
+  "miyabiAcceptance": "NOT_TESTED: unpublished"
+}
