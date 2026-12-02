@@ -8,7 +8,7 @@ import {PlaceService,PlaceError,type PlaceOperator} from './service.js';
 export async function miyabiOperator(auth:Pick<Auth,'getUser'>,uid:string){
  if(!/^[^/\\]{1,128}$/.test(uid))throw new PlaceError(403,'OPERATOR_REQUIRED');
  const user=await auth.getUser(uid);
- if(user.disabled||!(user.customClaims?.camelliaPlaceOperator===true||user.customClaims?.camelliaAdmin===true))throw new PlaceError(403,'OPERATOR_REQUIRED');
+ if(user.disabled||user.providerData?.some(p=>p.providerId==='password')&&user.emailVerified!==true||!(user.customClaims?.camelliaPlaceOperator===true||user.customClaims?.camelliaAdmin===true))throw new PlaceError(403,'OPERATOR_REQUIRED');
  return{uid:user.uid,operator:true};
 }
 export function miyabiDraft(){return validatePlace(structuredClone(input));}
@@ -26,17 +26,22 @@ function matches(records:QuerySnapshot){
 }
 /** Same operator authorization and audited save as the current Place UI. No publish/update path. */
 export async function stageMiyabiDraft(db:Firestore,identity:PlaceOperator,apply=false){
- if(identity.operator!==true||!identity.uid)throw new PlaceError(403,'OPERATOR_REQUIRED');
+ if(identity.operator!==true||!/^([^/\\]{1,128})$/.test(identity.uid))throw new PlaceError(403,'OPERATOR_REQUIRED');
+ const access=db.doc(`camellia_users/${identity.uid}/admin/access`);
+ const active=async()=>{if((await access.get()).data()?.suspended===true)throw new PlaceError(403,'SUSPENDED');};
+ await active();
  const query=()=>db.collection(`${SERVER_ROOT}/places`).orderBy(FieldPath.documentId()).limit(201);
  if(!apply){const existing=matches(await query().get());return{outcome:existing.length?'existing':'would_create',status:existing.length?'unchanged':'draft',matches:existing};}
  try{
   await new PlaceService(db).change(identity,'save',{place:miyabiDraft(),expectedUpdatedAt:null},async tx=>{
+   if((await tx.get(access)).data()?.suspended===true)throw new PlaceError(403,'SUSPENDED');
    const existing=matches(await tx.get(query()));if(existing.length)throw new DuplicateDraft(existing);
   });
   return{outcome:'created',status:'draft',slug:input.slug};
  }catch(error){
   if(error instanceof DuplicateDraft)return{outcome:'existing',status:'unchanged',matches:error.matches};
   if(error instanceof PlaceError&&error.status===409&&error.code==='INVALID_TRANSITION'){
+   await active();
    const existing=matches(await query().get());if(existing.length)return{outcome:'existing',status:existing.length?'unchanged':'draft',matches:existing};
   }
   throw error;

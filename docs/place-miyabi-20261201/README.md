@@ -31,7 +31,7 @@ main `930c0d8a84dd331c977f8fb31e72bde5558f5297` から独立branch。model/servi
 秘密のJSON・認証token・UIDをチャットへ送らない。権限付与スクリプトを今回の登録の代わりに実行しない。
 
 1. `node scripts/place-miyabi-draft.mjs --plan`：資格情報なしでpayloadを確認できる。Firebase接続・保存なし。
-2. Firebase資格情報を安全な担当者環境だけに用意し、`node scripts/place-miyabi-draft.mjs --check --operator-uid '<既存運営UID>'`。現在のAuth recordにPlace operator/Admin claimがあることを確認する。新しいclaimは付与しない。
+2. Firebase資格情報を安全な担当者環境だけに用意し、`node scripts/place-miyabi-draft.mjs --check --operator-uid '<既存運営UID>'`。現在のAuth recordにPlace operator/Admin claimがあることを確認する。新しいclaimは付与しない。Auth無効化、アプリ側の利用停止、未確認のメール認証も拒否する。
 3. `existing` が出たら、そのslugを既存の掲載管理で確認する。紹介・公開・停止済みを含めて上書きしない。既存レコードを正式掲載へ変更する場合は、本人の管理画面で内容を確認してdraftへ戻す。
 4. `would_create` の場合、承認された担当者が `CAMELLIA_OPERATOR_CHANGE_APPROVED=true node scripts/place-miyabi-draft.mjs --apply --operator-uid '<既存運営UID>'` を実行。既存PlaceServiceのsaveを使い、重複照合と作成を同じtransactionで行い、通常の運営監査を残す。200件超で全件確認できない場合は停止し、最初のページだけで進めない。
 5. 何度実行しても公開/更新/復活はしない。通常の管理画面 `https://camellia-beta.vercel.app/?open=place-operator` でdraftを確認する。既存権限が無ければ担当責任者の判断を要し、今回自動付与しない。
@@ -50,7 +50,7 @@ main `930c0d8a84dd331c977f8fb31e72bde5558f5297` から独立branch。model/servi
 
 ## 6. テストと限界
 
-71 unit suites、lint/typecheck/buildを実行。新規のdemo emulator 28項目、既存Place公開/保存/停止/再審査・紹介・Circle連携の4組を実行。旧standalone Place testは現行の4項目審査に対応していなかったため、架空fixtureの証跡を明示し、未確認拒否を残したまま更新した。検証を無効化していない。
+71 unit suites、lint/typecheck/buildを実行。新規のdemo emulator 30項目、既存Place公開/保存/停止/再審査・紹介・Circle連携の4組を実行。旧standalone Place testは現行の4項目審査に対応していなかったため、架空fixtureの証跡を明示し、未確認拒否を残したまま更新した。検証を無効化していない。
 
 Cloudの予約port8085を使わず、4組は一時コピーのportだけ8185へ置換して実行。元ファイルのhashを保存して同一性を確認。CIの通常runnerは既存8085を使う。実端末・実認証・本番登録/公開の成功ではない。
 

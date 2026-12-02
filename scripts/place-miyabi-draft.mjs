@@ -11,4 +11,4 @@ try{
   const {serverAdmin}=await server.ssrLoadModule('/lib/server/admin.ts');const {db,auth}=serverAdmin(),identity=await miyabiOperator(auth,args[2]);
   const result=await stageMiyabiDraft(db,identity,mode==='--apply');console.log(JSON.stringify(result));
  }
-}catch(error){const allowed=['OPERATOR_REQUIRED','DUPLICATE_SCAN_INCOMPLETE','SERVER_STORAGE_NOT_CONFIGURED','FIREBASE_PROJECT_MISMATCH','INVALID_PLACE'];const code=error&&typeof error==='object'?'code'in error?String(error.code):'message'in error?String(error.message):'':'';console.error(allowed.includes(code)?code:'MIYABI_DRAFT_UNAVAILABLE');process.exitCode=1;}finally{await server.close();}
+}catch(error){const allowed=['OPERATOR_REQUIRED','SUSPENDED','DUPLICATE_SCAN_INCOMPLETE','SERVER_STORAGE_NOT_CONFIGURED','FIREBASE_PROJECT_MISMATCH','INVALID_PLACE'];const code=error&&typeof error==='object'?'code'in error?String(error.code):'message'in error?String(error.message):'':'';console.error(allowed.includes(code)?code:'MIYABI_DRAFT_UNAVAILABLE');process.exitCode=1;}finally{await server.close();}

@@ -13,6 +13,9 @@ try{
  const {PLACE_INTRODUCTIONS_FUKUOKA:seed}=await server.ssrLoadModule('/data/place-introductions-fukuoka.ts');ok(seed.length===26,'all 26 existing prepared introductions retained');
  for(const row of seed){if(!(await places.doc(row.slug).get()).exists){slugs.add(row.slug);await places.doc(row.slug).set({slug:row.slug,status:'suspended',fixture:true});}}
  const baseline=await places.get();for(const d of baseline.docs)saved.set(d.id,JSON.stringify(d.data()));
+ await db.doc(`camellia_users/${actor}/admin/access`).set({suspended:true});
+ for(const apply of [false,true]){await assert.rejects(stageMiyabiDraft(db,identity,apply),e=>e.code==='SUSPENDED');checks++;}
+ await db.doc(`camellia_users/${actor}/admin/access`).delete();
  const dry=await stageMiyabiDraft(db,identity);ok(dry.outcome==='would_create','dry-run plans only');ok(!(await places.doc('cafe-studio-miyabi').get()).exists,'dry-run did not write');
  await assert.rejects(stageMiyabiDraft(db,{uid:actor,operator:false},true),e=>e.code==='OPERATOR_REQUIRED');checks++;
  const both=await Promise.all([stageMiyabiDraft(db,identity,true),stageMiyabiDraft(db,identity,true)]);ok(both.filter(x=>x.outcome==='created').length===1,'concurrent creation produces one draft');ok(both.some(x=>x.outcome==='existing'),'duplicate intake is no-op');
@@ -32,6 +35,7 @@ try{
  console.log(`PASS ${checks} Miyabi draft emulator assertions. Existing 26 inputs protected, duplicate/concurrency/auth/audit/private visibility/unknown-photo gates verified. No real Firebase writes or public Miyabi listing.`);
 }finally{
  for(const slug of slugs)await places.doc(slug).delete();
+ await db.doc(`camellia_users/${actor}/admin/access`).delete();
  for(const d of(await db.collection(root+'/place_audit').where('operatorUid','==',actor).get()).docs)await d.ref.delete();
  await server.close();await db.terminate();await deleteApp(app);
 }

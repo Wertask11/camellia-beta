@@ -15,6 +15,7 @@ try{
  await assert.rejects(stageMiyabiDraft(untouched,{uid:'regular',operator:false},true),e=>e.code==='OPERATOR_REQUIRED');assert.equal(reads,0);
  for(const customClaims of [{},{camelliaPlaceOperator:false},{camelliaAdmin:false}])await assert.rejects(miyabiOperator({getUser:async()=>({uid:'local',disabled:false,customClaims})},'local'),e=>e.code==='OPERATOR_REQUIRED');
  await assert.rejects(miyabiOperator({getUser:async()=>({uid:'local',disabled:true,customClaims:{camelliaAdmin:true}})},'local'),e=>e.code==='OPERATOR_REQUIRED');
+ await assert.rejects(miyabiOperator({getUser:async()=>({uid:'local',disabled:false,customClaims:{camelliaAdmin:true},providerData:[{providerId:'password'}],emailVerified:false})},'local'),e=>e.code==='OPERATOR_REQUIRED');
  for(const key of ['camelliaPlaceOperator','camelliaAdmin'])assert.equal((await miyabiOperator({getUser:async()=>({uid:'local',disabled:false,customClaims:{[key]:true}})},'local')).operator,true);
  const env={...process.env,FIREBASE_SERVICE_ACCOUNT_JSON:'NOT_A_CREDENTIAL',CAMELLIA_OPERATOR_CHANGE_APPROVED:''};
  let r=spawnSync(process.execPath,['scripts/place-miyabi-draft.mjs','--plan'],{encoding:'utf8',env});assert.equal(r.status,0,r.stderr);const plan=JSON.parse(r.stdout);assert.equal(plan.publish,false);assert.equal(plan.payload.expectedUpdatedAt,null);assert.equal(plan.status,'draft');assert.deepEqual(plan.payload.place.imageUrls,[]);assert.match(plan.scope,/no Firebase connection or write/);
