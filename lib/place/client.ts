@@ -19,13 +19,15 @@ export async function placeRequest(
       headers,
       body: body ? JSON.stringify(body) : undefined,
       cache: 'no-store',
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(body?.operation==='uploadPhoto'?45000:15000),
     });
     const data = (await response.json()) as {
       places: Place[];
       place: Place;
       nextCursor?: string;
       slug?: string;
+      photoId?: string;
+      url?: string;
       matches?: Array<{slug:string;status:string}>;
       operator?: boolean;
       canPublish?:boolean;
@@ -36,7 +38,14 @@ export async function placeRequest(
     if(headers.Authorization&&schoolParkAuth.currentUser?.uid!==requestUid)throw new Error('利用者が切り替わりました。もう一度開いてください。');
     if (!response.ok)
       throw new Error(
-        data.error === 'NOT_FOUND'
+        data.error === 'PHOTO_STORAGE_UNAVAILABLE' ? '写真の保存先がまだ利用できません。Firebase Storageの設定を確認してください。'
+        : data.error === 'PHOTO_SAVE_DRAFT_FIRST' ? '基本情報を下書き保存してから、写真を追加してください。'
+        : data.error === 'PHOTO_TOO_LARGE' ? '写真は1枚3MB以内にしてください。'
+        : data.error === 'PHOTO_QUOTA' ? '未使用の写真を削除してから、もう一度お試しください。'
+        : data.error === 'INVALID_PHOTO' ? 'JPEG・PNG・WebP形式の写真を選んでください。'
+        : data.error === 'PHOTO_CONFLICT' ? '写真の保存状態が変わりました。もう一度写真を選んで保存してください。'
+        : data.error === 'SLOW_DOWN' ? '操作が続いています。少し待ってからお試しください。'
+        : data.error === 'NOT_FOUND'
           ? 'この場所は今は公開されていません。'
           : data.error === 'OPERATOR_REQUIRED'
             ? '運営担当者のみ利用できます。'

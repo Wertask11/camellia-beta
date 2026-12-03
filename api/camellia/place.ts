@@ -1,3 +1,5 @@
+import {PlacePhotoService,currentPhotoIdentity} from '../../lib/place/photos.js';
+import {firebasePhotoStorage} from '../../lib/place/photo-storage.js';
 import {miyabiOperator,stageMiyabiDraft} from '../../lib/place/miyabi-draft.js';
 import {managedPlaceSlugs} from '../../lib/place/operator.js';
 import {recordPlaceMetric,placeMetricSummary,acceptFreePilot} from '../../lib/place/metrics.js';
@@ -31,7 +33,7 @@ export default async function place(req: Request, res: Response) {
     return res.status(200).json({ enabled });
   const publicFlag=process.env.CAMELLIA_PLACE_ENABLED==='true';
   const operation=req.body&&typeof req.body==='object'&&!Array.isArray(req.body)?(req.body as Record<string,unknown>).operation:undefined;
-  const management=req.query?.operator==='1'||req.query?.operatorStatus==='1'||req.query?.metrics!==undefined||req.method==='POST'&&typeof operation==='string'&&['prepareMiyabiDraft','save','submit','publish','suspend','acceptFreePilot','requestPaidOption','verifyVisit','merchantEvent','merchantEventEdit','merchantEventDelete'].includes(operation);
+  const management=req.query?.operator==='1'||req.query?.operatorStatus==='1'||req.query?.metrics!==undefined||req.method==='POST'&&typeof operation==='string'&&['uploadPhoto','discardPhoto','cleanupPhotos','prepareMiyabiDraft','save','submit','publish','suspend','acceptFreePilot','requestPaidOption','verifyVisit','merchantEvent','merchantEventEdit','merchantEventDelete'].includes(operation);
   if(!adminConfigured()||!publicFlag&&!management)return res.status(503).json({error:'PLACE_UNAVAILABLE'});
   if (!['GET', 'POST'].includes(req.method ?? ''))
     return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' });
@@ -45,7 +47,7 @@ export default async function place(req: Request, res: Response) {
       await introductionBatch;
     }
     const incoming=req.body&&typeof req.body==='object'&&!Array.isArray(req.body)?req.body as Record<string,unknown>:{};
-    if(Buffer.byteLength(JSON.stringify(incoming))>12000)throw new PlaceError(413,'INVALID_PLACE');
+    if(Buffer.byteLength(JSON.stringify(incoming))>(incoming.operation==='uploadPhoto'?4300000:12000))throw new PlaceError(413,'INVALID_PLACE');
     if(req.method==='POST'&&incoming.operation==='metric'){
       const limit=createSharedRateLimiter(db,{CAMELLIA_CHAT_RATE_USER:'120',CAMELLIA_CHAT_RATE_GLOBAL:'6000',CAMELLIA_CHAT_RATE_WINDOW_SECONDS:'300'},Date.now,'place_rate_windows');const forwarded=req.headers['x-vercel-forwarded-for'];const actor=typeof forwarded==='string'?forwarded.split(',')[0].trim():'public-metrics';
       if(!await limit.take(actor))throw new PlaceError(429,'SLOW_DOWN');return res.status(200).json(await recordPlaceMetric(db,incoming));
@@ -114,8 +116,21 @@ export default async function place(req: Request, res: Response) {
       req.body && typeof req.body === 'object' && !Array.isArray(req.body)
         ? (req.body as Record<string, unknown>)
         : {};
-    if (Buffer.byteLength(JSON.stringify(body)) > 12000)
+    if (Buffer.byteLength(JSON.stringify(body)) > (body.operation==='uploadPhoto'?4300000:12000))
       throw new PlaceError(413, 'INVALID_PLACE');
+    if(['uploadPhoto','discardPhoto','cleanupPhotos'].includes(String(body.operation))){
+      if(!identity)throw new PlaceError(401,'LOGIN_REQUIRED');
+      const current=await currentPhotoIdentity(auth,identity);
+      if(!current.operator&&!(typeof body.slug==='string'&&current.managedSlugs?.includes(body.slug)))throw new PlaceError(403,'OPERATOR_REQUIRED');
+      const storage=await firebasePhotoStorage();const photos=new PlacePhotoService(db,storage);
+      if(body.operation==='uploadPhoto'){
+        const limit=createSharedRateLimiter(db,{CAMELLIA_CHAT_RATE_USER:'40',CAMELLIA_CHAT_RATE_GLOBAL:'400',CAMELLIA_CHAT_RATE_WINDOW_SECONDS:'300'},Date.now,'place_photo_rate_windows');
+        if(!await limit.take(current.uid))throw new PlaceError(429,'SLOW_DOWN');
+        return res.status(200).json(await photos.upload(current,body));
+      }
+      if(body.operation==='discardPhoto')return res.status(200).json(await photos.discard(current,body.slug,body.photoId));
+      return res.status(200).json(await photos.cleanup(current,body.slug));
+    }
     if(body.operation==='prepareMiyabiDraft'){
       if(!identity?.operator)throw new PlaceError(403,'OPERATOR_REQUIRED');
       const verified=await miyabiOperator(auth,identity.uid);
