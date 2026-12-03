@@ -1,7 +1,7 @@
 /** Explicit operator intake only. No public reads or seed batches create/publish this record. */
 import {FieldPath,type Firestore,type QuerySnapshot} from 'firebase-admin/firestore';
 import type {Auth} from 'firebase-admin/auth';
-import input from '../../data/place-listings/cafe-studio-miyabi.draft.json';
+import input from '../../data/place-listings/cafe-studio-miyabi.draft.json' with {type:'json'};
 import {SERVER_ROOT} from '../server/admin.js';
 import {validatePlace} from './model.js';
 import {PlaceService,PlaceError,type PlaceOperator} from './service.js';
