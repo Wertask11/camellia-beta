@@ -55,19 +55,17 @@ export function decodePlacePhoto(body: Record<string, unknown>) {
     typeof body.contentType !== 'string' ||
     !photoExtension(body.contentType) ||
     typeof body.data !== 'string' ||
-    body.data.length > Math.ceil(MAX_PLACE_PHOTO_BYTES / 3) * 4 ||
-    !/^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(
-      body.data,
-    )
+    body.data.length % 4 !== 0 ||
+    /[^A-Za-z0-9+/=]/.test(body.data)
   )
     throw new PlaceError(400, 'INVALID_PHOTO');
+  if (body.data.length > Math.ceil(MAX_PLACE_PHOTO_BYTES / 3) * 4)
+    throw new PlaceError(413, 'PHOTO_TOO_LARGE');
   const bytes = Buffer.from(body.data, 'base64'),
     mime = body.contentType;
-  if (
-    bytes.length < 12 ||
-    bytes.length > MAX_PLACE_PHOTO_BYTES ||
-    bytes.toString('base64') !== body.data
-  )
+  if (bytes.length < 12 || bytes.toString('base64') !== body.data)
+    throw new PlaceError(400, 'INVALID_PHOTO');
+  if (bytes.length > MAX_PLACE_PHOTO_BYTES)
     throw new PlaceError(413, 'PHOTO_TOO_LARGE');
   const jpeg =
     bytes[0] === 255 &&

@@ -10,6 +10,8 @@ try{
  const input={operation:'uploadPhoto',slug,photoId:id,contentType:'image/png',data};
  ok(decodePlacePhoto(input).bytes.equals(Buffer.from(data,'base64')),'original bytes preserved');
  for(const patch of [{contentType:'image/svg+xml'},{contentType:'image/jpeg'},{data:'data:image/png;base64,'+data},{data:'<svg onload=alert(1)>'},{data:''},{data:'A'.repeat(4194308)},{photoId:'../../escape'},{filename:'untrusted.png'},{data:data+'\n'}]){assert.throws(()=>decodePlacePhoto({...input,...patch}));checks++;}
+ const atLimit=Buffer.alloc(model.MAX_PLACE_PHOTO_BYTES);Buffer.from(data,'base64').copy(atLimit);ok(decodePlacePhoto({...input,data:atLimit.toString('base64')}).bytes.length===model.MAX_PLACE_PHOTO_BYTES,'3MB boundary is accepted without regex stack overflow');
+ assert.throws(()=>decodePlacePhoto({...input,data:Buffer.alloc(model.MAX_PLACE_PHOTO_BYTES+1).toString('base64')}),e=>e.code==='PHOTO_TOO_LARGE');checks++;
  const path=model.photoPath(slug,id,'image/png'),url=model.photoUrl(path,randomUUID());ok(model.managedPhotoId(url,slug)===id,'managed image identity recognized');
  assert.throws(()=>model.managedPhotoId(url,'another-store'));checks++;
  ok(model.managedPhotoId('https://example.test/legacy.png',slug)===undefined,'legacy external URL unaffected');
