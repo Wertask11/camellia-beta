@@ -1377,3 +1377,35 @@ details {
 .plan-badge{display:inline-block;margin:4px 0 2px;padding:4px 10px;border-radius:999px;border:1px solid #dbc6d0;background:#fff;color:#6b5560;font-size:13px}.plan-badge-plus{background:#8b4e73;border-color:#8b4e73;color:#fff}.plan-card-plus{border-color:#c99ab4}
 .referral-link{display:block;margin:12px 0;padding:10px 12px;border:1px solid #ead7df;border-radius:12px;background:#fff;font-size:13px;word-break:break-all;user-select:all}.referral-actions{display:flex;flex-wrap:wrap;gap:8px}
 .discover-more{display:block;width:100%;margin:12px 0 4px}
+
+/* The formally listed Miyabi has an editorial feature, apart from recommendations and ads. */
+.place-featured{margin:12px 0 28px}
+.place-featured-card{overflow:hidden;border:1px solid #c8aa78;border-radius:24px;background:#fffcf7;box-shadow:0 12px 32px #75534112}
+.place-featured-open{display:block;width:100%;padding:0;border:0;background:transparent;color:#54313d;text-align:left;font:inherit;cursor:pointer}
+.place-featured-photo{display:block;width:100%;aspect-ratio:16/11;object-fit:cover}
+.place-featured-body{display:grid;gap:16px;padding:26px 24px;background:radial-gradient(ellipse at top right,#f8e8de66,transparent 65%)}
+.place-featured-kicker{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#7c334c;font-size:12px;letter-spacing:.06em}
+.place-featured-kicker>svg{flex-shrink:0}
+.place-listing-badge{display:inline-flex;align-items:center;width:fit-content;border:1px solid #c8aa78;border-radius:999px;padding:4px 10px;background:#fffaf0;color:#705126;font-size:11px;font-weight:600;line-height:1.6;letter-spacing:.08em}
+.place-featured-kicker .place-listing-badge{margin-left:auto}
+.place-featured-location{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#74635e;font-size:12px}
+.place-featured-name{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;font-size:clamp(24px,5vw,31px);font-weight:600;line-height:1.55;letter-spacing:.025em;overflow-wrap:anywhere}
+.place-featured-lead{font-size:15px;line-height:1.95;color:#604952}
+.place-featured-tags{display:flex;flex-wrap:wrap;gap:8px}
+.place-featured-tags>span{padding:5px 10px;border-radius:6px;background:#f4ece4;color:#6f5b4d;font-size:11px;line-height:1.6}
+.place-featured-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding-top:18px;border-top:1px solid #deceb9;color:#7d304a;font-size:13px;font-weight:600;line-height:1.6}
+.place-featured-cta>svg{flex-shrink:0}
+.place-featured-compare{display:flex;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid #e9dece;color:#705f59;font-size:12px;min-height:52px}
+.place-featured-compare>input{width:20px;height:20px;accent-color:#8c3f59;flex-shrink:0}
+.place-featured-open:focus-visible{outline:3px solid #8b4e73;outline-offset:-5px;border-radius:23px}
+.place-featured-compare:focus-within{outline:3px solid #8b4e73;outline-offset:-4px}
+.place-detail--featured{padding:22px 18px;border:1px solid #d6bf99;border-radius:24px;background:linear-gradient(145deg,#fffdf8,#fff8f8);box-shadow:0 10px 28px #7553410b}
+.place-detail-welcome{display:grid;gap:14px;margin-bottom:20px}
+.place-detail-welcome p{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:22px;line-height:1.8;color:#693c4c;margin:0}
+.place-detail--featured>img{margin:0 0 12px}
+.place-detail--featured>p{margin:18px 0;line-height:1.9}
+.place-detail--featured dl{margin:26px 0;padding:22px 0;border-block:1px solid #e7d9c6}
+.place-detail--featured dt{font-size:12px;color:#78625e;letter-spacing:.06em}
+.place-detail--featured dd{margin:6px 0 20px;font-size:14px;line-height:1.85}
+.place-detail--featured dd:last-child{margin-bottom:0}
+@media(min-width:768px){.place-featured-body{padding:32px}.place-featured-photo{max-height:380px;aspect-ratio:16/9}.place-featured-compare{padding-inline:32px}.place-detail--featured{padding:30px}}
