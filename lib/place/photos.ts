@@ -125,6 +125,12 @@ export class PlacePhotoService {
       const data = existing.data();
       if (data) {
         if (
+          typeof data.url === 'string' &&
+          data.url.startsWith('https://firebasestorage.googleapis.com/') &&
+          data.state !== 'ready'
+        )
+          throw new PlaceError(409, 'PHOTO_CONFLICT');
+        if (
           data.sha256 !== input.hash ||
           data.contentType !== input.mime ||
           data.state === 'deleting'
@@ -206,6 +212,12 @@ export class PlacePhotoService {
         throw new PlaceError(403, 'SUSPENDED');
       const data = asset.data();
       if (!data) return;
+      // A previous Storage-backed object cannot be deleted through the Firestore adapter. Preserve its metadata.
+      if (
+        typeof data.url === 'string' &&
+        data.url.startsWith('https://firebasestorage.googleapis.com/')
+      )
+        return { retained: true };
       if (
         Array.isArray(place.data()?.imageUrls) &&
         place.data()!.imageUrls.includes(data.url)

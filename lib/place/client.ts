@@ -38,7 +38,7 @@ export async function placeRequest(
     if(headers.Authorization&&schoolParkAuth.currentUser?.uid!==requestUid)throw new Error('利用者が切り替わりました。もう一度開いてください。');
     if (!response.ok)
       throw new Error(
-        data.error === 'PHOTO_STORAGE_UNAVAILABLE' ? '写真の保存先がまだ利用できません。Firebase Storageの設定を確認してください。'
+        data.error === 'PHOTO_STORAGE_UNAVAILABLE' ? '写真を保存できませんでした。選んだ写真はそのままにして、少し待ってからもう一度保存してください。'
         : data.error === 'PHOTO_SAVE_DRAFT_FIRST' ? '基本情報を下書き保存してから、写真を追加してください。'
         : data.error === 'PHOTO_TOO_LARGE' ? '写真は1枚3MB以内にしてください。'
         : data.error === 'PHOTO_QUOTA' ? '未使用の写真を削除してから、もう一度お試しください。'

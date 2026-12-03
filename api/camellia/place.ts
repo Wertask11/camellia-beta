@@ -1,11 +1,12 @@
 import {PlacePhotoService,currentPhotoIdentity} from '../../lib/place/photos.js';
-import {firebasePhotoStorage} from '../../lib/place/photo-storage.js';
+import {parsePlacePhotoQuery} from '../../lib/place/photo-url.js';
+import {firestorePhotoStorage} from '../../lib/place/photo-storage.js';
 import {miyabiOperator,stageMiyabiDraft} from '../../lib/place/miyabi-draft.js';
 import {managedPlaceSlugs} from '../../lib/place/operator.js';
 import {recordPlaceMetric,placeMetricSummary,acceptFreePilot} from '../../lib/place/metrics.js';
 import {createSharedRateLimiter} from '../../lib/server/shared-limit.js';
 import {CircleService,CircleError} from '../../lib/circle/service.js';
-import { adminConfigured, serverAdmin } from '../../lib/server/admin.js';
+import { SERVER_ROOT,adminConfigured, serverAdmin } from '../../lib/server/admin.js';
 import { PlaceError, PlaceService } from '../../lib/place/service.js';
 import {requireEligibleUser,EligibilityError} from '../../lib/server/eligibility.js';
 import {memberStatus} from '../../lib/membership/server.js';
@@ -22,7 +23,7 @@ type Request = {
 };
 type Response = {
   setHeader: (name: string, value: string) => void;
-  status: (code: number) => { json: (body: unknown) => void };
+  status: (code: number) => { json: (body: unknown) => void;send:(body:Buffer)=>void };
 };
 export default async function place(req: Request, res: Response) {
   res.setHeader('Cache-Control', 'no-store');
@@ -33,13 +34,23 @@ export default async function place(req: Request, res: Response) {
     return res.status(200).json({ enabled });
   const publicFlag=process.env.CAMELLIA_PLACE_ENABLED==='true';
   const operation=req.body&&typeof req.body==='object'&&!Array.isArray(req.body)?(req.body as Record<string,unknown>).operation:undefined;
-  const management=req.query?.operator==='1'||req.query?.operatorStatus==='1'||req.query?.metrics!==undefined||req.method==='POST'&&typeof operation==='string'&&['uploadPhoto','discardPhoto','cleanupPhotos','prepareMiyabiDraft','save','submit','publish','suspend','acceptFreePilot','requestPaidOption','verifyVisit','merchantEvent','merchantEventEdit','merchantEventDelete'].includes(operation);
+  const management=req.method==='GET'&&req.query?.photo!==undefined||req.query?.operator==='1'||req.query?.operatorStatus==='1'||req.query?.metrics!==undefined||req.method==='POST'&&typeof operation==='string'&&['uploadPhoto','discardPhoto','cleanupPhotos','prepareMiyabiDraft','save','submit','publish','suspend','acceptFreePilot','requestPaidOption','verifyVisit','merchantEvent','merchantEventEdit','merchantEventDelete'].includes(operation);
   if(!adminConfigured()||!publicFlag&&!management)return res.status(503).json({error:'PLACE_UNAVAILABLE'});
   if (!['GET', 'POST'].includes(req.method ?? ''))
     return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' });
   try {
     const { db, auth } = serverAdmin();
     const service = new PlaceService(db);
+    if(req.method==='GET'&&req.query?.photo!==undefined){
+      const input=parsePlacePhotoQuery(req.query.photo,req.query.token);if(!input)throw new PlaceError(404,'NOT_FOUND');
+      const record=await db.doc(`${SERVER_ROOT}/places/${input.slug}/photos/${input.id}`).get();
+      if(record.data()?.state!=='ready'||record.data()?.token!==input.token||record.data()?.path!==input.path)throw new PlaceError(404,'NOT_FOUND');
+      const photo=await firestorePhotoStorage(db).read(input.path,input.token);if(!photo)throw new PlaceError(404,'NOT_FOUND');
+      res.setHeader('Content-Type',photo.mime);res.setHeader('Content-Length',String(photo.bytes.length));
+      res.setHeader('Cache-Control','public, max-age=300, s-maxage=300');
+      res.setHeader('Content-Security-Policy',"default-src 'none'; sandbox");
+      return res.status(200).send(photo.bytes);
+    }
     const batchName=process.env.CAMELLIA_PLACE_INTRODUCTION_BATCH;
     if(publicFlag&&(batchName===PLACE_INTRODUCTION_BATCH||batchName===PLACE_INTRODUCTION_DRAFTS_BATCH)){
       // The second batch publishes the drafts of the first one once their official information was checked.
@@ -122,7 +133,7 @@ export default async function place(req: Request, res: Response) {
       if(!identity)throw new PlaceError(401,'LOGIN_REQUIRED');
       const current=await currentPhotoIdentity(auth,identity);
       if(!current.operator&&!(typeof body.slug==='string'&&current.managedSlugs?.includes(body.slug)))throw new PlaceError(403,'OPERATOR_REQUIRED');
-      const storage=await firebasePhotoStorage();const photos=new PlacePhotoService(db,storage);
+      const storage=firestorePhotoStorage(db);const photos=new PlacePhotoService(db,storage);
       if(body.operation==='uploadPhoto'){
         const limit=createSharedRateLimiter(db,{CAMELLIA_CHAT_RATE_USER:'40',CAMELLIA_CHAT_RATE_GLOBAL:'400',CAMELLIA_CHAT_RATE_WINDOW_SECONDS:'300'},Date.now,'place_photo_rate_windows');
         if(!await limit.take(current.uid))throw new PlaceError(429,'SLOW_DOWN');
