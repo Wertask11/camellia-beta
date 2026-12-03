@@ -1,0 +1,49 @@
+{
+  "slug": "cafe-studio-miyabi",
+  "name": "cafe studio みや美",
+  "listingType": "listing",
+  "category": "カフェ",
+  "region": "福岡",
+  "area": "福岡市西区・姪浜",
+  "address": "福岡県福岡市西区姪の浜6-5-20 2F",
+  "shortDescription": "音楽とコーヒーに包まれる、自分のためのひととき。",
+  "description": "福岡・姪浜の「cafe studio みや美」。こだわりの音響空間で、丁寧に淹れたコーヒーとともに、ゆったりとした時間を過ごせるカフェです。一人で静かに過ごしたい日も、誰かと心地よく話したい日も。自分のペースで楽しめる場所です。イベント開催日や営業状況は、利用前に公式サイトでご確認ください。",
+  "experience": "コーヒーや紅茶と音楽を楽しみながら、自分のペースでゆっくり過ごす。",
+  "services": [
+    "コーヒー",
+    "紅茶",
+    "音楽とオーディオ空間"
+  ],
+  "openingHours": "11:00〜18:00／定休日：水曜・日曜・祝日（イベント等による変更は公式情報をご確認ください）",
+  "phone": "080-9075-5485",
+  "officialUrl": "https://cafestudio-miyabi.amebaownd.com/",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=福岡県福岡市西区姪の浜6-5-20+2階",
+  "priceRange": "予算の目安：1,000〜2,000円",
+  "duration": "",
+  "reservation": "unknown",
+  "instagramUrl": "https://www.instagram.com/cafe_studio_miyabi/",
+  "bookingUrl": "",
+  "contactUrl": "",
+  "imageUrls": [],
+  "tags": [
+    "コーヒー",
+    "紅茶",
+    "音楽",
+    "一人時間",
+    "気分転換"
+  ],
+  "recommendedFor": [
+    "quiet",
+    "rest",
+    "together"
+  ],
+  "partnerStatus": "none",
+  "sponsored": false,
+  "specialOffer": "",
+  "benefits": [],
+  "budget": {
+    "minYen": 1000,
+    "maxYen": 2000
+  },
+  "informationCheckedAt": "2026-12-03"
+}

@@ -1,0 +1,16 @@
+{
+  "fullLocalBaseline": "9eeba3988a4320815eed634f093bc5d0bb307519",
+  "authorizationFix": "06ebc9e4bf205132ad5b1e81946872254030e6d0",
+  "authorizationFixChecks": [
+    "30 new Miyabi emulator assertions",
+    "Miyabi unit cases",
+    "lint",
+    "typecheck"
+  ],
+  "unchangedComponentEvidence": [
+    "5 local fixture viewport checks",
+    "4 existing Place emulator suites"
+  ],
+  "fullCI": "https://github.com/Wertask11/camellia-beta/actions/runs/46803433098",
+  "scope": "Evidence distinguishes the original full local run from the subsequent authorization fix. CI is authoritative for fresh full-suite results; do not infer completed CI until it reports success. Real production draft creation and publishing remain untested and unperformed."
+}

@@ -286,6 +286,15 @@ export function PlaceScreen({
           </p>
         </details>
       )}
+      {managementOnly&&operator&&canPublish&&!selected&&!editing&&<button className="secondary-button" disabled={busy} onClick={()=>void run(async()=>{
+        const staged=await placeRequest('',{operation:'prepareMiyabiDraft'},true);
+        const slug=staged.slug??(staged.matches?.length===1?staged.matches[0].slug:undefined);
+        await load(undefined,true);
+        if(!slug)throw new Error('同じ店舗の候補が複数あります。既存の掲載候補を確認してください。内容は上書きしていません。');
+        const result=await placeRequest(`?operator=1&slug=${encodeURIComponent(slug)}`,undefined,true);
+        setSelected(result.place);
+        if(result.place.status==='draft')setEditing(true);
+      })}>みや美の下書きを用意する</button>}
       {managementOnly&&operator&&!editing&&<button className="secondary-button" onClick={()=>setEditing(true)}>{selected?'掲載内容を編集する':'掲載候補を追加する'}</button>}
       {editing&&<PlaceEditor place={selected} onCancel={()=>setEditing(false)} onSave={async(place,expectedUpdatedAt)=>{if(typeof place.slug!=='string')throw new Error('INVALID_PLACE');await placeRequest('',{operation:'save',place,expectedUpdatedAt},true);const result=await placeRequest(`?operator=1&slug=${place.slug}`,undefined,true);setSelected(result.place);setEditing(false);await load(undefined,true);}}/>}
       {selected ? (

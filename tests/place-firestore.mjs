@@ -51,7 +51,10 @@ const place = {
   address: '検証専用',
   officialUrl: 'https://example.com/',
   imageUrls: ['https://example.com/photo.jpg'],
+  experience: 'LOCAL FICTIONAL EXPERIENCE', services: ['読書'],
+  priceRange: 'LOCAL TEST PRICE', openingHours: 'LOCAL TEST HOURS',
 };
+const review={realConfirmed:true,listingPermission:true,photoPermission:true,detailsConfirmed:true,listingEvidence:'LOCAL FICTIONAL PERMISSION ONLY',photoEvidence:'LOCAL FICTIONAL PHOTO RIGHTS ONLY'};
 try {
   await env.clearFirestore();
   await check('non-operator cannot create or preview draft', async () => {
@@ -82,7 +85,8 @@ try {
     await assert.rejects(service.change(op, 'publish', { slug: place.slug }), {
       code: 'REVIEW_REQUIRED',
     });
-    await service.change(op, 'publish', { slug: place.slug, verified: true });
+    await assert.rejects(service.change(op,'publish',{slug:place.slug,verified:true}),{code:'REVIEW_REQUIRED'});
+    await service.change(op, 'publish', { slug: place.slug, verified: true, review });
     assert.equal((await service.list()).places.length, 1);
     assert.ok(
       !JSON.stringify(await service.detail(place.slug)).includes(
@@ -123,13 +127,14 @@ try {
       });
       await service.change(op, 'submit', { slug: place.slug });
       await assert.rejects(
-        service.change(op, 'publish', { slug: place.slug, verified: true }),
+        service.change(op, 'publish', { slug: place.slug, verified: true, review }),
         { code: 'REVIEW_REQUIRED' },
       );
       await service.change(op, 'publish', {
         slug: place.slug,
         verified: true,
         partnerConfirmed: true,
+        review,
       });
       assert.equal(
         (await db.collection('camellia_admin/release_phase1/place_audit').get())

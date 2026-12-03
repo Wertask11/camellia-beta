@@ -108,7 +108,7 @@ export function PlaceEditor({
             checked={draft.listingType !== 'introduction'}
             onChange={() => setDraft((v) => ({ ...v, listingType: 'listing' }))}
           />
-          掲載（お店の許可と写真の利用許可をもらっている）
+          掲載（店舗の了承・写真の権利を公開前に確認する）
         </label>
       </fieldset>
       {fields.map(([key, label, max]) => (

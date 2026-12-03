@@ -1,0 +1,27 @@
+{
+  "project": "demo-camellia",
+  "port": 8185,
+  "exitCode": 0,
+  "tests": [
+    {
+      "test": "tests/place-firestore.mjs",
+      "originalSha256": "e3728b83972a7d2560f65411f442efb295f879f6455fc6d3158ac2e797ddf616",
+      "adaptation": "Only emulator port 8085 -> 8185; actual source file unchanged during run"
+    },
+    {
+      "test": "tests/quality-place-firestore.mjs",
+      "originalSha256": "0f5d2fbdf06ffc081c0d06bae2541202ce26058f09655db9ad4fa657453bc397",
+      "adaptation": "Only emulator port 8085 -> 8185; actual source file unchanged during run"
+    },
+    {
+      "test": "tests/place-introductions-firestore.mjs",
+      "originalSha256": "6634c02d4a15a27a17463fd225acd945a9f43e0df40c992e7e5c5a3c32ef2a3c",
+      "adaptation": "Only emulator port 8085 -> 8185; actual source file unchanged during run"
+    },
+    {
+      "test": "tests/quality-circle-place-firestore.mjs",
+      "originalSha256": "50e4040df50a932672f03542b0c95a04ee60c2506ef36aa6400c7b4a88342d17",
+      "adaptation": "Only emulator port 8085 -> 8185; actual source file unchanged during run"
+    }
+  ]
+}

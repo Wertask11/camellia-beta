@@ -97,3 +97,7 @@ Circleは本番で有効になっています。通報を処理する人に権�
 実際の削除は、コレクションごとに `node scripts/retention.mjs <名前>` で件数を確認してから行います。そのあと `CAMELLIA_OPERATOR_CHANGE_APPROVED=true node scripts/retention.mjs <名前> <digest> --apply` を実行します。
 
 退会（記録の削除）は、利用者がアプリの My → その他 から自分で行い、その場で削除されます。
+
+## cafe studio みや美の正式掲載下書き（2026-12-02追記）
+
+[個別の下書き・証跡・登録手順](place-miyabi-20261201/README.md)。この店舗はintroduction batchへ追加せず、listingとして別の運営保存を使います。写真・価格帯・最終内容確認が未受領のため公開しません。`node scripts/place-miyabi-draft.mjs --plan`は接続なしの準備、--check/--applyは既存運営権限を照合します。紹介26件の入力・既存掲載・flags・Rulesは変更しません。
