@@ -59,6 +59,7 @@ export type Place = PlaceDetails & {
   openingHours: string;
   officialUrl: string;
   instagramUrl: string;
+  menuUrl?: string;
   bookingUrl: string;
   mapUrl: string;
   imageUrls: string[];
@@ -162,6 +163,7 @@ export function validatePlace(value: Record<string, unknown>) {
     openingHours: text('openingHours', 300),
     officialUrl: safePlaceUrl(value.officialUrl),
     instagramUrl: safePlaceUrl(value.instagramUrl),
+    menuUrl: safePlaceUrl(value.menuUrl),
     bookingUrl: safePlaceUrl(value.bookingUrl),
     mapUrl: safePlaceUrl(value.mapUrl),
     imageUrls: imageUrls.map((url) => safePlaceUrl(url, true)),

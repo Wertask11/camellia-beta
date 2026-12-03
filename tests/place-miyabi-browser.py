@@ -13,6 +13,7 @@ with sync_playwright()as p:
   expect(page.get_by_text('運営プレビュー・掲載状態：draft',exact=True)).to_be_visible();assert page.locator('img').count()==0
   expect(page.get_by_role('link',name='公式サイト ↗',exact=True)).to_have_attribute('href','https://cafestudio-miyabi.amebaownd.com/')
   expect(page.get_by_role('link',name='電話で問い合わせる ↗',exact=True)).to_have_attribute('href','tel:08090755485')
+  expect(page.get_by_role('link',name='公式メニュー ↗',exact=True)).to_have_attribute('href','https://cafestudio-miyabi.amebaownd.com/pages/8951941/menu')
   assert page.get_by_role('link',name='予約サイト ↗',exact=True).count()==0
   page.screenshot(path=str(out/f'{width}-private-draft.png'),full_page=False)
   page.get_by_role('button',name='掲載内容を編集する',exact=True).click();form=page.get_by_role('form',name='掲載情報の下書き',exact=True)
