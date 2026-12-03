@@ -27,6 +27,9 @@ try {
   );
   // Introduction listings: public info only, so no photos, partnership, ads or benefits.
   assert.equal(validatePlace(draft).listingType, 'listing');
+  assert.equal(validatePlace(draft).menuUrl,'');
+  assert.equal(validatePlace({...draft,menuUrl:'https://example.com/menu'}).menuUrl,'https://example.com/menu');
+  for(const menuUrl of ['javascript:alert(1)','http://example.com/menu','https://u:p@example.com/menu'])assert.throws(()=>validatePlace({...draft,menuUrl}),/INVALID_PLACE/);
   assert.equal(validatePlace({ ...draft, listingType: 'introduction' }).listingType, 'introduction');
   assert.equal(validatePlace({ ...draft, listingType: 'other' }).listingType, 'listing');
   for (const extra of [

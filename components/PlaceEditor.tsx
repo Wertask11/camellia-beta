@@ -22,6 +22,7 @@ const fields = [
   ['bookingUrl', '予約URL（任意）', 1000],
   ['mapUrl', '地図URL（任意）', 1000],
   ['instagramUrl', 'Instagram URL（任意）', 1000],
+  ['menuUrl', '公式メニューURL（任意）', 1000],
   ['contactUrl', '問い合わせURL（任意）', 1000],
   ['phone', '電話番号（任意）', 30],
 ] as const;

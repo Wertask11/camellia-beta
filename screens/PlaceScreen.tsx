@@ -346,6 +346,7 @@ export function PlaceScreen({
                   selected.officialUrl,
                   'place_external_open',
                 )}
+                {external('公式メニュー', selected.menuUrl??'', 'place_external_open')}
                 {external(
                   'Instagram',
                   selected.instagramUrl,
