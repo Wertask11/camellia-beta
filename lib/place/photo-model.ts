@@ -1,3 +1,8 @@
+import {
+  placePhotoRoute,
+  parsePlacePhotoUrl,
+  normalizePlacePhotoUrl,
+} from './photo-url.js';
 import { validSlug } from './model.js';
 export const PLACE_PHOTO_BUCKET = 'emusch-2a111.firebasestorage.app';
 export const PLACE_PHOTO_PREFIX = 'camellia-place-photos/v1';
@@ -9,12 +14,16 @@ export const photoIdValid = (value: unknown): value is string =>
     value,
   );
 export function photoExtension(mime: string) {
-  return (
-    { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<
-      string,
-      string
-    >
-  )[mime];
+  switch (mime) {
+    case 'image/jpeg':
+      return 'jpg';
+    case 'image/png':
+      return 'png';
+    case 'image/webp':
+      return 'webp';
+    default:
+      return undefined;
+  }
 }
 export function photoPath(slug: string, id: string, mime: string) {
   if (!validSlug(slug) || !photoIdValid(id) || !photoExtension(mime))
@@ -22,12 +31,19 @@ export function photoPath(slug: string, id: string, mime: string) {
   return `${PLACE_PHOTO_PREFIX}/${slug}/${id}.${photoExtension(mime)}`;
 }
 export function photoUrl(path: string, token: string) {
-  return `https://firebasestorage.googleapis.com/v0/b/${PLACE_PHOTO_BUCKET}/o/${encodeURIComponent(path)}?alt=media&token=${token}`;
+  return placePhotoRoute(path, token);
 }
 export function managedPhotoId(
   value: string,
   slug: string,
 ): string | undefined {
+  const normalized = normalizePlacePhotoUrl(value);
+  if (normalized) value = normalized;
+  if (value.startsWith('/')) {
+    const parsed = parsePlacePhotoUrl(value);
+    if (!parsed || parsed.slug !== slug) throw Error('INVALID_PHOTO');
+    return parsed.id;
+  }
   const u = new URL(value);
   if (
     u.hostname !== 'firebasestorage.googleapis.com' ||

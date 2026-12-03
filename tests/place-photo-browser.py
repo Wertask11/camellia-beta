@@ -37,7 +37,7 @@ with sync_playwright()as p:
   # Cancel does not transmit images; later retry starts from stored state only.
   form=open_editor();form.get_by_label('写真を選ぶ',exact=True).set_input_files(files[:1]);form.get_by_role('button',name='編集を閉じる',exact=True).click();assert [x['operation']for x in page.evaluate('window.miyabiFixture.calls')if x.get('operation')]==['prepareMiyabiDraft']
   # A real-looking failure must never turn into successful save or erase local choices.
-  form=open_editor('?storage-failure=1');form.get_by_label('写真を選ぶ',exact=True).set_input_files(files[:1]);form.get_by_role('button',name='下書きを保存する',exact=True).click();expect(form.get_by_role('alert')).to_contain_text('写真の保存先');expect(form.locator('.place-photo-grid img')).to_have_count(1);expect(form.get_by_role('button',name='下書きを保存する',exact=True)).to_be_enabled();assert 'save'not in [x.get('operation')for x in page.evaluate('window.miyabiFixture.calls')]
+  form=open_editor('?storage-failure=1');form.get_by_label('写真を選ぶ',exact=True).set_input_files(files[:1]);form.get_by_role('button',name='下書きを保存する',exact=True).click();expect(form.get_by_role('alert')).to_contain_text('写真を保存できませんでした');expect(form.locator('.place-photo-grid img')).to_have_count(1);expect(form.get_by_role('button',name='下書きを保存する',exact=True)).to_be_enabled();assert 'save'not in [x.get('operation')for x in page.evaluate('window.miyabiFixture.calls')]
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');assert not errors,errors
   results.append({'width':width,'selectPreviewReorderSave':'PASS','cancelWithoutUpload':'PASS','storageFailurePreservesSelection':'PASS','overflow':False,'actualCloudUpload':False});ctx.close()
  browser.close()

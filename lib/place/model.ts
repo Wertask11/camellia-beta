@@ -1,4 +1,5 @@
-import {validatePlaceDetails,type PlaceDetails} from './details.js';
+import { normalizePlacePhotoUrl } from './photo-url.js';
+import { validatePlaceDetails, type PlaceDetails } from './details.js';
 export const PLACE_CATEGORIES = [
   'カフェ',
   '飲食店',
@@ -77,6 +78,14 @@ export type Place = PlaceDetails & {
 export function validSlug(value: unknown): value is string {
   return typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,79}$/.test(value);
 }
+export function safePlacePhotoUrl(value: unknown) {
+  if (typeof value === 'string') {
+    const local = normalizePlacePhotoUrl(value);
+    if (local) return local;
+    if (value.startsWith('/')) throw Error('INVALID_PLACE');
+  }
+  return safePlaceUrl(value, true);
+}
 export function safePlaceUrl(value: unknown, required = false) {
   if (value === '' || value === undefined) {
     if (required) throw new Error('INVALID_PLACE');
@@ -128,7 +137,14 @@ export function validatePlace(value: Record<string, unknown>) {
   const description = text('description', 1500);
   if (/必ず(治る|改善)|治療効果を保証/.test(description))
     throw new Error('INVALID_PLACE');
-  const listed = [value.name, value.shortDescription, description, value.experience, ...(Array.isArray(value.services) ? value.services : []), ...(Array.isArray(value.tags) ? value.tags : [])];
+  const listed = [
+    value.name,
+    value.shortDescription,
+    description,
+    value.experience,
+    ...(Array.isArray(value.services) ? value.services : []),
+    ...(Array.isArray(value.tags) ? value.tags : []),
+  ];
   if (listed.some((v) => typeof v === 'string' && MEDICAL_TERMS.test(v)))
     throw new Error('INVALID_PLACE');
   const listingType: PlaceListingType =
@@ -149,7 +165,7 @@ export function validatePlace(value: Record<string, unknown>) {
   return {
     ...details,
     listingType,
-    contactUrl:safePlaceUrl(value.contactUrl),
+    contactUrl: safePlaceUrl(value.contactUrl),
     slug,
     name: text('name', 100, true),
     category,
@@ -166,7 +182,7 @@ export function validatePlace(value: Record<string, unknown>) {
     menuUrl: safePlaceUrl(value.menuUrl),
     bookingUrl: safePlaceUrl(value.bookingUrl),
     mapUrl: safePlaceUrl(value.mapUrl),
-    imageUrls: imageUrls.map((url) => safePlaceUrl(url, true)),
+    imageUrls: imageUrls.map((url) => safePlacePhotoUrl(url)),
     tags: list('tags', 8),
     recommendedFor,
     partnerStatus:

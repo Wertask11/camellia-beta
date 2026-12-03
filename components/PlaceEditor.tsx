@@ -152,8 +152,7 @@ export function PlaceEditor({
                 true,
               ).catch(() => {});
           setError(
-            failure instanceof Error &&
-              /写真|Firebase Storage|基本情報/.test(failure.message)
+            failure instanceof Error && /写真|基本情報/.test(failure.message)
               ? failure.message
               : '保存できませんでした。入力内容と接続を確認してください。他の担当者が更新した場合は、下書きを控えてから一覧を開き直してください。',
           );
@@ -201,45 +200,6 @@ export function PlaceEditor({
           掲載（店舗の了承・写真の権利を公開前に確認する）
         </label>
       </fieldset>
-      {fields.map(([key, label, max]) => (
-        <label key={key}>
-          {label}
-          <textarea
-            rows={key === 'description' || key === 'experience' ? 3 : 1}
-            required={['slug', 'name', 'region', 'area'].includes(key)}
-            maxLength={max}
-            disabled={busy || (key === 'slug' && Boolean(place))}
-            value={typeof draft[key] === 'string' ? draft[key] : ''}
-            onChange={(e) => setDraft((v) => ({ ...v, [key]: e.target.value }))}
-          />
-        </label>
-      ))}
-      <label>
-        カテゴリ
-        <select
-          aria-label="カテゴリ"
-          disabled={busy}
-          required
-          value={typeof draft.category === 'string' ? draft.category : ''}
-          onChange={(e) =>
-            setDraft((v) => ({ ...v, category: e.target.value }))
-          }
-        >
-          <option value="">選んでください</option>
-          {PLACE_CATEGORIES.map((v) => (
-            <option key={v}>{v}</option>
-          ))}
-        </select>
-      </label>
-      <label>
-        体験・サービス（1行に1件）
-        <textarea
-          rows={3}
-          disabled={busy}
-          value={services}
-          onChange={(e) => setServices(e.target.value)}
-        />
-      </label>
       {draft.listingType !== 'introduction' && (
         <>
           <PlacePhotoPicker
@@ -281,6 +241,45 @@ export function PlaceEditor({
           </details>
         </>
       )}
+      {fields.map(([key, label, max]) => (
+        <label key={key}>
+          {label}
+          <textarea
+            rows={key === 'description' || key === 'experience' ? 3 : 1}
+            required={['slug', 'name', 'region', 'area'].includes(key)}
+            maxLength={max}
+            disabled={busy || (key === 'slug' && Boolean(place))}
+            value={typeof draft[key] === 'string' ? draft[key] : ''}
+            onChange={(e) => setDraft((v) => ({ ...v, [key]: e.target.value }))}
+          />
+        </label>
+      ))}
+      <label>
+        カテゴリ
+        <select
+          aria-label="カテゴリ"
+          disabled={busy}
+          required
+          value={typeof draft.category === 'string' ? draft.category : ''}
+          onChange={(e) =>
+            setDraft((v) => ({ ...v, category: e.target.value }))
+          }
+        >
+          <option value="">選んでください</option>
+          {PLACE_CATEGORIES.map((v) => (
+            <option key={v}>{v}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        体験・サービス（1行に1件）
+        <textarea
+          rows={3}
+          disabled={busy}
+          value={services}
+          onChange={(e) => setServices(e.target.value)}
+        />
+      </label>
       <fieldset>
         <legend>合う過ごし方（最大4つ）</legend>
         {Object.entries(PLACE_INTENTS).map(([id, label]) => (

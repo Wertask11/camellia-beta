@@ -1,6 +1,6 @@
 /* oxlint-disable next/no-img-element -- local user-selected previews and reviewed stored images */
 'use client';
-import { safePlaceUrl } from '@/lib/place/model';
+import { safePlacePhotoUrl } from '@/lib/place/model';
 import { useEffect, useRef, useState } from 'react';
 import {
   MAX_PLACE_PHOTO_BYTES,
@@ -11,7 +11,7 @@ export type PlacePhotoChoice = { id: string; url: string; file?: File };
 function previewUrl(photo: PlacePhotoChoice) {
   if (photo.file) return photo.url;
   try {
-    return safePlaceUrl(photo.url, true);
+    return safePlacePhotoUrl(photo.url);
   } catch {
     return undefined;
   }
