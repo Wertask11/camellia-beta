@@ -282,7 +282,7 @@ export function PlaceScreen({
             {operatorMode ? '公開一覧に戻る' : 'draft / reviewを確認する'}
           </button>
           <p className="meta">
-            登録は運営用APIから行います。公開前に実在情報・写真の権利・提携表示を確認してください。
+            掲載内容の編集から写真を選んで登録できます。公開前に実在情報・写真の権利・提携表示を確認してください。
           </p>
         </details>
       )}
@@ -296,10 +296,11 @@ export function PlaceScreen({
         if(result.place.status==='draft')setEditing(true);
       })}>みや美の下書きを用意する</button>}
       {managementOnly&&operator&&!editing&&<button className="secondary-button" onClick={()=>setEditing(true)}>{selected?'掲載内容を編集する':'掲載候補を追加する'}</button>}
-      {editing&&<PlaceEditor place={selected} onCancel={()=>setEditing(false)} onSave={async(place,expectedUpdatedAt)=>{if(typeof place.slug!=='string')throw new Error('INVALID_PLACE');await placeRequest('',{operation:'save',place,expectedUpdatedAt},true);const result=await placeRequest(`?operator=1&slug=${place.slug}`,undefined,true);setSelected(result.place);setEditing(false);await load(undefined,true);}}/>}
+      {editing&&<PlaceEditor onPhotoCleanupWarning={()=>setError('下書きは保存しましたが、外した写真の削除が完了していません。「未使用の写真を削除する」から再試行できます。')} place={selected} onCancel={()=>setEditing(false)} onSave={async(place,expectedUpdatedAt)=>{if(typeof place.slug!=='string')throw new Error('INVALID_PLACE');await placeRequest('',{operation:'save',place,expectedUpdatedAt},true);const result=await placeRequest(`?operator=1&slug=${place.slug}`,undefined,true);setSelected(result.place);setEditing(false);await load(undefined,true);}}/>}
       {selected ? (
         <article className={`place-detail${featuredDetail ? ' place-detail--featured' : ''}`}>
           {featuredDetail && <div className="place-detail-welcome"><span className="place-listing-badge">正式掲載</span><p>{selected.shortDescription}</p></div>}
+          {operatorMode&&!editing&&selected.listingType==='listing'&&<button className="secondary-button" disabled={busy} onClick={()=>void run(async()=>{await placeRequest('',{operation:'cleanupPhotos',slug:selected.slug},true);})}>未使用の写真を削除する</button>}
           {operatorMode&&<section className="panel"><h2>基本掲載・無料実証</h2><p>基本情報・体験紹介・既存の予約導線・基本集計は無料です。店舗特典は任意で、自動的に有料へ移行しません。有料オプション・来店確認は未提供です。</p><label className="privacy-choice"><input type="checkbox" checked={agreesFree} onChange={e=>setAgreesFree(e.target.checked)}/>この無料実証の条件を確認しました</label><button disabled={!agreesFree||busy} onClick={()=>void run(async()=>{await placeRequest('',{operation:'acceptFreePilot',slug:selected.slug,agrees:true},true);setError('無料実証の確認を記録しました。料金は発生しません。');})}>無料実証の確認を記録する</button><button disabled={busy} onClick={()=>void run(async()=>{const data=await placeRequest(`?metrics=${selected.slug}`,undefined,true);setMetricCounts(data.counts);})}>このPlaceの操作集計を見る</button>{metricCounts&&<><p className="meta">直近30日。閲覧・クリック等の送信数で、来店・予約成立ではありません。</p>{Object.entries(metricCounts).map(([key,count])=><p key={key}>{{detail:'詳細閲覧',official:'公式リンク',booking:'予約リンク',map:'地図リンク',contact:'問い合わせリンク'}[key]??key}：{count}</p>)}</>}</section>}
           {operatorMode && (
             <output>運営プレビュー・掲載状態：{selected.status}</output>

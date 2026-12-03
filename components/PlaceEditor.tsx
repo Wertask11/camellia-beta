@@ -1,6 +1,14 @@
 'use client';
 import { useState } from 'react';
 import {
+  PlacePhotoPicker,
+  photoChoices,
+  photoFileBase64,
+  type PlacePhotoChoice,
+} from '@/components/PlacePhotoPicker';
+import { placeRequest } from '@/lib/place/client';
+import { managedPhotoId } from '@/lib/place/photo-model';
+import {
   PLACE_CATEGORIES,
   PLACE_INTENTS,
   validatePlace,
@@ -30,6 +38,7 @@ export function PlaceEditor({
   place,
   onSave,
   onCancel,
+  onPhotoCleanupWarning,
 }: {
   place?: Place;
   onSave: (
@@ -37,6 +46,7 @@ export function PlaceEditor({
     expectedUpdatedAt: string | null,
   ) => Promise<void>;
   onCancel: () => void;
+  onPhotoCleanupWarning?: () => void;
 }) {
   const [draft, setDraft] = useState<Record<string, unknown>>(
       place
@@ -50,6 +60,10 @@ export function PlaceEditor({
           },
     ),
     [images, setImages] = useState((place?.imageUrls ?? []).join('\n')),
+    [photos, setPhotos] = useState<PlacePhotoChoice[]>(() =>
+      photoChoices(place?.imageUrls ?? []),
+    ),
+    [progress, setProgress] = useState(''),
     [services, setServices] = useState((place?.services ?? []).join('\n')),
     [busy, setBusy] = useState(false),
     [error, setError] = useState('');
@@ -62,25 +76,90 @@ export function PlaceEditor({
         if (busy) return;
         setError('');
         setBusy(true);
+        const uploaded: Array<{ photoId: string; url: string }> = [];
         try {
           const value = validatePlace({
             ...draft,
-            imageUrls: images
-              .split('\n')
-              .map((x) => x.trim())
-              .filter(Boolean),
+            imageUrls: photos
+              .filter((photo) => !photo.file)
+              .map((photo) => photo.url),
             services: services
               .split('\n')
-              .map((x) => x.trim())
+              .map((text) => text.trim())
               .filter(Boolean),
           });
-          await onSave(value, place?.updatedAt ?? null);
-        } catch {
+          if (photos.length > 5) throw Error('写真は5枚まで選べます。');
+          if (photos.some((photo) => photo.file) && !place?.slug)
+            throw Error('基本情報を下書き保存してから写真を追加してください。');
+          const urls: string[] = [];
+          for (const [index, photo] of photos.entries()) {
+            if (!photo.file) {
+              urls.push(photo.url);
+              continue;
+            }
+            setProgress(
+              `写真を保存しています（${index + 1}/${photos.length}）`,
+            );
+            const photoId = crypto.randomUUID();
+            uploaded.push({ photoId, url: '' });
+            const result = await placeRequest(
+              '',
+              {
+                operation: 'uploadPhoto',
+                slug: place!.slug,
+                photoId,
+                contentType: photo.file.type,
+                data: await photoFileBase64(photo.file),
+              },
+              true,
+            );
+            if (!result.url || result.photoId !== photoId)
+              throw Error(
+                '写真を保存できませんでした。もう一度お試しください。',
+              );
+            uploaded[uploaded.length - 1].url = result.url;
+            urls.push(result.url);
+          }
+          setProgress('下書きを保存しています…');
+          await onSave({ ...value, imageUrls: urls }, place?.updatedAt ?? null);
+          if (place)
+            for (const old of place.imageUrls.filter(
+              (url) => !urls.includes(url),
+            )) {
+              let id;
+              try {
+                id = managedPhotoId(old, place.slug);
+              } catch {
+                continue;
+              }
+              if (id)
+                await placeRequest(
+                  '',
+                  { operation: 'discardPhoto', slug: place.slug, photoId: id },
+                  true,
+                ).catch(() => onPhotoCleanupWarning?.());
+            }
+        } catch (failure) {
+          if (place)
+            for (const photo of uploaded)
+              await placeRequest(
+                '',
+                {
+                  operation: 'discardPhoto',
+                  slug: place.slug,
+                  photoId: photo.photoId,
+                },
+                true,
+              ).catch(() => {});
           setError(
-            '保存できませんでした。入力内容と接続を確認してください。他の担当者が更新した場合は、下書きを控えてから一覧を開き直してください。',
+            failure instanceof Error &&
+              /写真|Firebase Storage|基本情報/.test(failure.message)
+              ? failure.message
+              : '保存できませんでした。入力内容と接続を確認してください。他の担当者が更新した場合は、下書きを控えてから一覧を開き直してください。',
           );
         } finally {
           setBusy(false);
+          setProgress('');
         }
       }}
     >
@@ -94,10 +173,19 @@ export function PlaceEditor({
           <input
             type="radio"
             name="listingType"
+            disabled={busy}
             checked={draft.listingType === 'introduction'}
             onChange={() => {
-              setDraft((v) => ({ ...v, listingType: 'introduction', partnerStatus: 'none', sponsored: false, specialOffer: '', benefits: [] }));
+              setDraft((v) => ({
+                ...v,
+                listingType: 'introduction',
+                partnerStatus: 'none',
+                sponsored: false,
+                specialOffer: '',
+                benefits: [],
+              }));
               setImages('');
+              setPhotos([]);
             }}
           />
           紹介（お店とのやりとりなし。公開情報だけで紹介し、写真は載せません）
@@ -106,6 +194,7 @@ export function PlaceEditor({
           <input
             type="radio"
             name="listingType"
+            disabled={busy}
             checked={draft.listingType !== 'introduction'}
             onChange={() => setDraft((v) => ({ ...v, listingType: 'listing' }))}
           />
@@ -119,7 +208,7 @@ export function PlaceEditor({
             rows={key === 'description' || key === 'experience' ? 3 : 1}
             required={['slug', 'name', 'region', 'area'].includes(key)}
             maxLength={max}
-            disabled={key === 'slug' && Boolean(place)}
+            disabled={busy || (key === 'slug' && Boolean(place))}
             value={typeof draft[key] === 'string' ? draft[key] : ''}
             onChange={(e) => setDraft((v) => ({ ...v, [key]: e.target.value }))}
           />
@@ -129,6 +218,7 @@ export function PlaceEditor({
         カテゴリ
         <select
           aria-label="カテゴリ"
+          disabled={busy}
           required
           value={typeof draft.category === 'string' ? draft.category : ''}
           onChange={(e) =>
@@ -145,24 +235,59 @@ export function PlaceEditor({
         体験・サービス（1行に1件）
         <textarea
           rows={3}
+          disabled={busy}
           value={services}
           onChange={(e) => setServices(e.target.value)}
         />
       </label>
-      {draft.listingType !== 'introduction' && <label>
-        利用許可を確認する写真のURL（1行に1件・最大5件）
-        <textarea
-          rows={3}
-          value={images}
-          onChange={(e) => setImages(e.target.value)}
-        />
-      </label>}
+      {draft.listingType !== 'introduction' && (
+        <>
+          <PlacePhotoPicker
+            value={photos}
+            disabled={busy}
+            canUpload={Boolean(place?.slug)}
+            onChange={(next) => {
+              setPhotos(next);
+              setImages(
+                next
+                  .filter((photo) => !photo.file)
+                  .map((photo) => photo.url)
+                  .join('\n'),
+              );
+            }}
+          />
+          <details>
+            <summary>写真URLを使う場合（任意）</summary>
+            <label>
+              利用許可を確認する写真のURL（1行に1件・最大5件）
+              <textarea
+                rows={3}
+                value={images}
+                disabled={busy}
+                onChange={(e) => {
+                  setImages(e.target.value);
+                  setPhotos([
+                    ...photoChoices(
+                      e.target.value
+                        .split('\n')
+                        .map((url) => url.trim())
+                        .filter(Boolean),
+                    ),
+                    ...photos.filter((photo) => photo.file),
+                  ]);
+                }}
+              />
+            </label>
+          </details>
+        </>
+      )}
       <fieldset>
         <legend>合う過ごし方（最大4つ）</legend>
         {Object.entries(PLACE_INTENTS).map(([id, label]) => (
           <label className="privacy-choice" key={id}>
             <input
               type="checkbox"
+              disabled={busy}
               checked={
                 Array.isArray(draft.recommendedFor) &&
                 draft.recommendedFor.includes(id)
@@ -188,6 +313,7 @@ export function PlaceEditor({
           </label>
         ))}
       </fieldset>
+      {progress && <output aria-live="polite">{progress}</output>}
       {error && <p role="alert">{error}</p>}
       <button className="primary" disabled={busy}>
         下書きを保存する

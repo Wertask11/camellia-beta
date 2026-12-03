@@ -1,3 +1,4 @@
+import {managedPhotoId} from './photo-model.js';
 import { FieldPath, type Firestore, type Transaction } from 'firebase-admin/firestore';
 import { SERVER_ROOT } from '../server/admin.js';
 import { validatePlace, validSlug, type Place } from './model.js';
@@ -134,6 +135,10 @@ export class PlaceService {
           safe = validatePlace(input);
         } catch {
           throw new PlaceError(400, 'INVALID_PLACE');
+        }
+        for(const url of safe.imageUrls){
+          let id;try{id=managedPhotoId(url,slug);}catch{throw new PlaceError(400,'INVALID_PHOTO');}
+          if(id){const asset=await tx.get(ref.collection('photos').doc(id));if(asset.data()?.state!=='ready'||asset.data()?.url!==url)throw new PlaceError(409,'PHOTO_CONFLICT');}
         }
         if (!previous.exists && beforeCreate) await beforeCreate(tx);
         tx.set(ref, {

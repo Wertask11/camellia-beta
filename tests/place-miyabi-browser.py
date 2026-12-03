@@ -18,6 +18,7 @@ with sync_playwright()as p:
   page.screenshot(path=str(out/f'{width}-private-draft.png'),full_page=False)
   page.get_by_role('button',name='掲載内容を編集する',exact=True).click();form=page.get_by_role('form',name='掲載情報の下書き',exact=True)
   expect(form.get_by_role('textbox',name='店舗・施設名',exact=True)).to_have_value('cafe studio みや美');expect(form.get_by_role('textbox',name='料金の案内',exact=True)).to_have_value('予算の目安：1,000〜2,000円')
+  form.get_by_text('写真URLを使う場合（任意）',exact=True).click()
   expect(form.get_by_role('textbox',name='利用許可を確認する写真のURL（1行に1件・最大5件）',exact=True)).to_have_value('')
   expect(form.get_by_role('radio',name='掲載（店舗の了承・写真の権利を公開前に確認する）',exact=True)).to_be_checked()
   expect(form.get_by_role('checkbox',name='静かに過ごす',exact=True)).to_be_checked();expect(form.get_by_role('checkbox',name='ゆっくり過ごす',exact=True)).to_be_checked()
