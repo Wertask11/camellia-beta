@@ -1,3 +1,4 @@
+import {miyabiOperator,stageMiyabiDraft} from '../../lib/place/miyabi-draft.js';
 import {managedPlaceSlugs} from '../../lib/place/operator.js';
 import {recordPlaceMetric,placeMetricSummary,acceptFreePilot} from '../../lib/place/metrics.js';
 import {createSharedRateLimiter} from '../../lib/server/shared-limit.js';
@@ -30,7 +31,7 @@ export default async function place(req: Request, res: Response) {
     return res.status(200).json({ enabled });
   const publicFlag=process.env.CAMELLIA_PLACE_ENABLED==='true';
   const operation=req.body&&typeof req.body==='object'&&!Array.isArray(req.body)?(req.body as Record<string,unknown>).operation:undefined;
-  const management=req.query?.operator==='1'||req.query?.operatorStatus==='1'||req.query?.metrics!==undefined||req.method==='POST'&&typeof operation==='string'&&['save','submit','publish','suspend','acceptFreePilot','requestPaidOption','verifyVisit','merchantEvent','merchantEventEdit','merchantEventDelete'].includes(operation);
+  const management=req.query?.operator==='1'||req.query?.operatorStatus==='1'||req.query?.metrics!==undefined||req.method==='POST'&&typeof operation==='string'&&['prepareMiyabiDraft','save','submit','publish','suspend','acceptFreePilot','requestPaidOption','verifyVisit','merchantEvent','merchantEventEdit','merchantEventDelete'].includes(operation);
   if(!adminConfigured()||!publicFlag&&!management)return res.status(503).json({error:'PLACE_UNAVAILABLE'});
   if (!['GET', 'POST'].includes(req.method ?? ''))
     return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' });
@@ -115,6 +116,11 @@ export default async function place(req: Request, res: Response) {
         : {};
     if (Buffer.byteLength(JSON.stringify(body)) > 12000)
       throw new PlaceError(413, 'INVALID_PLACE');
+    if(body.operation==='prepareMiyabiDraft'){
+      if(!identity?.operator)throw new PlaceError(403,'OPERATOR_REQUIRED');
+      const verified=await miyabiOperator(auth,identity.uid);
+      return res.status(200).json(await stageMiyabiDraft(db,verified,true));
+    }
     if(body.operation==='acceptFreePilot')return res.status(200).json(await acceptFreePilot(db,identity!,body.slug,body.agrees));
     if(body.operation==='requestPaidOption'||body.operation==='verifyVisit')throw new PlaceError(503,'SERVICE_NOT_OFFERED');
     if(body.operation==='merchantEventEdit'||body.operation==='merchantEventDelete'){

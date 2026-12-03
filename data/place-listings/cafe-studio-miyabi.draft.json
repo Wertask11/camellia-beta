@@ -18,10 +18,10 @@
   "phone": "080-9075-5485",
   "officialUrl": "https://cafestudio-miyabi.amebaownd.com/",
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=福岡県福岡市西区姪の浜6-5-20+2階",
-  "priceRange": "",
+  "priceRange": "予算の目安：1,000〜2,000円",
   "duration": "",
   "reservation": "unknown",
-  "instagramUrl": "",
+  "instagramUrl": "https://www.instagram.com/cafe_studio_miyabi/",
   "bookingUrl": "",
   "contactUrl": "",
   "imageUrls": [],
@@ -40,5 +40,10 @@
   "partnerStatus": "none",
   "sponsored": false,
   "specialOffer": "",
-  "benefits": []
+  "benefits": [],
+  "budget": {
+    "minYen": 1000,
+    "maxYen": 2000
+  },
+  "informationCheckedAt": "2026-12-03"
 }

@@ -12,19 +12,24 @@
     "privateEvidenceReference": null
   },
   "detailsConfirmed": {
-    "confirmed": false,
-    "pending": [
-      "掲載名・住所・紹介文の店舗による最終確認",
-      "価格帯"
-    ]
+    "confirmed": true,
+    "basis": "運営者が写真・掲載内容とも確認済みと回答。Instagram公式URLと予算1,000〜2,000円を追加指定",
+    "evidenceState": "operator_report"
   },
   "photoPermission": {
-    "confirmed": false,
+    "confirmed": true,
+    "basis": "運営者が写真使用許可を確認済みと回答し、掲載用の写真5枚をチャットに送付",
+    "evidenceState": "operator_report",
+    "receivedVisuals": [
+      "店内カウンター（メイン）",
+      "カップ",
+      "アフォガート",
+      "外観",
+      "音響空間"
+    ],
     "pending": [
-      "実写真の提供",
-      "写真権利者",
-      "掲載先・使用範囲の了承",
-      "非公開の証跡参照"
+      "チャット表示画像の元ファイルまたは利用可能な画像URLの取得",
+      "非公開の許諾証跡参照の運営登録"
     ]
   },
   "partnerRepresentationPermission": {
@@ -39,6 +44,11 @@
   "notes": [
     "掲載了承と写真許可・提携表記・広告・特典は別。",
     "公開情報の確認を店舗による紹介文承認と取り違えない。",
-    "営業時間には祝日休業があるため、例外を表せない曜日だけの構造化営業時間は作らない。"
-  ]
+    "営業時間には祝日休業があるため、例外を表せない曜日だけの構造化営業時間は作らない。",
+    "予算の目安であり、個別メニュー価格や税込/税別を推測しない。",
+    "写真使用許可・掲載内容は確認済み。実画像データ取得と認可された運営操作の未実施を、許可未確認と混同しない。"
+  ],
+  "updatedDateJST": "2026-12-03",
+  "publicationRequestedByOperator": true,
+  "photoFilesMaterialized": false
 }

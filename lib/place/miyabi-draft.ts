@@ -1,4 +1,4 @@
-/** Explicit operator intake only. Never imported by routes, screens, builds or seed batches. */
+/** Explicit operator intake only. No public reads or seed batches create/publish this record. */
 import {FieldPath,type Firestore,type QuerySnapshot} from 'firebase-admin/firestore';
 import type {Auth} from 'firebase-admin/auth';
 import input from '../../data/place-listings/cafe-studio-miyabi.draft.json';

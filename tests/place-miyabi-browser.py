@@ -16,13 +16,16 @@ with sync_playwright()as p:
   assert page.get_by_role('link',name='予約サイト ↗',exact=True).count()==0
   page.screenshot(path=str(out/f'{width}-private-draft.png'),full_page=False)
   page.get_by_role('button',name='掲載内容を編集する',exact=True).click();form=page.get_by_role('form',name='掲載情報の下書き',exact=True)
-  expect(form.get_by_role('textbox',name='店舗・施設名',exact=True)).to_have_value('cafe studio みや美');expect(form.get_by_role('textbox',name='料金の案内',exact=True)).to_have_value('')
+  expect(form.get_by_role('textbox',name='店舗・施設名',exact=True)).to_have_value('cafe studio みや美');expect(form.get_by_role('textbox',name='料金の案内',exact=True)).to_have_value('予算の目安：1,000〜2,000円')
   expect(form.get_by_role('textbox',name='利用許可を確認する写真のURL（1行に1件・最大5件）',exact=True)).to_have_value('')
   expect(form.get_by_role('radio',name='掲載（店舗の了承・写真の権利を公開前に確認する）',exact=True)).to_be_checked()
   expect(form.get_by_role('checkbox',name='静かに過ごす',exact=True)).to_be_checked();expect(form.get_by_role('checkbox',name='ゆっくり過ごす',exact=True)).to_be_checked()
   form.get_by_role('button',name='下書きを保存する',exact=True).click();expect(page.get_by_role('form',name='掲載情報の下書き')).to_have_count(0)
   state=page.evaluate('window.miyabiFixture');operations=[x.get('operation')for x in state['calls']if x.get('operation')]
   assert operations==['save'];assert state['events']==[];assert requests==[];assert errors==[],errors;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  if width==375:
+   page.goto(origin+'/miyabi-draft-fixture');page.get_by_role('button',name='みや美の下書きを用意する',exact=True).click();prepared=page.get_by_role('form',name='掲載情報の下書き',exact=True);expect(prepared).to_be_visible();expect(prepared.get_by_role('textbox',name='料金の案内',exact=True)).to_have_value('予算の目安：1,000〜2,000円');expect(prepared.get_by_role('textbox',name='Instagram URL（任意）',exact=True)).to_have_value('https://www.instagram.com/cafe_studio_miyabi/');assert [x.get('operation') for x in page.evaluate('window.miyabiFixture.calls') if x.get('operation')]==['prepareMiyabiDraft']
+   page.goto(origin+'/miyabi-draft-fixture?merchant=1');expect(page.get_by_role('button',name='掲載候補を追加する',exact=True)).to_be_visible();expect(page.get_by_role('button',name='みや美の下書きを用意する',exact=True)).to_have_count(0)
   results.append({'width':width,'privateDraftAndEditor':'PASS','photos':0,'operations':operations,'realApiRequests':0,'analyticsEvents':0,'overflow':False,'scope':'local actual components with synthetic operator/API; not real auth, DB registration or public listing'});context.close()
  b.close()
-(out/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n');print('PASS 5 widths: real PlaceScreen/Editor private draft, unknown price/photos, explicit local save only, zero real API and analytics calls. Not Production acceptance.')
+(out/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n');print('PASS 5 widths: real PlaceScreen/Editor private draft, confirmed budget/Instagram, unavailable photo files, permission-gated operator preparation and local save, zero real API and analytics calls. Not Production acceptance.')

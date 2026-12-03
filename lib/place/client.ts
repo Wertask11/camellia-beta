@@ -25,6 +25,8 @@ export async function placeRequest(
       places: Place[];
       place: Place;
       nextCursor?: string;
+      slug?: string;
+      matches?: Array<{slug:string;status:string}>;
       operator?: boolean;
       canPublish?:boolean;
       counts?:Record<string,number>;

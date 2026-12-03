@@ -6,7 +6,7 @@ if(mode==='--apply'&&process.env.CAMELLIA_OPERATOR_CHANGE_APPROVED!=='true')thro
 const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false}});
 try{
  const {miyabiDraft,stageMiyabiDraft,miyabiOperator}=await server.ssrLoadModule('/lib/place/miyabi-draft.ts');
- if(mode==='--plan')console.log(JSON.stringify({scope:'local preparation; no Firebase connection or write',payload:{operation:'save',expectedUpdatedAt:null,place:miyabiDraft()},status:'draft',missing:['permitted photos and photo evidence','price range','shop confirmation of final listing text'],publish:false},null,2));
+ if(mode==='--plan')console.log(JSON.stringify({scope:'local preparation; no Firebase connection or write',payload:{operation:'save',expectedUpdatedAt:null,place:miyabiDraft()},status:'draft',missing:['actual permitted photo files or URLs','private evidence references in the operator review'],publish:false},null,2));
  else{
   const {serverAdmin}=await server.ssrLoadModule('/lib/server/admin.ts');const {db,auth}=serverAdmin(),identity=await miyabiOperator(auth,args[2]);
   const result=await stageMiyabiDraft(db,identity,mode==='--apply');console.log(JSON.stringify(result));
